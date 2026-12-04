@@ -52,6 +52,13 @@ def render_live_result(result, profile):
                 st.components.v1.html(markup, height=390)
             if urlparse(hotel.get('homepage', '')).scheme in ('http', 'https'):
                 st.link_button('公式サイト', hotel['homepage'])
+    if st.toggle("旅行ルートマップを表示（地図タイルを読み込みます）", key="map_stable_live_map"):
+        from route_map_view import render_route_map_section
+        render_route_map_section(
+            result["text"], source="live", travel_request=profile["travel_request"],
+            matched_hotels=matched, grounding_spot_names=result.get("grounding_spot_names", []),
+            live_images=result.get("images", []),
+        )
     if not result.get('images') or result.get('demo_image_warning'):
         st.caption('一部の画像が取得できない場合も、上の旅行プランを利用できます。')
     with st.expander('今回の生成情報'):

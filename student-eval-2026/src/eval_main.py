@@ -18,8 +18,8 @@ from dotenv import load_dotenv
 
 # Explicit script flag: streamlit run src/eval_main.py -- --offline
 OFFLINE_RESEARCH = "--offline" in sys.argv
-SANDBOX = "--sandbox" in sys.argv
 LIVE_DEMO = "--live-demo" in sys.argv
+SANDBOX = "--sandbox" in sys.argv or not (OFFLINE_RESEARCH or LIVE_DEMO)
 LOCAL_ONLY = OFFLINE_RESEARCH or SANDBOX or LIVE_DEMO
 if not LOCAL_ONLY:
     load_dotenv()
@@ -624,6 +624,12 @@ def show_recommendation_page():
         # AIの推薦文を表示
         #st.markdown("### 💬 AIからの提案")
         st.markdown(st.session_state.recommendation_text)
+        if SANDBOX and st.toggle("旅行ルートマップを表示（地図タイルを読み込みます）", key="map_stable_replay_map"):
+            from route_map_view import render_route_map_section
+            render_route_map_section(
+                st.session_state.recommendation_text, source="replay",
+                source_label=st.session_state.get("sandbox_loaded_label", ""),
+            )
         # 宿泊施設ボタンを表示（照合は「宿泊施設の提案」節に限定・本文の登場順。
         # NFKC 正規化+空白除去の比較は hotel_card_matching.match_hotels 内で実施）
         import json, os

@@ -11,10 +11,8 @@ from travel_style_diagnosis import (
     calculate_psychological_profile,
     validate_answers,
 )
-import travel_cluster_matcher_legacy as legacy
 from psychological_prompt_v11 import (
     PSYCHOLOGICAL_PROMPT_VERSION,
-    build_matched_cluster_prompt_v11,
     build_psychological_cluster_prompt_sql_v11,
     build_psychological_prompt_v11,
     select_psychological_focus_v11,
@@ -28,6 +26,8 @@ PSYCH_SQL_MARKER = "    __PSYCH_V11_EXTENSION__\n"
 
 def analyze_travel_style(answers):
     """Compute both formulas without claiming validity of the legacy mapping."""
+    import travel_cluster_matcher_legacy as legacy
+
     answers = validate_answers(answers)
     profile = calculate_psychological_profile(answers)
     tags = legacy.build_tag_counts(answers)
@@ -85,8 +85,7 @@ def prepare_psychological_prompt(user_data):
 
     use_psychological_cluster=False (default): exact upstream prompt/parameters.
     True: require travel_style_answers; use UI six-axis V1.1 instructions.
-    allow_unreviewed_legacy_cluster=True: additionally use the old cluster traits.
-    This acknowledgement enables compatibility testing, not a claim of validity.
+    Map-Stable rejects legacy Cluster opt-in. The old matcher remains for offline audit only.
     """
     enabled = user_data.get("use_psychological_cluster", False)
     if type(enabled) is not bool:
@@ -98,14 +97,11 @@ def prepare_psychological_prompt(user_data):
         raise ValueError("allow_unreviewed_legacy_cluster must be a boolean")
     answers = validate_answers(user_data.get("travel_style_answers"))
     profile = calculate_psychological_profile(answers)
-    cluster_text = ""
     if allow_legacy:
-        cluster_text = build_matched_cluster_prompt_v11(legacy.match_travel_cluster(answers))
+        raise ValueError("The unreviewed legacy Cluster is disabled in Map-Stable")
     return PsychologicalPrompt(
         enabled=True,
         psychological_text=build_psychological_prompt_v11(profile),
-        cluster_text=cluster_text,
-        legacy_cluster_included=allow_legacy,
     )
 
 
