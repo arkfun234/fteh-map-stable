@@ -1,0 +1,49 @@
+# =====================================================
+# FTEH 観光レコメンド API 用 Dockerfile（Cloud Run 対応・追加案）
+# 既存の Dockerfile（Streamlit 用）はそのまま残し、API は本ファイルでビルドする。
+#
+# ビルド:  docker build -f Dockerfile.api -t fteh-api .
+# ローカル実行（ADC を渡す例）:
+#   docker run -p 8000:8080 \
+#     -v %APPDATA%/gcloud/application_default_credentials.json:/adc.json:ro \
+#     -e GOOGLE_APPLICATION_CREDENTIALS=/adc.json \
+#     -e GOOGLE_CLOUD_PROJECT=fukui-tourism \
+#     -e BIGQUERY_DATASET=student_eval_2026 \
+#     fteh-api
+#
+# Cloud Run デプロイ（提示のみ・実行はしない）:
+#   gcloud builds submit --tag gcr.io/fukui-tourism/fteh-api .
+#   gcloud run deploy fteh-api --image gcr.io/fukui-tourism/fteh-api \
+#     --region asia-northeast1 --timeout 300 \
+#     --set-env-vars GOOGLE_CLOUD_PROJECT=fukui-tourism,BIGQUERY_DATASET=student_eval_2026
+#   ※ Cloud Run では ADC はサービスアカウントで自動設定されるため
+#      GOOGLE_APPLICATION_CREDENTIALS の指定は不要。
+#   ※ 推薦生成に30秒〜1分かかるため --timeout は 300 程度を推奨。
+# =====================================================
+
+FROM python:3.12-slim
+
+WORKDIR /app
+
+# streamlit 等のビルドに必要なパッケージ（既存 Dockerfile と揃える）
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+ENV PYTHONUNBUFFERED=1
+
+# Cloud Run は PORT 環境変数を注入する（デフォルト 8080）
+ENV PORT=8080
+EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost:${PORT}/health || exit 1
+
+# PORT 環境変数を展開するため shell 形式で起動
+CMD ["sh", "-c", "uvicorn src.api_main:app --host 0.0.0.0 --port ${PORT}"]

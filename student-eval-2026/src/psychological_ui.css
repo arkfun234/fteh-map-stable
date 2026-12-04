@@ -1,0 +1,95 @@
+<style>
+    /* 12問旅行スタイル診断 */
+    .travel-style-panel {
+        background-color: #f8fbff;
+        border: 1px solid #d9e7f7;
+        border-radius: 8px;
+        padding: 1.25rem 1.35rem;
+        margin: 1.5rem 0 1rem;
+    }
+
+    .travel-style-panel h3 {
+        margin: 0 0 0.35rem 0;
+        color: #1f3b57;
+    }
+
+    .travel-style-panel p {
+        margin: 0;
+        color: #4a5d6f;
+    }
+
+    .travel-style-panel .panel-note {
+        margin-top: 0.6rem;
+        color: #5f6f7f;
+        font-size: 0.95rem;
+    }
+
+    .travel-style-question-title {
+        font-weight: 700;
+        color: #263238;
+        margin-bottom: 0.6rem;
+    }
+
+    div[role="radiogroup"] {
+        gap: 0.45rem;
+    }
+
+    .psych-section-title {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #1f3b57;
+        margin: 1.2rem 0 0.65rem;
+    }
+
+    .psych-card {
+        background-color: #ffffff;
+        border: 1px solid #dde7f0;
+        border-radius: 8px;
+        padding: 0.85rem 0.95rem;
+        margin-bottom: 0.65rem;
+    }
+
+    .psych-card-strong {
+        border-color: #ffb347;
+        background-color: #fff8ed;
+    }
+
+    .psych-card-label {
+        font-weight: 700;
+        color: #263238;
+        margin-bottom: 0.25rem;
+    }
+
+    .psych-card-level {
+        color: #455a64;
+        font-size: 0.95rem;
+    }
+
+    .psych-card-badge {
+        display: inline-block;
+        margin-left: 0.35rem;
+        padding: 0.1rem 0.45rem;
+        border-radius: 999px;
+        background-color: #ff8f00;
+        color: #ffffff;
+        font-size: 0.75rem;
+        font-weight: 700;
+    }
+
+    .reflection-card {
+        background-color: #f7fbf6;
+        border: 1px solid #d9ead7;
+        border-radius: 8px;
+        padding: 0.85rem 0.95rem;
+        margin-bottom: 0.65rem;
+    }
+
+    .reflection-card-title {
+        font-weight: 700;
+        color: #214b2f;
+        margin-bottom: 0.3rem;
+    }
+
+
+.diagnosis-question-number {color:#667eea;font-weight:800;letter-spacing:.12em;margin-bottom:.5rem;}
+</style>

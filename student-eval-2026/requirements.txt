@@ -1,0 +1,17 @@
+﻿# Core dependencies
+streamlit==1.40.2
+google-cloud-bigquery==3.27.0
+
+# AI/ML dependencies
+vertexai==1.71.1
+
+# Data processing
+pandas==2.2.3
+numpy==1.26.4
+
+# Environment
+python-dotenv==1.0.1
+
+# API (HTTP API for Quest 3 client)
+fastapi==0.115.6
+uvicorn[standard]==0.32.1

@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-27",
+  "disclaimer": "以下の営業時間・拝観時間は公開案内に基づく目安です。季節・行事・臨時休館等により変動するため、訪問前に必ず公式サイトで最新情報をご確認ください。",
+  "spots": {
+    "detail_1089": {
+      "name": "大本山永平寺",
+      "hours": "8:30〜16:30（最終受付 16:00／季節により変更あり）",
+      "closed": "年中無休（法要・行事により一部拝観制限あり）",
+      "source": "https://daihonzan-eiheiji.com/"
+    },
+    "detail_5127": {
+      "name": "永平寺町魅力発信交流施設えい坊館",
+      "hours": "9:30〜17:00",
+      "closed": "水曜（祝日の場合は翌日）・年末年始",
+      "source": "https://www.fuku-e.com/spot/detail_5127.html"
+    },
+    "detail_5212": {
+      "name": "永平寺参ろーど",
+      "hours": "終日散策可（遊歩道・日中の利用推奨）",
+      "closed": "無休（積雪・悪天候時は注意）",
+      "source": "https://www.fuku-e.com/spot/detail_5212.html"
+    },
+    "detail_5228": {
+      "name": "えちぜん鉄道永平寺口駅",
+      "hours": "始発〜終電（駅舎見学は日中推奨）",
+      "closed": "無休（運行時刻はえちぜん鉄道公式案内を確認）",
+      "source": "https://www.fuku-e.com/spot/detail_5228.html"
+    },
+    "detail_1476": {
+      "name": "東尋坊",
+      "hours": "終日散策可（周辺店舗・遊覧船は概ね 9:00〜16:00頃・季節変動）",
+      "closed": "無休（遊覧船は荒天欠航）",
+      "source": "https://www.fuku-e.com/spot/detail_1476.html"
+    },
+    "detail_1459": {
+      "name": "越前松島水族館",
+      "hours": "9:00〜17:30（冬季は16:30まで・季節変動あり）",
+      "closed": "年中無休（メンテナンス休館等あり）",
+      "source": "https://www.echizen-aquarium.com/"
+    },
+    "detail_1589": {
+      "name": "あわら温泉「芦湯」",
+      "hours": "7:00〜23:00（足湯・無料）",
+      "closed": "年中無休（清掃時間を除く）",
+      "source": "https://www.fuku-e.com/spot/detail_1589.html"
+    },
+    "detail_1193": {
+      "name": "福井県立恐竜博物館",
+      "hours": "9:00〜17:00（最終入館 16:30・日時指定予約制）",
+      "closed": "第2・第4水曜（祝日の場合は翌日）・年末年始",
+      "source": "https://www.dinosaur.pref.fukui.jp/"
+    },
+    "detail_1002": {
+      "name": "一乗谷朝倉氏遺跡",
+      "hours": "復原町並 9:00〜17:00（最終入場 16:30）",
+      "closed": "年末年始（史跡公園エリアは散策可）",
+      "source": "https://www.fuku-e.com/spot/detail_1002.html"
+    },
+    "detail_1004": {
+      "name": "越前大野城",
+      "hours": "9:00〜17:00（10〜11月は 16:00まで）",
+      "closed": "12月1日〜3月31日（冬季閉館）",
+      "source": "https://www.onocastle.net/"
+    },
+    "detail_1018": {
+      "name": "丸岡城",
+      "hours": "8:30〜17:00（最終入場 16:30）",
+      "closed": "年中無休",
+      "source": "https://www.fuku-e.com/spot/detail_1018.html"
+    },
+    "detail_1330": {
+      "name": "レインボーライン山頂公園～三方五湖に浮かぶ天空のテラス～",
+      "hours": "9:00〜17:00（季節により変動）",
+      "closed": "悪天候・整備休園日あり（公式サイト要確認）",
+      "source": "https://mikatagoko.com/"
+    },
+    "detail_1062": {
+      "name": "氣比神宮",
+      "hours": "境内参拝 6:00〜17:00頃（季節により変動）",
+      "closed": "年中無休",
+      "source": "https://www.fuku-e.com/spot/detail_1062.html"
+    },
+    "detail_1408": {
+      "name": "日本海さかな街",
+      "hours": "10:00〜18:00（店舗により異なる）",
+      "closed": "不定休・元日（公式サイト要確認）",
+      "source": "https://www.sakanamachi.info/"
+    },
+    "detail_1471": {
+      "name": "気比の松原",
+      "hours": "終日散策可",
+      "closed": "無休",
+      "source": "https://www.fuku-e.com/spot/detail_1471.html"
+    }
+  }
+}

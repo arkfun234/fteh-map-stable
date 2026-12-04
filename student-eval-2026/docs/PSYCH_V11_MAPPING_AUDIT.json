@@ -1,0 +1,3273 @@
+{
+  "status": "pending_semantic_review",
+  "summary": {
+    "部分相关": 8,
+    "冲突": 32,
+    "方向一致": 3,
+    "不可达": 5
+  },
+  "option_rows": [
+    {
+      "question_id": "Q1",
+      "question": "旅行前の準備はどのタイプですか？",
+      "option_number": 1,
+      "zero_based_index": 0,
+      "mapping_key": "option_1",
+      "option_text": "行程や移動時間までしっかり決めたい",
+      "ui_weights": {
+        "planning": 1.0,
+        "efficiency_touring": 0.6
+      },
+      "tags": [
+        "schedule_density_high",
+        "multi_spot_hopping",
+        "pace_fast"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_自家用車": 0.2,
+        "同行者": 0.2,
+        "訪問目的_アウトドア（海水浴、釣り、登山など）": 0.6,
+        "訪問目的_名所、旧跡の観光": 0.2
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 0,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 4
+      },
+      "status": "部分相关",
+      "reason": "详尽准备被映射成高密度、多点、快节奏；计划性不等于快游。",
+      "suggestion": "核对已有advance_planning/information_preparedness方向，不能直接交换题号。"
+    },
+    {
+      "question_id": "Q1",
+      "question": "旅行前の準備はどのタイプですか？",
+      "option_number": 2,
+      "zero_based_index": 1,
+      "mapping_key": "option_2",
+      "option_text": "行きたい場所だけ決めて、あとは現地で考えたい",
+      "ui_weights": {
+        "planning": 0.5,
+        "exploration_experience": 0.4,
+        "relaxation": 0.2
+      },
+      "tags": [
+        "schedule_density_low",
+        "stay_based_travel",
+        "pace_slow"
+      ],
+      "effective_behavior_contribution": {
+        "同行者": 0.2,
+        "宿泊数（全体）": 0.6,
+        "県内消費額": 0.4,
+        "福井県に求めるもの": 0.3,
+        "訪問目的_宿でのんびり過ごす": 0.7
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 2,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "只定地点、现场决定被映射为低密度、住宿停留、慢速；没有表达灵活计划。",
+      "suggestion": "审核balanced_planning/plan_flexibility方向及原问卷。"
+    },
+    {
+      "question_id": "Q1",
+      "question": "旅行前の準備はどのタイプですか？",
+      "option_number": 3,
+      "zero_based_index": 2,
+      "mapping_key": "option_3",
+      "option_text": "あまり決めずに、気分に合わせて過ごしたい",
+      "ui_weights": {
+        "relaxation": 0.8,
+        "planning": 0.1,
+        "exploration_experience": 0.3
+      },
+      "tags": [
+        "plan_flexibility",
+        "adaptive_pacing",
+        "on_site_adjustment"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_レンタカー": 0.4,
+        "同行者": 0.2,
+        "情報収集_インターネット・アプリ": 0.6,
+        "訪問目的_まちあるき、都市散策": 0.5,
+        "訪問目的_買い物、アウトレット": 0.3
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 1,
+        "relaxation": 0,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "方向一致",
+      "reason": "少做计划、随心而行与灵活调整标签一致；未表达全部情绪含义。",
+      "suggestion": "可保留为局部方向一致候选，仍需原始量表确认。"
+    },
+    {
+      "question_id": "Q1",
+      "question": "旅行前の準備はどのタイプですか？",
+      "option_number": 4,
+      "zero_based_index": 3,
+      "mapping_key": "option_4",
+      "option_text": "（当前UI不存在）",
+      "ui_weights": {},
+      "tags": [
+        "spontaneity_level",
+        "uncertainty_acceptance",
+        "intuitive_exploration"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_自家用車": 0.3,
+        "情報収集_友人・知人": 0.4,
+        "福井県に求めるもの": 0.5,
+        "訪問目的_各種体験（手作り、果物狩りなど）": 0.7,
+        "訪問目的_花見や紅葉などの自然鑑賞": 0.4
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 0,
+        "exploration_experience": 3,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "不可达",
+      "reason": "映射有第4项，当前UI无此选项，不能给UI自动补造选项。",
+      "suggestion": "请提供原始题干/选项对照；保持legacy记录，不用于当前UI回答。"
+    },
+    {
+      "question_id": "Q2",
+      "question": "1日の観光ペースはどれが近いですか？",
+      "option_number": 1,
+      "zero_based_index": 0,
+      "mapping_key": "option_1",
+      "option_text": "朝から夕方まで効率よく回りたい",
+      "ui_weights": {
+        "efficiency_touring": 1.0,
+        "planning": 0.7,
+        "exploration_experience": 0.2
+      },
+      "tags": [
+        "advance_planning",
+        "information_preparedness",
+        "efficiency_focus"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_新幹線": 0.7,
+        "同行者": 0.2,
+        "宿泊数（全体）": 0.5,
+        "情報収集_インターネット・アプリ": 0.3,
+        "情報収集_観光パンフレット・ポスター": 0.5
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 3,
+        "relaxation": 0,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 1
+      },
+      "status": "部分相关",
+      "reason": "高效周游只部分对应efficiency；预先规划/资料准备不是本选项所问。",
+      "suggestion": "审核已有schedule_density_high/multi_spot_hopping/pace_fast方向。"
+    },
+    {
+      "question_id": "Q2",
+      "question": "1日の観光ペースはどれが近いですか？",
+      "option_number": 2,
+      "zero_based_index": 1,
+      "mapping_key": "option_2",
+      "option_text": "有名スポットを数か所、無理なく楽しみたい",
+      "ui_weights": {
+        "planning": 0.5,
+        "relaxation": 0.5,
+        "efficiency_touring": 0.4
+      },
+      "tags": [
+        "balanced_planning",
+        "controlled_flexibility",
+        "opportunistic_activity"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_レンタカー": 0.3,
+        "交通手段_自家用車": 0.3,
+        "同行者": 0.3,
+        "情報収集_友人・知人": 0.2,
+        "福井県に求めるもの": 0.2
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 2,
+        "relaxation": 0,
+        "exploration_experience": 2,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "部分相关",
+      "reason": "适量且无压力与平衡有交集；机会型活动并非名所偏好。",
+      "suggestion": "确认节奏、名所与灵活性的独立含义。"
+    },
+    {
+      "question_id": "Q2",
+      "question": "1日の観光ペースはどれが近いですか？",
+      "option_number": 3,
+      "zero_based_index": 2,
+      "mapping_key": "option_3",
+      "option_text": "ひとつの場所でゆっくり過ごしたい",
+      "ui_weights": {
+        "relaxation": 1.0,
+        "nature": 0.3
+      },
+      "tags": [
+        "situational_decision",
+        "adaptive_pacing",
+        "experience_embrace"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_レンタカー": 0.5,
+        "交通手段_自家用車": 0.3,
+        "福井県に求めるもの": 0.2,
+        "訪問目的_まちあるき、都市散策": 0.5,
+        "訪問目的_買い物、アウトレット": 0.3
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 0,
+        "exploration_experience": 2,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "单点慢住被映射为现场决定、节奏调整、拥抱体验，缺少慢住核心。",
+      "suggestion": "审核schedule_density_low/stay_based_travel/pace_slow方向。"
+    },
+    {
+      "question_id": "Q2",
+      "question": "1日の観光ペースはどれが近いですか？",
+      "option_number": 4,
+      "zero_based_index": 3,
+      "mapping_key": "option_4",
+      "option_text": "（当前UI不存在）",
+      "ui_weights": {},
+      "tags": [
+        "flexible_structure",
+        "low_control_need",
+        "situational_flexibility"
+      ],
+      "effective_behavior_contribution": {
+        "同行者": 0.1,
+        "福井県に求めるもの": 0.1
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 2,
+        "relaxation": 1,
+        "exploration_experience": 1,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "不可达",
+      "reason": "映射有第4项，当前UI无此选项，不能给UI自动补造选项。",
+      "suggestion": "请提供原始题干/选项对照；保持legacy记录，不用于当前UI回答。"
+    },
+    {
+      "question_id": "Q3",
+      "question": "旅先で一番うれしい時間は？",
+      "option_number": 1,
+      "zero_based_index": 0,
+      "mapping_key": "option_1",
+      "option_text": "温泉や宿でのんびりする時間",
+      "ui_weights": {
+        "relaxation": 1.0,
+        "planning": 0.2
+      },
+      "tags": [
+        "fixed_companion",
+        "relationship_stability",
+        "consensus_orientation"
+      ],
+      "effective_behavior_contribution": {
+        "同行者": 2.1,
+        "推奨項目": 0.1,
+        "福井県に求めるもの": 0.2
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 0,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "温泉住宿休息被映射成固定同行者、关系稳定与共识。",
+      "suggestion": "核对relaxation_focus等休息方向；不得推断同行关系。"
+    },
+    {
+      "question_id": "Q3",
+      "question": "旅先で一番うれしい時間は？",
+      "option_number": 2,
+      "zero_based_index": 1,
+      "mapping_key": "option_2",
+      "option_text": "自然の景色を眺める時間",
+      "ui_weights": {
+        "nature": 1.0,
+        "relaxation": 0.5
+      },
+      "tags": [
+        "peer_group_travel",
+        "social_coordination",
+        "shared_decision_making"
+      ],
+      "effective_behavior_contribution": {
+        "同行者": 1.9,
+        "推奨項目": 0.6,
+        "訪問目的_テーマパーク（遊園地、動物園、博物館など）": 0.5,
+        "訪問目的_各種体験（手作り、果物狩りなど）": 0.5
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 0,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "自然景观被映射成同伴团体、社会协调、共同决策。",
+      "suggestion": "核对nature_preference方向；去除无证据的同行推断需独立审定。"
+    },
+    {
+      "question_id": "Q3",
+      "question": "旅先で一番うれしい時間は？",
+      "option_number": 3,
+      "zero_based_index": 2,
+      "mapping_key": "option_3",
+      "option_text": "新しい体験に挑戦する時間",
+      "ui_weights": {
+        "exploration_experience": 1.0,
+        "efficiency_touring": 0.2
+      },
+      "tags": [
+        "flexible_companion",
+        "context_dependent_choice",
+        "adaptive_social_style"
+      ],
+      "effective_behavior_contribution": {
+        "同行者": 1.6,
+        "情報収集_友人・知人": 0.4,
+        "訪問目的_まちあるき、都市散策": 0.5,
+        "訪問目的_花見や紅葉などの自然鑑賞": 0.4
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 0,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "尝试新体验被映射成灵活同行者/社交适应。",
+      "suggestion": "核对已有novelty_seeking/experience_driven_choice方向。"
+    },
+    {
+      "question_id": "Q3",
+      "question": "旅先で一番うれしい時間は？",
+      "option_number": 4,
+      "zero_based_index": 3,
+      "mapping_key": "option_4",
+      "option_text": "その土地ならではの食事を楽しむ時間",
+      "ui_weights": {
+        "food_value": 1.0,
+        "exploration_experience": 0.3
+      },
+      "tags": [
+        "solo_travel",
+        "autonomy_preference",
+        "independent_decision"
+      ],
+      "effective_behavior_contribution": {
+        "同行者": 1.0,
+        "推奨項目": 0.1,
+        "訪問目的_まちあるき、都市散策": 0.3
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 0,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "地方美食被映射为独行、自主与独立决定，主体完全不同。",
+      "suggestion": "核对consumption_experience方向；不能把美食当成独行。"
+    },
+    {
+      "question_id": "Q4",
+      "question": "観光スポットを選ぶとき重視することは？",
+      "option_number": 1,
+      "zero_based_index": 0,
+      "mapping_key": "option_1",
+      "option_text": "移動しやすく、予定に組み込みやすいこと",
+      "ui_weights": {
+        "efficiency_touring": 1.0,
+        "planning": 0.8
+      },
+      "tags": [
+        "sightseeing_priority",
+        "landmark_orientation",
+        "coverage_maximization"
+      ],
+      "effective_behavior_contribution": {
+        "同行者": 0.1,
+        "訪問目的_テーマパーク（遊園地、動物園、博物館など）": 0.6,
+        "訪問目的_名所、旧跡の観光": 1.5
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 0,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 1
+      },
+      "status": "部分相关",
+      "reason": "容易移动/纳入日程与覆盖效率有交集，但不能推断喜爱地标名所。",
+      "suggestion": "核对accessibility_priority/time_optimization方向。"
+    },
+    {
+      "question_id": "Q4",
+      "question": "観光スポットを選ぶとき重視することは？",
+      "option_number": 2,
+      "zero_based_index": 1,
+      "mapping_key": "option_2",
+      "option_text": "混雑しすぎず、落ち着いて過ごせること",
+      "ui_weights": {
+        "relaxation": 0.9,
+        "planning": 0.3
+      },
+      "tags": [
+        "local_culture_interest",
+        "experience_driven_choice",
+        "balanced_information_use"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_自家用車": 0.2,
+        "同行者": 0.1,
+        "訪問目的_各種体験（手作り、果物狩りなど）": 1.0
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 1,
+        "relaxation": 0,
+        "exploration_experience": 2,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "避拥挤、安静被映射为地方文化、体验驱动、平衡信息。",
+      "suggestion": "核对tranquility_seeking/low_stimulation_need方向。"
+    },
+    {
+      "question_id": "Q4",
+      "question": "観光スポットを選ぶとき重視することは？",
+      "option_number": 3,
+      "zero_based_index": 2,
+      "mapping_key": "option_3",
+      "option_text": "写真映えする自然や景観があること",
+      "ui_weights": {
+        "nature": 0.9,
+        "exploration_experience": 0.3
+      },
+      "tags": [
+        "relaxation_focus",
+        "stress_reduction_goal",
+        "quality_priority"
+      ],
+      "effective_behavior_contribution": {
+        "同行者": 0.2,
+        "福井県に求めるもの": 0.1,
+        "訪問目的_宿でのんびり過ごす": 1.2000000000000002
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 3,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "自然/上镜景观被映射为减压休息/质量优先，未编码自然。",
+      "suggestion": "核对nature_preference方向；上镜含义不能自行新增标签。"
+    },
+    {
+      "question_id": "Q4",
+      "question": "観光スポットを選ぶとき重視することは？",
+      "option_number": 4,
+      "zero_based_index": 3,
+      "mapping_key": "option_4",
+      "option_text": "まだ知られていない発見があること",
+      "ui_weights": {
+        "exploration_experience": 1.0,
+        "nature": 0.3
+      },
+      "tags": [
+        "exploratory_behavior",
+        "low_goal_constraint",
+        "opportunistic_activity"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_自家用車": 0.3,
+        "同行者": 0.1,
+        "情報収集_インターネット・アプリ": 0.3,
+        "情報収集_友人・知人": 0.2,
+        "訪問目的_まちあるき、都市散策": 0.7,
+        "訪問目的_テーマパーク（遊園地、動物園、博物館など）": 0.4
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 0,
+        "exploration_experience": 3,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "方向一致",
+      "reason": "未知发现与探索、开放目标、机会活动主方向一致。",
+      "suggestion": "作为局部方向一致保留审核；仍非权重效度验证。"
+    },
+    {
+      "question_id": "Q5",
+      "question": "食事についての考え方は？",
+      "option_number": 1,
+      "zero_based_index": 0,
+      "mapping_key": "option_1",
+      "option_text": "地元グルメや名物をしっかり楽しみたい",
+      "ui_weights": {
+        "food_value": 1.0,
+        "exploration_experience": 0.3
+      },
+      "tags": [
+        "plan_adherence",
+        "change_resistance",
+        "control_orientation"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_在来線": 0.1,
+        "同行者": 0.30000000000000004
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 2,
+        "relaxation": 0,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "地方美食被映射成坚持计划、抵抗变化、控制。",
+      "suggestion": "审核consumption_experience等已有饮食方向。"
+    },
+    {
+      "question_id": "Q5",
+      "question": "食事についての考え方は？",
+      "option_number": 2,
+      "zero_based_index": 1,
+      "mapping_key": "option_2",
+      "option_text": "食事場所も移動ルートに合わせて決めたい",
+      "ui_weights": {
+        "efficiency_touring": 0.7,
+        "planning": 0.6,
+        "food_value": 0.4
+      },
+      "tags": [
+        "managed_flexibility",
+        "conditional_adjustment",
+        "risk_awareness"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_自家用車": 0.3,
+        "同行者": 0.1,
+        "情報収集_インターネット・アプリ": 0.2,
+        "県内消費額": 0.2,
+        "訪問目的_名所、旧跡の観光": 0.3
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 1,
+        "relaxation": 0,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "按路线安排用餐被映射为弹性/条件调整/风险意识，缺少饮食和路线效率。",
+      "suggestion": "由研究者确认饮食与time_optimization等方向组合。"
+    },
+    {
+      "question_id": "Q5",
+      "question": "食事についての考え方は？",
+      "option_number": 3,
+      "zero_based_index": 2,
+      "mapping_key": "option_3",
+      "option_text": "景色や雰囲気のよい場所でゆっくり食べたい",
+      "ui_weights": {
+        "food_value": 0.7,
+        "relaxation": 0.6,
+        "nature": 0.4
+      },
+      "tags": [
+        "adaptive_response",
+        "situational_flexibility",
+        "balanced_planning"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_レンタカー": 0.3,
+        "同行者": 0.3,
+        "情報収集_友人・知人": 0.1,
+        "福井県に求めるもの": 0.1,
+        "訪問目的_各種体験（手作り、果物狩りなど）": 0.4
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 1,
+        "relaxation": 0,
+        "exploration_experience": 1,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "景观氛围中慢食被映射为适应变化/情境灵活/平衡计划。",
+      "suggestion": "审核自然、慢住、饮食三个已有方向，组合不得自动决定。"
+    },
+    {
+      "question_id": "Q5",
+      "question": "食事についての考え方は？",
+      "option_number": 4,
+      "zero_based_index": 3,
+      "mapping_key": "option_4",
+      "option_text": "価格や満足感のバランスも大事にしたい",
+      "ui_weights": {
+        "food_value": 0.8,
+        "planning": 0.4,
+        "efficiency_touring": 0.3
+      },
+      "tags": [
+        "uncertainty_tolerance",
+        "risk_acceptance",
+        "spontaneity_level"
+      ],
+      "effective_behavior_contribution": {
+        "同行者": 0.6,
+        "訪問目的_アウトドア（海水浴、釣り、登山など）": 0.2,
+        "訪問目的_各種体験（手作り、果物狩りなど）": 0.8999999999999999
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 0,
+        "exploration_experience": 2,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "价格满意平衡被映射为不确定性容忍、风险接受、自发性。",
+      "suggestion": "核对cost_performance_focus/value_comparison方向。"
+    },
+    {
+      "question_id": "Q6",
+      "question": "知らない場所への興味はどれくらいありますか？",
+      "option_number": 1,
+      "zero_based_index": 0,
+      "mapping_key": "option_1",
+      "option_text": "穴場や珍しい体験を積極的に入れたい",
+      "ui_weights": {
+        "exploration_experience": 1.0,
+        "nature": 0.3
+      },
+      "tags": [
+        "advance_planning",
+        "information_preparedness",
+        "risk_minimization"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_新幹線": 0.5,
+        "宿泊数（全体）": 0.5,
+        "情報収集_インターネット・アプリ": 0.3,
+        "情報収集_観光パンフレット・ポスター": 0.5
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 4,
+        "relaxation": 0,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "积极探索稀有体验被映射为预先规划、信息准备、风险最小化。",
+      "suggestion": "核对exploratory_behavior/novelty_seeking方向。"
+    },
+    {
+      "question_id": "Q6",
+      "question": "知らない場所への興味はどれくらいありますか？",
+      "option_number": 2,
+      "zero_based_index": 1,
+      "mapping_key": "option_2",
+      "option_text": "有名スポットと穴場を半分ずつ楽しみたい",
+      "ui_weights": {
+        "exploration_experience": 0.7,
+        "planning": 0.4,
+        "efficiency_touring": 0.3
+      },
+      "tags": [
+        "structure_preference",
+        "multi_source_validation",
+        "managed_flexibility"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_自家用車": 0.3,
+        "情報収集_インターネット・アプリ": 0.8999999999999999,
+        "推奨項目": 0.3
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 2,
+        "relaxation": 0,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "名所与小众各半被映射为结构偏好、多来源验证、管理灵活性。",
+      "suggestion": "需要原问卷确定平衡经典与新奇的组合。"
+    },
+    {
+      "question_id": "Q6",
+      "question": "知らない場所への興味はどれくらいありますか？",
+      "option_number": 3,
+      "zero_based_index": 2,
+      "mapping_key": "option_3",
+      "option_text": "まずは定番スポットを安心して回りたい",
+      "ui_weights": {
+        "planning": 0.9,
+        "relaxation": 0.3
+      },
+      "tags": [
+        "minimal_planning",
+        "situational_decision",
+        "flexible_structure"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_自家用車": 0.3,
+        "同行者": 0.1,
+        "福井県に求めるもの": 0.2,
+        "訪問目的_まちあるき、都市散策": 0.5,
+        "訪問目的_アウトドア（海水浴、釣り、登山など）": 0.5
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 2,
+        "relaxation": 0,
+        "exploration_experience": 1,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "先安心游定番被映射为最少规划、现场决策、弹性结构。",
+      "suggestion": "核对landmark_orientation及安全偏好，不能臆定三标签。"
+    },
+    {
+      "question_id": "Q6",
+      "question": "知らない場所への興味はどれくらいありますか？",
+      "option_number": 4,
+      "zero_based_index": 3,
+      "mapping_key": "option_4",
+      "option_text": "（当前UI不存在）",
+      "ui_weights": {},
+      "tags": [
+        "no_preplanning",
+        "intuition_based_choice",
+        "uncertainty_acceptance"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_レンタカー": 0.3,
+        "交通手段_自家用車": 0.3,
+        "情報収集_友人・知人": 0.8,
+        "訪問目的_各種体験（手作り、果物狩りなど）": 0.7
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 1,
+        "relaxation": 0,
+        "exploration_experience": 2,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "不可达",
+      "reason": "映射有第4项，当前UI无此选项，不能给UI自动补造选项。",
+      "suggestion": "请提供原始题干/选项对照；保持legacy记录，不用于当前UI回答。"
+    },
+    {
+      "question_id": "Q7",
+      "question": "移動方式はどれが好みですか？",
+      "option_number": 1,
+      "zero_based_index": 0,
+      "mapping_key": "option_1",
+      "option_text": "短い移動でテンポよく回りたい",
+      "ui_weights": {
+        "efficiency_touring": 1.0,
+        "planning": 0.5
+      },
+      "tags": [
+        "sightseeing_priority",
+        "landmark_orientation",
+        "time_optimization"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_レンタカー": 0.1,
+        "訪問目的_名所、旧跡の観光": 1.8
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 0,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 1
+      },
+      "status": "部分相关",
+      "reason": "快速短距离与time_optimization相关，但前两标签推断名所取向。",
+      "suggestion": "核对移动效率和可达性方向，不能将名所偏好等同短途。"
+    },
+    {
+      "question_id": "Q7",
+      "question": "移動方式はどれが好みですか？",
+      "option_number": 2,
+      "zero_based_index": 1,
+      "mapping_key": "option_2",
+      "option_text": "景色がよければ少し遠くても行きたい",
+      "ui_weights": {
+        "nature": 0.7,
+        "exploration_experience": 0.5,
+        "relaxation": 0.2
+      },
+      "tags": [
+        "nature_preference",
+        "nature_dominant_preference",
+        "tranquility_seeking"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_レンタカー": 0.2,
+        "同行者": 0.4,
+        "訪問目的_宿でのんびり過ごす": 0.3,
+        "訪問目的_花見や紅葉などの自然鑑賞": 1.2
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 1,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 3,
+        "efficiency_touring": 0
+      },
+      "status": "方向一致",
+      "reason": "为好景观接受较远路程与自然取向主方向一致；标签未表达距离容忍。",
+      "suggestion": "保留自然主方向候选，距离维度另请研究者确认。"
+    },
+    {
+      "question_id": "Q7",
+      "question": "移動方式はどれが好みですか？",
+      "option_number": 3,
+      "zero_based_index": 2,
+      "mapping_key": "option_3",
+      "option_text": "移動より滞在時間を長くしたい",
+      "ui_weights": {
+        "relaxation": 0.9,
+        "planning": 0.2
+      },
+      "tags": [
+        "consumption_experience",
+        "cost_benefit_analysis",
+        "value_seeking"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_レンタカー": 0.2,
+        "交通手段_自家用車": 0.1,
+        "県内消費額": 1.0,
+        "訪問目的_地元の美味しいものを食べる": 1.2000000000000002
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 0,
+        "exploration_experience": 1,
+        "food_value": 4,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "长停留少移动被映射为消费体验、成本效益、价值寻求。",
+      "suggestion": "核对stay_based_travel/pace_slow方向。"
+    },
+    {
+      "question_id": "Q7",
+      "question": "移動方式はどれが好みですか？",
+      "option_number": 4,
+      "zero_based_index": 3,
+      "mapping_key": "option_4",
+      "option_text": "その場で行き先を変えられる自由度がほしい",
+      "ui_weights": {
+        "exploration_experience": 0.7,
+        "relaxation": 0.5
+      },
+      "tags": [
+        "local_culture_interest",
+        "experience_driven_choice",
+        "novelty_seeking"
+      ],
+      "effective_behavior_contribution": {
+        "同行者": 0.1,
+        "情報収集_インターネット・アプリ": 0.3,
+        "訪問目的_各種体験（手作り、果物狩りなど）": 0.7,
+        "訪問目的_花見や紅葉などの自然鑑賞": 0.4
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 0,
+        "exploration_experience": 3,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "部分相关",
+      "reason": "现场改目的地与探索有交集，但地方文化/体验/新奇不是灵活选择本身。",
+      "suggestion": "核对plan_flexibility/on_site_adjustment方向。"
+    },
+    {
+      "question_id": "Q8",
+      "question": "旅行中に予定が変わったら？",
+      "option_number": 1,
+      "zero_based_index": 0,
+      "mapping_key": "option_1",
+      "option_text": "すぐ代替案を考えて予定を整えたい",
+      "ui_weights": {
+        "planning": 1.0,
+        "efficiency_touring": 0.5
+      },
+      "tags": [
+        "budget_constraint_strict",
+        "cost_minimization",
+        "price_sensitivity"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_新幹線": 0.1,
+        "交通手段_自家用車": 0.4,
+        "同行者": 0.1,
+        "県内消費額": 0.3,
+        "訪問目的_買い物、アウトレット": 0.3
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 0,
+        "exploration_experience": 0,
+        "food_value": 3,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "变更后重整计划被映射成严格预算、最低成本、价格敏感。",
+      "suggestion": "审核计划调整标签，恢复原始题号对照。"
+    },
+    {
+      "question_id": "Q8",
+      "question": "旅行中に予定が変わったら？",
+      "option_number": 2,
+      "zero_based_index": 1,
+      "mapping_key": "option_2",
+      "option_text": "近くで楽しめる場所に切り替えたい",
+      "ui_weights": {
+        "efficiency_touring": 0.8,
+        "planning": 0.4,
+        "exploration_experience": 0.3
+      },
+      "tags": [
+        "cost_performance_focus",
+        "budget_optimization",
+        "value_comparison"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_レンタカー": 0.4,
+        "交通手段_自家用車": 0.2,
+        "同行者": 0.2,
+        "県内消費額": 0.4,
+        "訪問目的_買い物、アウトレット": 0.1
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 0,
+        "exploration_experience": 0,
+        "food_value": 3,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "换到附近地点被映射成性价比/预算优化/价值比较。",
+      "suggestion": "审核情境调整与移动效率，不据此推断预算。"
+    },
+    {
+      "question_id": "Q8",
+      "question": "旅行中に予定が変わったら？",
+      "option_number": 3,
+      "zero_based_index": 2,
+      "mapping_key": "option_3",
+      "option_text": "その場の流れも旅の楽しみとして受け入れたい",
+      "ui_weights": {
+        "relaxation": 0.7,
+        "exploration_experience": 0.6
+      },
+      "tags": [
+        "experience_investment",
+        "quality_priority",
+        "willingness_to_pay"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_レンタカー": 0.3,
+        "交通手段_自家用車": 0.2,
+        "同行者": 0.2,
+        "県内消費額": 0.4,
+        "訪問目的_宿でのんびり過ごす": 0.4
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 1,
+        "exploration_experience": 1,
+        "food_value": 1,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "接受现场变化被映射为体验投资、质量优先、愿付费。",
+      "suggestion": "核对situational_flexibility/uncertainty_acceptance方向。"
+    },
+    {
+      "question_id": "Q8",
+      "question": "旅行中に予定が変わったら？",
+      "option_number": 4,
+      "zero_based_index": 3,
+      "mapping_key": "option_4",
+      "option_text": "（当前UI不存在）",
+      "ui_weights": {},
+      "tags": [
+        "impulse_spending",
+        "spending_flexibility",
+        "non_analytical_choice"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_レンタカー": 0.2,
+        "同行者": 0.4,
+        "情報収集_インターネット・アプリ": 0.30000000000000004,
+        "県内消費額": 0.3,
+        "訪問目的_買い物、アウトレット": 0.4
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 0,
+        "exploration_experience": 0,
+        "food_value": 2,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "不可达",
+      "reason": "映射有第4项，当前UI无此选项，不能给UI自动补造选项。",
+      "suggestion": "请提供原始题干/选项对照；保持legacy记录，不用于当前UI回答。"
+    },
+    {
+      "question_id": "Q9",
+      "question": "好きな観光体験はどれですか？",
+      "option_number": 1,
+      "zero_based_index": 0,
+      "mapping_key": "option_1",
+      "option_text": "海・山・湖などの自然景観を楽しむ",
+      "ui_weights": {
+        "nature": 1.0,
+        "relaxation": 0.4
+      },
+      "tags": [
+        "official_info_reliance",
+        "authority_trust",
+        "risk_minimization"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_新幹線": 0.2,
+        "同行者": 0.2,
+        "情報収集_観光協会等の案内所": 0.7,
+        "県内消費額": 0.1
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 2,
+        "relaxation": 0,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "自然体验被映射成官方信息依赖、权威信任、风险最小化。",
+      "suggestion": "核对nature_preference；不能把兴趣解释为信息渠道。"
+    },
+    {
+      "question_id": "Q9",
+      "question": "好きな観光体験はどれですか？",
+      "option_number": 2,
+      "zero_based_index": 1,
+      "mapping_key": "option_2",
+      "option_text": "歴史や文化に触れる",
+      "ui_weights": {
+        "exploration_experience": 0.6,
+        "planning": 0.4
+      },
+      "tags": [
+        "multi_source_validation",
+        "comparison_orientation",
+        "plan_flexibility"
+      ],
+      "effective_behavior_contribution": {
+        "同行者": 0.3,
+        "情報収集_インターネット・アプリ": 1.2999999999999998,
+        "県内消費額": 0.2,
+        "訪問目的_まちあるき、都市散策": 0.5
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 2,
+        "relaxation": 0,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "历史文化被映射成多源验证、比较、计划灵活。",
+      "suggestion": "核对local_culture_interest/sightseeing_priority等方向。"
+    },
+    {
+      "question_id": "Q9",
+      "question": "好きな観光体験はどれですか？",
+      "option_number": 3,
+      "zero_based_index": 2,
+      "mapping_key": "option_3",
+      "option_text": "ものづくりやアクティビティを体験する",
+      "ui_weights": {
+        "exploration_experience": 1.0,
+        "efficiency_touring": 0.2
+      },
+      "tags": [
+        "peer_review_reliance",
+        "social_validation_need",
+        "adaptive_social_style"
+      ],
+      "effective_behavior_contribution": {
+        "同行者": 0.9,
+        "情報収集_Twitter": 0.2,
+        "情報収集_友人・知人": 1.2000000000000002
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 1,
+        "relaxation": 0,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "手作活动被映射成同伴评价依赖、社会认可需求、社交适应。",
+      "suggestion": "核对体验方向；不推断社会认可需求。"
+    },
+    {
+      "question_id": "Q9",
+      "question": "好きな観光体験はどれですか？",
+      "option_number": 4,
+      "zero_based_index": 3,
+      "mapping_key": "option_4",
+      "option_text": "市場や道の駅で食を楽しむ",
+      "ui_weights": {
+        "food_value": 1.0,
+        "exploration_experience": 0.3
+      },
+      "tags": [
+        "low_information_need",
+        "intuition_based_choice",
+        "on_site_adjustment"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_レンタカー": 0.3,
+        "同行者": 0.2,
+        "情報収集_友人・知人": 0.2,
+        "訪問目的_花見や紅葉などの自然鑑賞": 0.3
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 1,
+        "relaxation": 0,
+        "exploration_experience": 1,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "市场和道之站美食被映射成低信息需求、直觉、现场调整。",
+      "suggestion": "核对consumption_experience方向。"
+    },
+    {
+      "question_id": "Q10",
+      "question": "宿泊や休憩に求めるものは？",
+      "option_number": 1,
+      "zero_based_index": 0,
+      "mapping_key": "option_1",
+      "option_text": "温泉や宿でしっかり休めること",
+      "ui_weights": {
+        "relaxation": 1.0,
+        "planning": 0.2
+      },
+      "tags": [
+        "urban_preference",
+        "social_engagement_high",
+        "interaction_seeking"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_新幹線": 0.3,
+        "交通手段_自家用車": 0.2,
+        "同行者": 0.5,
+        "情報収集_友人・知人": 0.2,
+        "訪問目的_まちあるき、都市散策": 0.6,
+        "訪問目的_各種体験（手作り、果物狩りなど）": 0.3
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 0,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "温泉休息被映射成城市偏好、高社交、寻求互动。",
+      "suggestion": "核对relaxation_focus/privacy_need等方向。"
+    },
+    {
+      "question_id": "Q10",
+      "question": "宿泊や休憩に求めるものは？",
+      "option_number": 2,
+      "zero_based_index": 1,
+      "mapping_key": "option_2",
+      "option_text": "観光ルートに合う便利な場所であること",
+      "ui_weights": {
+        "efficiency_touring": 0.8,
+        "planning": 0.6
+      },
+      "tags": [
+        "mixed_environment_preference",
+        "balance_orientation",
+        "situational_sociality"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_レンタカー": 0.2,
+        "交通手段_自家用車": 0.3,
+        "同行者": 0.3,
+        "訪問目的_名所、旧跡の観光": 0.6000000000000001,
+        "訪問目的_花見や紅葉などの自然鑑賞": 0.4
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 0,
+        "exploration_experience": 1,
+        "food_value": 0,
+        "nature": 1,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "住宿位置配合路线被映射成混合环境/平衡/情境社交，未表达位置可达性。",
+      "suggestion": "核对accessibility_priority/time_optimization方向。"
+    },
+    {
+      "question_id": "Q10",
+      "question": "宿泊や休憩に求めるものは？",
+      "option_number": 3,
+      "zero_based_index": 2,
+      "mapping_key": "option_3",
+      "option_text": "周辺に食事や散策の楽しみがあること",
+      "ui_weights": {
+        "food_value": 0.6,
+        "exploration_experience": 0.5,
+        "relaxation": 0.3
+      },
+      "tags": [
+        "nature_dominant_preference",
+        "tranquility_seeking",
+        "privacy_need"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_レンタカー": 0.2,
+        "同行者": 0.4,
+        "県内消費額": 0.1,
+        "訪問目的_宿でのんびり過ごす": 0.6,
+        "訪問目的_花見や紅葉などの自然鑑賞": 0.5
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 2,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 2,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "周边饮食散步被映射成自然主导、宁静、隐私，忽略饮食散步且强加隐私。",
+      "suggestion": "确认消费、散步、休闲的真实组合。"
+    },
+    {
+      "question_id": "Q10",
+      "question": "宿泊や休憩に求めるものは？",
+      "option_number": 4,
+      "zero_based_index": 3,
+      "mapping_key": "option_4",
+      "option_text": "価格と満足度のバランスがよいこと",
+      "ui_weights": {
+        "food_value": 0.5,
+        "planning": 0.5,
+        "efficiency_touring": 0.3
+      },
+      "tags": [
+        "environment_neutrality",
+        "context_acceptance",
+        "adaptive_response"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_新幹線": 0.2,
+        "同行者": 0.3,
+        "情報収集_友人・知人": 0.1,
+        "訪問目的_各種体験（手作り、果物狩りなど）": 0.6000000000000001,
+        "訪問目的_名所、旧跡の観光": 0.3
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 0,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "价格满意平衡被映射成环境中性、情境接受、适应反应。",
+      "suggestion": "核对cost_performance_focus/value_seeking方向。"
+    },
+    {
+      "question_id": "Q11",
+      "question": "複数スポットの周遊についてどう思いますか？",
+      "option_number": 1,
+      "zero_based_index": 0,
+      "mapping_key": "option_1",
+      "option_text": "できるだけ多くのスポットを効率よく回りたい",
+      "ui_weights": {
+        "efficiency_touring": 1.0,
+        "planning": 0.6
+      },
+      "tags": [
+        "plan_adherence",
+        "logical_evaluation",
+        "control_orientation"
+      ],
+      "effective_behavior_contribution": {
+        "同行者": 0.30000000000000004,
+        "県内消費額": 0.2
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 3,
+        "relaxation": 0,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "部分相关",
+      "reason": "多点高效与理性规划有交集，但控制/计划遵循不表示多点密度。",
+      "suggestion": "核对multi_spot_hopping/efficiency_focus方向。"
+    },
+    {
+      "question_id": "Q11",
+      "question": "複数スポットの周遊についてどう思いますか？",
+      "option_number": 2,
+      "zero_based_index": 1,
+      "mapping_key": "option_2",
+      "option_text": "定番と発見型スポットを組み合わせたい",
+      "ui_weights": {
+        "exploration_experience": 0.8,
+        "efficiency_touring": 0.5,
+        "planning": 0.3
+      },
+      "tags": [
+        "relaxation_focus",
+        "stress_reduction_goal",
+        "subjective_satisfaction"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_自家用車": 0.2,
+        "同行者": 0.4,
+        "福井県に求めるもの": 0.1,
+        "訪問目的_宿でのんびり過ごす": 0.8
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 3,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "定番与发现组合被映射成放松、减压、主观满意。",
+      "suggestion": "确认覆盖经典与探索的组合；不能由本选项推断减压。"
+    },
+    {
+      "question_id": "Q11",
+      "question": "複数スポットの周遊についてどう思いますか？",
+      "option_number": 3,
+      "zero_based_index": 2,
+      "mapping_key": "option_3",
+      "option_text": "数は少なくてよいので深く楽しみたい",
+      "ui_weights": {
+        "relaxation": 0.8,
+        "nature": 0.3,
+        "exploration_experience": 0.3
+      },
+      "tags": [
+        "novelty_seeking",
+        "experience_embrace",
+        "experience_driven_choice"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_レンタカー": 0.1,
+        "同行者": 0.1,
+        "情報収集_インターネット・アプリ": 0.3,
+        "訪問目的_花見や紅葉などの自然鑑賞": 0.4
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 0,
+        "exploration_experience": 3,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "少点深游不意味着求新；当前新奇/拥抱体验未表达少点与深度。",
+      "suggestion": "核对慢住/深度体验的既有定义，不能创造新权重。"
+    },
+    {
+      "question_id": "Q11",
+      "question": "複数スポットの周遊についてどう思いますか？",
+      "option_number": 4,
+      "zero_based_index": 3,
+      "mapping_key": "option_4",
+      "option_text": "（当前UI不存在）",
+      "ui_weights": {},
+      "tags": [
+        "experience_over_planning",
+        "presence_focus",
+        "affective_priority"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_自家用車": 0.4,
+        "同行者": 0.4,
+        "県内消費額": 0.2,
+        "訪問目的_アウトドア（海水浴、釣り、登山など）": 0.2,
+        "訪問目的_花見や紅葉などの自然鑑賞": 0.2
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 1,
+        "relaxation": 1,
+        "exploration_experience": 1,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "不可达",
+      "reason": "映射有第4项，当前UI无此选项，不能给UI自动补造选项。",
+      "suggestion": "请提供原始题干/选项对照；保持legacy记录，不用于当前UI回答。"
+    },
+    {
+      "question_id": "Q12",
+      "question": "旅行後にどんな印象が残るとうれしいですか？",
+      "option_number": 1,
+      "zero_based_index": 0,
+      "mapping_key": "option_1",
+      "option_text": "思いがけない発見があった",
+      "ui_weights": {
+        "exploration_experience": 1.0,
+        "nature": 0.2
+      },
+      "tags": [
+        "advance_planning",
+        "plan_adherence",
+        "control_orientation"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_新幹線": 0.3,
+        "同行者": 0.30000000000000004,
+        "宿泊数（全体）": 0.5
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 3,
+        "relaxation": 0,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "意外发现被映射成预先计划、计划遵循和控制。",
+      "suggestion": "核对unexpected_reward_value/novelty_based_satisfaction等已有方向。"
+    },
+    {
+      "question_id": "Q12",
+      "question": "旅行後にどんな印象が残るとうれしいですか？",
+      "option_number": 2,
+      "zero_based_index": 1,
+      "mapping_key": "option_2",
+      "option_text": "しっかり癒やされて気分転換できた",
+      "ui_weights": {
+        "relaxation": 1.0,
+        "nature": 0.4
+      },
+      "tags": [
+        "efficiency_focus",
+        "time_optimization",
+        "logical_evaluation"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_レンタカー": 0.1,
+        "交通手段_新幹線": 0.4,
+        "同行者": 0.2,
+        "県内消費額": 0.2,
+        "訪問目的_名所、旧跡の観光": 0.3
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 1,
+        "relaxation": 0,
+        "exploration_experience": 0,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 2
+      },
+      "status": "冲突",
+      "reason": "疗愈换心情被映射成效率、时间优化、理性评价。",
+      "suggestion": "核对emotional_relaxation_value/stress_free_evaluation方向。"
+    },
+    {
+      "question_id": "Q12",
+      "question": "旅行後にどんな印象が残るとうれしいですか？",
+      "option_number": 3,
+      "zero_based_index": 2,
+      "mapping_key": "option_3",
+      "option_text": "おいしいものに出会えて満足できた",
+      "ui_weights": {
+        "food_value": 1.0,
+        "relaxation": 0.2
+      },
+      "tags": [
+        "emotion_driven_decision",
+        "intuition_reliance",
+        "subjective_satisfaction"
+      ],
+      "effective_behavior_contribution": {
+        "交通手段_自家用車": 0.2,
+        "同行者": 0.6000000000000001,
+        "情報収集_友人・知人": 0.3,
+        "訪問目的_花見や紅葉などの自然鑑賞": 0.3
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 0,
+        "relaxation": 1,
+        "exploration_experience": 2,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "部分相关",
+      "reason": "主观满意有交集，但情绪/直觉决策不能代表美食；没有饮食标签。",
+      "suggestion": "核对consumption_experience与满意评价的关系。"
+    },
+    {
+      "question_id": "Q12",
+      "question": "旅行後にどんな印象が残るとうれしいですか？",
+      "option_number": 4,
+      "zero_based_index": 3,
+      "mapping_key": "option_4",
+      "option_text": "行きたい場所をきちんと回れた達成感があった",
+      "ui_weights": {
+        "planning": 0.8,
+        "efficiency_touring": 0.8
+      },
+      "tags": [
+        "spontaneity_level",
+        "no_preplanning",
+        "low_control_need"
+      ],
+      "effective_behavior_contribution": {
+        "情報収集_友人・知人": 0.2,
+        "訪問目的_各種体験（手作り、果物狩りなど）": 1.4
+      },
+      "cluster_internal_keyword_hits": {
+        "planning": 2,
+        "relaxation": 1,
+        "exploration_experience": 1,
+        "food_value": 0,
+        "nature": 0,
+        "efficiency_touring": 0
+      },
+      "status": "冲突",
+      "reason": "按计划完成目的地被映射成自发、无预先规划、低控制，方向相反。",
+      "suggestion": "核对goal_achievement_focus/plan_success_evaluation等已有方向。"
+    }
+  ],
+  "weight_rows": [
+    {
+      "tag": "schedule_density_high",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_アウトドア（海水浴、釣り、登山など）": 0.6,
+        "同行者": 0.1
+      },
+      "excluded": {
+        "満足度": 0.3,
+        "満足度(商品・サービス)": 0.2,
+        "不便さ": 0.1
+      }
+    },
+    {
+      "tag": "multi_spot_hopping",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "交通手段_自家用車": 0.2,
+        "同行者": 0.1
+      },
+      "excluded": {
+        "エリア訪問回数": 0.7,
+        "満足度": 0.1
+      }
+    },
+    {
+      "tag": "pace_fast",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_名所、旧跡の観光": 0.2
+      },
+      "excluded": {
+        "満足度(商品・サービス)": 0.5,
+        "今後の来訪意向": 0.3,
+        "不便さ": 0.1
+      }
+    },
+    {
+      "tag": "schedule_density_low",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_宿でのんびり過ごす": 0.7,
+        "同行者": 0.2
+      },
+      "excluded": {
+        "満足度": 0.4,
+        "今後の来訪意向": 0.2
+      }
+    },
+    {
+      "tag": "stay_based_travel",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "宿泊数（全体）": 0.6,
+        "県内消費額": 0.4,
+        "福井県に求めるもの": 0.3
+      },
+      "excluded": {
+        "満足度": 0.1
+      }
+    },
+    {
+      "tag": "pace_slow",
+      "reachable_from_current_ui": true,
+      "effective": {},
+      "excluded": {
+        "満足度(商品・サービス)": 0.4,
+        "不便さ": 0.1,
+        "今後の来訪意向": 0.5
+      }
+    },
+    {
+      "tag": "plan_flexibility",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_まちあるき、都市散策": 0.5,
+        "情報収集_インターネット・アプリ": 0.6
+      },
+      "excluded": {
+        "満足度": 0.1
+      }
+    },
+    {
+      "tag": "adaptive_pacing",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "交通手段_レンタカー": 0.4,
+        "訪問目的_買い物、アウトレット": 0.3
+      },
+      "excluded": {
+        "満足度": 0.2
+      }
+    },
+    {
+      "tag": "on_site_adjustment",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.2
+      },
+      "excluded": {
+        "今後の来訪意向": 0.5,
+        "満足度": 0.3
+      }
+    },
+    {
+      "tag": "spontaneity_level",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_各種体験（手作り、果物狩りなど）": 0.7
+      },
+      "excluded": {
+        "満足度(商品・サービス)": 0.2,
+        "不便さ": 0.1
+      }
+    },
+    {
+      "tag": "uncertainty_acceptance",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "情報収集_友人・知人": 0.4,
+        "交通手段_自家用車": 0.3
+      },
+      "excluded": {
+        "満足度": 0.2
+      }
+    },
+    {
+      "tag": "intuitive_exploration",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "福井県に求めるもの": 0.5,
+        "訪問目的_花見や紅葉などの自然鑑賞": 0.4
+      },
+      "excluded": {
+        "満足度": 0.1
+      }
+    },
+    {
+      "tag": "advance_planning",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "交通手段_新幹線": 0.3,
+        "宿泊数（全体）": 0.5
+      },
+      "excluded": {
+        "満足度": 0.6,
+        "不便さ": 0.1
+      }
+    },
+    {
+      "tag": "structure_preference",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "推奨項目": 0.3
+      },
+      "excluded": {
+        "不便さ": 0.2,
+        "満足度(商品・サービス)": 0.4,
+        "今後の来訪意向": 0.1
+      }
+    },
+    {
+      "tag": "risk_avoidance",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "県内消費額": 0.4
+      },
+      "excluded": {
+        "今後の来訪意向": 0.5,
+        "満足度": 0.1
+      }
+    },
+    {
+      "tag": "balanced_planning",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "交通手段_レンタカー": 0.3,
+        "同行者": 0.3
+      },
+      "excluded": {
+        "満足度": 0.5,
+        "エリア訪問回数": 0.1
+      }
+    },
+    {
+      "tag": "controlled_flexibility",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "福井県に求めるもの": 0.2
+      },
+      "excluded": {
+        "エリア訪問回数": 0.4,
+        "満足度(商品・サービス)": 0.4
+      }
+    },
+    {
+      "tag": "information_preparedness",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "情報収集_観光パンフレット・ポスター": 0.5,
+        "情報収集_インターネット・アプリ": 0.3
+      },
+      "excluded": {
+        "満足度": 0.2
+      }
+    },
+    {
+      "tag": "minimal_planning",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_アウトドア（海水浴、釣り、登山など）": 0.5
+      },
+      "excluded": {
+        "満足度": 0.4,
+        "今後の来訪意向": 0.3
+      }
+    },
+    {
+      "tag": "situational_decision",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_まちあるき、都市散策": 0.5,
+        "交通手段_自家用車": 0.3,
+        "福井県に求めるもの": 0.2
+      },
+      "excluded": {}
+    },
+    {
+      "tag": "flexible_structure",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.1
+      },
+      "excluded": {
+        "満足度": 0.5,
+        "エリア訪問回数": 0.4
+      }
+    },
+    {
+      "tag": "no_preplanning",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_各種体験（手作り、果物狩りなど）": 0.7,
+        "情報収集_友人・知人": 0.2
+      },
+      "excluded": {
+        "満足度": 0.1
+      }
+    },
+    {
+      "tag": "impulsive_decision",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "交通手段_レンタカー": 0.4,
+        "訪問目的_テーマパーク（遊園地、動物園、博物館など）": 0.5
+      },
+      "excluded": {
+        "満足度(商品・サービス)": 0.1
+      }
+    },
+    {
+      "tag": "low_control_need",
+      "reachable_from_current_ui": true,
+      "effective": {},
+      "excluded": {
+        "満足度": 0.4,
+        "不便さ": 0.3,
+        "今後の来訪意向": 0.2
+      }
+    },
+    {
+      "tag": "fixed_companion",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.8,
+        "福井県に求めるもの": 0.1
+      },
+      "excluded": {
+        "満足度": 0.2
+      }
+    },
+    {
+      "tag": "relationship_stability",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.7,
+        "推奨項目": 0.1
+      },
+      "excluded": {
+        "満足度": 0.3
+      }
+    },
+    {
+      "tag": "shared_decision_making",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "推奨項目": 0.6,
+        "同行者": 0.4
+      },
+      "excluded": {
+        "満足度": 0.1
+      }
+    },
+    {
+      "tag": "peer_group_travel",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.8,
+        "訪問目的_テーマパーク（遊園地、動物園、博物館など）": 0.5
+      },
+      "excluded": {
+        "満足度": 0.2
+      }
+    },
+    {
+      "tag": "social_coordination",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.7,
+        "訪問目的_各種体験（手作り、果物狩りなど）": 0.5
+      },
+      "excluded": {
+        "満足度": 0.1
+      }
+    },
+    {
+      "tag": "consensus_orientation",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.6,
+        "福井県に求めるもの": 0.1
+      },
+      "excluded": {
+        "満足度": 0.4
+      }
+    },
+    {
+      "tag": "flexible_companion",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.5,
+        "訪問目的_まちあるき、都市散策": 0.5
+      },
+      "excluded": {
+        "満足度": 0.3
+      }
+    },
+    {
+      "tag": "context_dependent_choice",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.6,
+        "訪問目的_花見や紅葉などの自然鑑賞": 0.4
+      },
+      "excluded": {
+        "満足度": 0.2
+      }
+    },
+    {
+      "tag": "adaptive_social_style",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.5,
+        "情報収集_友人・知人": 0.4
+      },
+      "excluded": {
+        "満足度": 0.1
+      }
+    },
+    {
+      "tag": "solo_travel",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.9,
+        "推奨項目": 0.1
+      },
+      "excluded": {
+        "満足度": 0.1
+      }
+    },
+    {
+      "tag": "autonomy_preference",
+      "reachable_from_current_ui": true,
+      "effective": {},
+      "excluded": {
+        "満足度": 0.6,
+        "今後の来訪意向": 0.4,
+        "不便さ": 0.1
+      }
+    },
+    {
+      "tag": "independent_decision",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_まちあるき、都市散策": 0.3,
+        "同行者": 0.1
+      },
+      "excluded": {
+        "満足度": 0.7
+      }
+    },
+    {
+      "tag": "sightseeing_priority",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_名所、旧跡の観光": 0.8
+      },
+      "excluded": {
+        "満足度": 0.2,
+        "今後の来訪意向": 0.1
+      }
+    },
+    {
+      "tag": "landmark_orientation",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_名所、旧跡の観光": 0.7
+      },
+      "excluded": {
+        "今後の来訪意向": 0.3,
+        "満足度": 0.1
+      }
+    },
+    {
+      "tag": "coverage_maximization",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_テーマパーク（遊園地、動物園、博物館など）": 0.6,
+        "同行者": 0.1
+      },
+      "excluded": {
+        "満足度": 0.4
+      }
+    },
+    {
+      "tag": "consumption_experience",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_地元の美味しいものを食べる": 0.8,
+        "県内消費額": 0.6
+      },
+      "excluded": {
+        "満足度": 0.2
+      }
+    },
+    {
+      "tag": "local_culture_interest",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_各種体験（手作り、果物狩りなど）": 0.7
+      },
+      "excluded": {
+        "満足度": 0.3,
+        "今後の来訪意向": 0.1
+      }
+    },
+    {
+      "tag": "experience_driven_choice",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.1
+      },
+      "excluded": {
+        "満足度": 0.6,
+        "今後の来訪意向": 0.4
+      }
+    },
+    {
+      "tag": "relaxation_focus",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_宿でのんびり過ごす": 0.8
+      },
+      "excluded": {
+        "満足度": 0.4,
+        "不便さ": 0.2
+      }
+    },
+    {
+      "tag": "nature_preference",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_花見や紅葉などの自然鑑賞": 0.7
+      },
+      "excluded": {
+        "満足度": 0.3,
+        "今後の来訪意向": 0.1
+      }
+    },
+    {
+      "tag": "stress_reduction_goal",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "福井県に求めるもの": 0.1
+      },
+      "excluded": {
+        "満足度": 0.6,
+        "今後の来訪意向": 0.4
+      }
+    },
+    {
+      "tag": "exploratory_behavior",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_まちあるき、都市散策": 0.7,
+        "情報収集_インターネット・アプリ": 0.3
+      },
+      "excluded": {
+        "満足度": 0.2
+      }
+    },
+    {
+      "tag": "low_goal_constraint",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_テーマパーク（遊園地、動物園、博物館など）": 0.4,
+        "同行者": 0.1
+      },
+      "excluded": {
+        "満足度": 0.5
+      }
+    },
+    {
+      "tag": "opportunistic_activity",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "交通手段_自家用車": 0.3,
+        "情報収集_友人・知人": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "official_info_reliance",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "情報収集_観光協会等の案内所": 0.7,
+        "県内消費額": 0.1
+      },
+      "excluded": {
+        "満足度": 0.3
+      }
+    },
+    {
+      "tag": "authority_trust",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.2
+      },
+      "excluded": {
+        "満足度": 0.5,
+        "今後の来訪意向": 0.4
+      }
+    },
+    {
+      "tag": "risk_minimization",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "交通手段_新幹線": 0.2
+      },
+      "excluded": {
+        "不便さ": 0.6,
+        "満足度": 0.3
+      }
+    },
+    {
+      "tag": "peer_review_reliance",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "情報収集_友人・知人": 0.8,
+        "同行者": 0.1
+      },
+      "excluded": {
+        "満足度": 0.3
+      }
+    },
+    {
+      "tag": "trend_sensitivity",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "訪問目的_買い物、アウトレット": 0.4
+      },
+      "excluded": {
+        "満足度": 0.5,
+        "今後の来訪意向": 0.3
+      }
+    },
+    {
+      "tag": "social_validation_need",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.3,
+        "情報収集_Twitter": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "multi_source_validation",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "情報収集_インターネット・アプリ": 0.7
+      },
+      "excluded": {
+        "満足度": 0.4,
+        "今後の来訪意向": 0.2
+      }
+    },
+    {
+      "tag": "balanced_information_use",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_各種体験（手作り、果物狩りなど）": 0.3,
+        "交通手段_自家用車": 0.2
+      },
+      "excluded": {
+        "満足度": 0.5
+      }
+    },
+    {
+      "tag": "comparison_orientation",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.3,
+        "県内消費額": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "low_information_need",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_花見や紅葉などの自然鑑賞": 0.3
+      },
+      "excluded": {
+        "満足度": 0.4,
+        "今後の来訪意向": 0.3
+      }
+    },
+    {
+      "tag": "intuition_based_choice",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "交通手段_レンタカー": 0.3,
+        "情報収集_友人・知人": 0.2
+      },
+      "excluded": {
+        "満足度": 0.5
+      }
+    },
+    {
+      "tag": "experience_over_planning",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "同行者": 0.4,
+        "訪問目的_アウトドア（海水浴、釣り、登山など）": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "plan_adherence",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.2
+      },
+      "excluded": {
+        "満足度": 0.7,
+        "今後の来訪意向": 0.3
+      }
+    },
+    {
+      "tag": "change_resistance",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "交通手段_在来線": 0.1
+      },
+      "excluded": {
+        "満足度(商品・サービス)": 0.6,
+        "不便さ": 0.3
+      }
+    },
+    {
+      "tag": "control_orientation",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.1
+      },
+      "excluded": {
+        "満足度": 0.5,
+        "今後の来訪意向": 0.4
+      }
+    },
+    {
+      "tag": "managed_flexibility",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "交通手段_自家用車": 0.3,
+        "情報収集_インターネット・アプリ": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "risk_awareness",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "県内消費額": 0.2
+      },
+      "excluded": {
+        "満足度": 0.5,
+        "今後の来訪意向": 0.3
+      }
+    },
+    {
+      "tag": "conditional_adjustment",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_名所、旧跡の観光": 0.3,
+        "同行者": 0.1
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "adaptive_response",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_各種体験（手作り、果物狩りなど）": 0.4,
+        "情報収集_友人・知人": 0.1
+      },
+      "excluded": {
+        "満足度": 0.5
+      }
+    },
+    {
+      "tag": "uncertainty_tolerance",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.3,
+        "訪問目的_アウトドア（海水浴、釣り、登山など）": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "situational_flexibility",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "福井県に求めるもの": 0.1
+      },
+      "excluded": {
+        "満足度": 0.5,
+        "今後の来訪意向": 0.4
+      }
+    },
+    {
+      "tag": "novelty_seeking",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_花見や紅葉などの自然鑑賞": 0.4,
+        "情報収集_インターネット・アプリ": 0.3
+      },
+      "excluded": {
+        "満足度": 0.7
+      }
+    },
+    {
+      "tag": "risk_acceptance",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.3,
+        "訪問目的_各種体験（手作り、果物狩りなど）": 0.2
+      },
+      "excluded": {
+        "満足度": 0.5
+      }
+    },
+    {
+      "tag": "experience_embrace",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "交通手段_レンタカー": 0.1
+      },
+      "excluded": {
+        "満足度": 0.6,
+        "今後の来訪意向": 0.4
+      }
+    },
+    {
+      "tag": "efficiency_focus",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "交通手段_新幹線": 0.4,
+        "同行者": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "logical_evaluation",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "県内消費額": 0.2
+      },
+      "excluded": {
+        "満足度": 0.5,
+        "今後の来訪意向": 0.3
+      }
+    },
+    {
+      "tag": "time_optimization",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_名所、旧跡の観光": 0.3,
+        "交通手段_レンタカー": 0.1
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "cost_performance_focus",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "県内消費額": 0.4,
+        "交通手段_自家用車": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "budget_optimization",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.2
+      },
+      "excluded": {
+        "満足度": 0.5,
+        "今後の来訪意向": 0.3
+      }
+    },
+    {
+      "tag": "value_comparison",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "交通手段_レンタカー": 0.4,
+        "訪問目的_買い物、アウトレット": 0.1
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "emotion_driven_decision",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_花見や紅葉などの自然鑑賞": 0.3
+      },
+      "excluded": {
+        "満足度": 0.7,
+        "今後の来訪意向": 0.2
+      }
+    },
+    {
+      "tag": "subjective_satisfaction",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.4,
+        "交通手段_自家用車": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "affective_priority",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "訪問目的_花見や紅葉などの自然鑑賞": 0.2
+      },
+      "excluded": {
+        "満足度": 0.5,
+        "今後の来訪意向": 0.3
+      }
+    },
+    {
+      "tag": "intuition_reliance",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "情報収集_友人・知人": 0.3,
+        "同行者": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "impulse_following",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "訪問目的_各種体験（手作り、果物狩りなど）": 0.3
+      },
+      "excluded": {
+        "満足度": 0.7,
+        "今後の来訪意向": 0.2
+      }
+    },
+    {
+      "tag": "non_analytical_choice",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "同行者": 0.4,
+        "情報収集_インターネット・アプリ": 0.1
+      },
+      "excluded": {
+        "満足度": 0.5
+      }
+    },
+    {
+      "tag": "cost_minimization",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "交通手段_自家用車": 0.4,
+        "県内消費額": 0.3
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "budget_constraint_strict",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.1
+      },
+      "excluded": {
+        "満足度": 0.5,
+        "今後の来訪意向": 0.4
+      }
+    },
+    {
+      "tag": "price_sensitivity",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_買い物、アウトレット": 0.3,
+        "交通手段_新幹線": 0.1
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "value_seeking",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "県内消費額": 0.4,
+        "交通手段_レンタカー": 0.2
+      },
+      "excluded": {
+        "満足度": 0.7
+      }
+    },
+    {
+      "tag": "balanced_spending",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "同行者": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6,
+        "今後の来訪意向": 0.3
+      }
+    },
+    {
+      "tag": "cost_benefit_analysis",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_地元の美味しいものを食べる": 0.4,
+        "交通手段_自家用車": 0.1
+      },
+      "excluded": {
+        "満足度": 0.5
+      }
+    },
+    {
+      "tag": "experience_investment",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "交通手段_レンタカー": 0.3,
+        "県内消費額": 0.4
+      },
+      "excluded": {
+        "満足度": 0.7
+      }
+    },
+    {
+      "tag": "quality_priority",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_宿でのんびり過ごす": 0.4,
+        "同行者": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "willingness_to_pay",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "交通手段_自家用車": 0.2
+      },
+      "excluded": {
+        "満足度": 0.5,
+        "今後の来訪意向": 0.3
+      }
+    },
+    {
+      "tag": "low_budget_concern",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "訪問目的_各種体験（手作り、果物狩りなど）": 0.4,
+        "同行者": 0.3
+      },
+      "excluded": {
+        "満足度": 0.5
+      }
+    },
+    {
+      "tag": "spending_flexibility",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "県内消費額": 0.3,
+        "情報収集_インターネット・アプリ": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "impulse_spending",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "交通手段_レンタカー": 0.2,
+        "訪問目的_買い物、アウトレット": 0.4
+      },
+      "excluded": {
+        "満足度": 0.7
+      }
+    },
+    {
+      "tag": "urban_preference",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_まちあるき、都市散策": 0.6,
+        "交通手段_新幹線": 0.3
+      },
+      "excluded": {
+        "満足度": 0.4
+      }
+    },
+    {
+      "tag": "accessibility_priority",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "同行者": 0.3,
+        "交通手段_自家用車": 0.2
+      },
+      "excluded": {
+        "満足度": 0.5
+      }
+    },
+    {
+      "tag": "infrastructure_dependence",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "交通手段_レンタカー": 0.4,
+        "県内消費額": 0.1
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "mixed_environment_preference",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_花見や紅葉などの自然鑑賞": 0.4,
+        "同行者": 0.3
+      },
+      "excluded": {
+        "満足度": 0.7
+      }
+    },
+    {
+      "tag": "balance_orientation",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "交通手段_自家用車": 0.3,
+        "訪問目的_名所、旧跡の観光": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "variety_seeking",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "訪問目的_各種体験（手作り、果物狩りなど）": 0.2
+      },
+      "excluded": {
+        "満足度": 0.5,
+        "今後の来訪意向": 0.3
+      }
+    },
+    {
+      "tag": "nature_dominant_preference",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_花見や紅葉などの自然鑑賞": 0.5,
+        "交通手段_レンタカー": 0.2
+      },
+      "excluded": {
+        "満足度": 0.7
+      }
+    },
+    {
+      "tag": "tranquility_seeking",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.4,
+        "訪問目的_宿でのんびり過ごす": 0.3
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "low_stimulation_need",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "交通手段_自家用車": 0.1
+      },
+      "excluded": {
+        "満足度": 0.5,
+        "今後の来訪意向": 0.3
+      }
+    },
+    {
+      "tag": "environment_neutrality",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_名所、旧跡の観光": 0.3,
+        "交通手段_新幹線": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "context_acceptance",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.3,
+        "訪問目的_各種体験（手作り、果物狩りなど）": 0.2
+      },
+      "excluded": {
+        "満足度": 0.5
+      }
+    },
+    {
+      "tag": "low_place_attachment",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "交通手段_レンタカー": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6,
+        "今後の来訪意向": 0.3
+      }
+    },
+    {
+      "tag": "social_engagement_high",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "同行者": 0.5,
+        "情報収集_友人・知人": 0.2
+      },
+      "excluded": {
+        "満足度": 0.7
+      }
+    },
+    {
+      "tag": "interaction_seeking",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_各種体験（手作り、果物狩りなど）": 0.3,
+        "交通手段_自家用車": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "openness_to_others",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "同行者": 0.4
+      },
+      "excluded": {
+        "満足度": 0.5,
+        "今後の来訪意向": 0.1
+      }
+    },
+    {
+      "tag": "situational_sociality",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_名所、旧跡の観光": 0.4,
+        "交通手段_レンタカー": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "moderate_interaction",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "同行者": 0.3,
+        "県内消費額": 0.2
+      },
+      "excluded": {
+        "満足度": 0.5
+      }
+    },
+    {
+      "tag": "selective_engagement",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "訪問目的_各種体験（手作り、果物狩りなど）": 0.1
+      },
+      "excluded": {
+        "満足度": 0.6,
+        "今後の来訪意向": 0.4
+      }
+    },
+    {
+      "tag": "social_boundary_preference",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "同行者": 0.4,
+        "交通手段_自家用車": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "privacy_need",
+      "reachable_from_current_ui": true,
+      "effective": {
+        "訪問目的_宿でのんびり過ごす": 0.3,
+        "県内消費額": 0.1
+      },
+      "excluded": {
+        "満足度": 0.5
+      }
+    },
+    {
+      "tag": "limited_interaction",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "交通手段_レンタカー": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6,
+        "今後の来訪意向": 0.4
+      }
+    },
+    {
+      "tag": "solitude_preference",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "同行者": 0.5,
+        "情報収集_友人・知人": 0.2
+      },
+      "excluded": {
+        "満足度": 0.7
+      }
+    },
+    {
+      "tag": "interaction_avoidance",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "訪問目的_宿でのんびり過ごす": 0.3,
+        "交通手段_自家用車": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "self_contained_travel",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "県内消費額": 0.1
+      },
+      "excluded": {
+        "満足度": 0.5,
+        "今後の来訪意向": 0.4
+      }
+    },
+    {
+      "tag": "memory_preservation_high",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "同行者": 0.3,
+        "情報収集_宿泊施設": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "content_creation_tendency",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "訪問目的_各種体験（手作り、果物狩りなど）": 0.3,
+        "交通手段_自家用車": 0.2
+      },
+      "excluded": {
+        "満足度": 0.5
+      }
+    },
+    {
+      "tag": "share_orientation",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "同行者": 0.1
+      },
+      "excluded": {
+        "満足度": 0.6,
+        "今後の来訪意向": 0.4
+      }
+    },
+    {
+      "tag": "selective_memory",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "訪問目的_名所、旧跡の観光": 0.4,
+        "交通手段_レンタカー": 0.2
+      },
+      "excluded": {
+        "満足度": 0.7
+      }
+    },
+    {
+      "tag": "curation_behavior",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "同行者": 0.3,
+        "情報収集_インターネット・アプリ": 0.1
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "meaningful_moment_focus",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "県内消費額": 0.2
+      },
+      "excluded": {
+        "満足度": 0.5,
+        "今後の来訪意向": 0.4
+      }
+    },
+    {
+      "tag": "casual_recording",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "交通手段_自家用車": 0.3,
+        "訪問目的_各種体験（手作り、果物狩りなど）": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6
+      }
+    },
+    {
+      "tag": "low_documentation_need",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "同行者": 0.3,
+        "情報収集_友人・知人": 0.1
+      },
+      "excluded": {
+        "満足度": 0.5
+      }
+    },
+    {
+      "tag": "experience_first",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "県内消費額": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6,
+        "今後の来訪意向": 0.4
+      }
+    },
+    {
+      "tag": "memory_internalization",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "訪問目的_宿でのんびり過ごす": 0.4,
+        "交通手段_レンタカー": 0.2
+      },
+      "excluded": {
+        "満足度": 0.7
+      }
+    },
+    {
+      "tag": "anti_documentation",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "同行者": 0.3
+      },
+      "excluded": {
+        "満足度": 0.6,
+        "今後の来訪意向": 0.1
+      }
+    },
+    {
+      "tag": "presence_focus",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "交通手段_自家用車": 0.4,
+        "県内消費額": 0.2
+      },
+      "excluded": {
+        "満足度": 0.5
+      }
+    },
+    {
+      "tag": "plan_success_evaluation",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "訪問目的_名所、旧跡の観光": 0.4,
+        "交通手段_レンタカー": 0.3
+      },
+      "excluded": {
+        "満足度": 0.7
+      }
+    },
+    {
+      "tag": "error_avoidance_satisfaction",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "同行者": 0.3
+      },
+      "excluded": {
+        "満足度": 0.6,
+        "今後の来訪意向": 0.2
+      }
+    },
+    {
+      "tag": "process_stability_value",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "交通手段_自家用車": 0.3,
+        "県内消費額": 0.1
+      },
+      "excluded": {
+        "満足度": 0.5
+      }
+    },
+    {
+      "tag": "goal_achievement_focus",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "訪問目的_名所、旧跡の観光": 0.5,
+        "同行者": 0.3
+      },
+      "excluded": {
+        "満足度": 0.7
+      }
+    },
+    {
+      "tag": "outcome_orientation",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "交通手段_レンタカー": 0.4
+      },
+      "excluded": {
+        "満足度": 0.6,
+        "今後の来訪意向": 0.2
+      }
+    },
+    {
+      "tag": "purpose_driven_satisfaction",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "同行者": 0.3,
+        "県内消費額": 0.1
+      },
+      "excluded": {
+        "満足度": 0.5
+      }
+    },
+    {
+      "tag": "emotional_relaxation_value",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "訪問目的_宿でのんびり過ごす": 0.5,
+        "交通手段_レンタカー": 0.2
+      },
+      "excluded": {
+        "満足度": 0.7
+      }
+    },
+    {
+      "tag": "comfort_priority",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "同行者": 0.4
+      },
+      "excluded": {
+        "満足度": 0.6,
+        "今後の来訪意向": 0.2
+      }
+    },
+    {
+      "tag": "stress_free_evaluation",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "交通手段_自家用車": 0.3,
+        "県内消費額": 0.1
+      },
+      "excluded": {
+        "満足度": 0.5
+      }
+    },
+    {
+      "tag": "novelty_based_satisfaction",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "訪問目的_各種体験（手作り、果物狩りなど）": 0.4,
+        "同行者": 0.3
+      },
+      "excluded": {
+        "満足度": 0.7
+      }
+    },
+    {
+      "tag": "unexpected_reward_value",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "交通手段_レンタカー": 0.2
+      },
+      "excluded": {
+        "満足度": 0.6,
+        "今後の来訪意向": 0.3
+      }
+    },
+    {
+      "tag": "exploration_reward",
+      "reachable_from_current_ui": false,
+      "effective": {
+        "同行者": 0.3,
+        "県内消費額": 0.1
+      },
+      "excluded": {
+        "満足度": 0.5
+      }
+    }
+  ],
+  "classification_features": [
+    "交通手段_レンタカー",
+    "交通手段_在来線",
+    "交通手段_新幹線",
+    "交通手段_自家用車",
+    "同行者",
+    "宿泊数（全体）",
+    "情報収集_Twitter",
+    "情報収集_インターネット・アプリ",
+    "情報収集_友人・知人",
+    "情報収集_宿泊施設",
+    "情報収集_観光パンフレット・ポスター",
+    "情報収集_観光協会等の案内所",
+    "推奨項目",
+    "県内消費額",
+    "福井県に求めるもの",
+    "訪問目的_まちあるき、都市散策",
+    "訪問目的_アウトドア（海水浴、釣り、登山など）",
+    "訪問目的_テーマパーク（遊園地、動物園、博物館など）",
+    "訪問目的_各種体験（手作り、果物狩りなど）",
+    "訪問目的_名所、旧跡の観光",
+    "訪問目的_地元の美味しいものを食べる",
+    "訪問目的_宿でのんびり過ごす",
+    "訪問目的_花見や紅葉などの自然鑑賞",
+    "訪問目的_買い物、アウトレット"
+  ],
+  "reachable_tag_count": 94,
+  "always_zero_features_from_current_ui": [
+    "情報収集_宿泊施設"
+  ],
+  "assets_sha256": {
+    "cluster_top_places_20.json": "6604cdd87c56908f238ed21ea0e84f6b772801e6da8893bc15602f3d7a568389",
+    "cluster_trait_profiles.json": "bf40910ae4761594e124067eea9cd7e06009590ee0a3142245ed2ac2ce6ba2f4",
+    "psych144_to_53_weights.fixed-new.json": "fda51cdd705cb4cfa8b7df8dbb7d1a3d0535896da4449ca2c37bfbd6c62d12a1",
+    "questions12_to_psych144.json": "754dd2f67bd22a2bc81f497b5003eb5ce9b2822cb876c64044de3838bdbeefda",
+    "travel_cluster_profiles_20.json": "e66ab1a16cfedfdf4f18f1bb119a338b65c336d9eeaec1ea38111bcd8e590ec1"
+  }
+}

@@ -1,0 +1,20 @@
+# Cloud Run ソースデプロイ時にアップロードしないファイル
+# 本番側（evaluation-service-3flash/.gcloudignore）と同じく .gitignore を取り込む方式。
+# .gitignore の対象（.env・__pycache__・一時ファイル・src/tools/compare_out* などの検証出力）は
+# そのままデプロイからも除外される
+#!include:.gitignore
+.gcloudignore
+.git
+.gitignore
+
+# Excel が開いている間に生成される排他ロックファイル（読み取り不可でアーカイブ失敗の原因）
+~$*
+**/~$*
+
+# 実行時に不要（git 管理は維持する）
+# 施設一覧の元 Excel。hotels.json / restaurants.json に変換済みで、convert*.py は手動実行のみ
+*.xlsx
+# 本番環境変数の記録（デプロイは --update-env-vars で行う）
+deploy/
+# アンケート回答のエクスポート（src/tools/analysis/04_survey_topbox_72h.py が手動分析で読むだけ。アプリ実行時は参照しない）
+data/survey_responses_*.csv

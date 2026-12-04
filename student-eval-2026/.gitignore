@@ -1,0 +1,21 @@
+﻿# Environment files
+.env
+env.yaml
+service-account.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# 一時ファイル（実行時にカレントディレクトリへ生成され、eval_main.py が生成直後に読む。2026-10-27 に追跡を解除）
+integrated_vertical_carousel.html
+
+# Claude Code
+.claude/
+tmpclaude-*
+
+# 検証ツールの出力（モデル比較・実生成検証のダンプ。デプロイにも含めない: .gcloudignore が #!include で参照）
+src/tools/compare_out*/
+src/tools/verify_out*/
+src/tools/diag_out/

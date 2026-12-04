@@ -1,0 +1,54 @@
+{
+  "schema_version": "phase3a_synthetic_v1",
+  "synthetic_only": true,
+  "hotel_order_seed": 20261124,
+  "pinned_configuration": {
+    "BIGQUERY_GEMINI_MODEL": "gemini_model_3_8_flash",
+    "GEMINI_THINKING_LEVEL": "LOW",
+    "GEMINI_MAX_OUTPUT_TOKENS": "8192",
+    "FIXED_SPOT_BOOST": "3.0",
+    "KEYWORD_MATCH_SCALE": "1.0"
+  },
+  "cases": [
+    {
+      "id": "A",
+      "mode": "baseline",
+      "retrieval_group": "AB",
+      "profile": {
+        "gender": "女",
+        "age_group": "30代",
+        "prefecture": "関東",
+        "companions": "友人",
+        "travel_month": "5月",
+        "travel_request": "福井駅を9時に出発し18時に戻る日帰り旅行です。公共交通で自然景観と歴史を楽しみ、昼食は地元料理を希望します。宿泊はしません。移動や休憩に無理のない計画にしてください。"
+      }
+    },
+    {
+      "id": "B",
+      "mode": "psychological_v11",
+      "retrieval_group": "AB",
+      "travel_style_answers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "profile": {
+        "gender": "女",
+        "age_group": "30代",
+        "prefecture": "関東",
+        "companions": "友人",
+        "travel_month": "5月",
+        "travel_request": "福井駅を9時に出発し18時に戻る日帰り旅行です。公共交通で自然景観と歴史を楽しみ、昼食は地元料理を希望します。宿泊はしません。移動や休憩に無理のない計画にしてください。"
+      }
+    },
+    {
+      "id": "C",
+      "mode": "baseline",
+      "retrieval_group": "C",
+      "profile": {
+        "gender": "女",
+        "age_group": "30代",
+        "prefecture": "関東",
+        "companions": "友人",
+        "travel_month": "5月",
+        "travel_request": "福井駅発着の一泊二日旅行です。公共交通を使い、歴史と自然景観、地元料理を楽しみたいです。初日は温泉のある宿に一泊し、二日目18時までに福井駅へ戻ります。宿の正式名称と選定理由を示してください。"
+      }
+    }
+  ]
+}

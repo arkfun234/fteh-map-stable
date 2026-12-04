@@ -1,0 +1,15 @@
+.venv/
+.pip-cache/
+_validation/
+_snapshot_builder.py
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+local_experiments/
+_temp/
+*.log
+*.sqlite*
+*.db
+MAP_STABLE_SHA256.json

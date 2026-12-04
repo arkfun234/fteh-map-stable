@@ -1,0 +1,1047 @@
+{
+ "description": "スポットのうち宿泊施設にあたるものの id 一覧（tools/build_lodging_spots.py が機械的に生成。手で編集しない）",
+ "source": {
+  "spots": "data/spots_from_bigquery.json",
+  "spot_count": 932,
+  "hotels": "src/hotels.json",
+  "hotels_joined": 44
+ },
+ "count": 95,
+ "spots": [
+  {
+   "id": "detail_1323",
+   "name": "ホテルうみんぴあ",
+   "category": "バリアフリー",
+   "reasons": [
+    "hotels_json",
+    "name"
+   ],
+   "hotel_name": "オーシャンリゾートホテル＆スパうみんぴあ"
+  },
+  {
+   "id": "detail_4007",
+   "name": "ちひろ",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay"
+   ]
+  },
+  {
+   "id": "detail_4008",
+   "name": "汐風の館七福",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay"
+   ]
+  },
+  {
+   "id": "detail_4009",
+   "name": "さかな遊びの宿。やまちょう",
+   "category": null,
+   "reasons": [
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4035",
+   "name": "海",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay"
+   ],
+   "uncertain": "宿泊施設と判定したが、根拠は説明文の「旅館」だけ（他の施設への言及の可能性）"
+  },
+  {
+   "id": "detail_4043",
+   "name": "越前海の家　民宿　品野",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "name"
+   ],
+   "hotel_name": "越前海の宿 民宿品野"
+  },
+  {
+   "id": "detail_4098",
+   "name": "ホテル割烹石丸",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay",
+    "name"
+   ],
+   "hotel_name": "ホテル割烹 石丸"
+  },
+  {
+   "id": "detail_4109",
+   "name": "旅館　浜富",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay",
+    "name"
+   ],
+   "hotel_name": "越前ダイビング 越前がに 浜富旅館"
+  },
+  {
+   "id": "detail_4110",
+   "name": "旅館　甚平",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "name"
+   ],
+   "hotel_name": "旅館 甚平"
+  },
+  {
+   "id": "detail_4112",
+   "name": "こはち",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay"
+   ]
+  },
+  {
+   "id": "detail_4113",
+   "name": "秀竹",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json"
+   ],
+   "hotel_name": "秀竹旅館"
+  },
+  {
+   "id": "detail_4114",
+   "name": "漁師の温泉宿　岩本屋",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "name"
+   ],
+   "hotel_name": "越前玉川の宿 岩本屋"
+  },
+  {
+   "id": "detail_4116",
+   "name": "料理旅館　平成",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "name"
+   ],
+   "hotel_name": "料理旅館 平成"
+  },
+  {
+   "id": "detail_4132",
+   "name": "出島荘",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay",
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4148",
+   "name": "民宿なかじま",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay",
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4150",
+   "name": "民宿　明治",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay",
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4155",
+   "name": "民宿いたもと",
+   "category": "温泉",
+   "reasons": [
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4172",
+   "name": "漁師の宿 「長谷」",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay",
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4175",
+   "name": "海香の宿　波華楼",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay",
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4182",
+   "name": "三四郎",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay"
+   ]
+  },
+  {
+   "id": "detail_4183",
+   "name": "はまと",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay"
+   ],
+   "uncertain": "宿泊施設と判定したが、根拠は説明文の「旅館」だけ（他の施設への言及の可能性）"
+  },
+  {
+   "id": "detail_4256",
+   "name": "民宿けいしん",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay",
+    "name"
+   ],
+   "hotel_name": "民宿 けいしん"
+  },
+  {
+   "id": "detail_4265",
+   "name": "越前厨温泉 あらき",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay"
+   ],
+   "hotel_name": "越前くりや温泉 あらき"
+  },
+  {
+   "id": "detail_4273",
+   "name": "漁場の宿　はっとり",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay",
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4299",
+   "name": "アズイン福井",
+   "category": "ガイド",
+   "reasons": [
+    "hotels_json"
+   ],
+   "hotel_name": "アズイン福井"
+  },
+  {
+   "id": "detail_4303",
+   "name": "割烹旅館　越前満月",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay",
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4305",
+   "name": "河甚旅館",
+   "category": "ガイド",
+   "reasons": [
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4306",
+   "name": "亀の井ホテル　福井",
+   "category": "クレジットカードOK",
+   "reasons": [
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4308",
+   "name": "国民宿舎　鷹巣荘",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay",
+    "name"
+   ],
+   "hotel_name": "国民宿舎 鷹巣荘"
+  },
+  {
+   "id": "detail_4309",
+   "name": "小玉旅館",
+   "category": null,
+   "reasons": [
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4313",
+   "name": "汐満荘",
+   "category": null,
+   "reasons": [
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4314",
+   "name": "民宿　陣屋",
+   "category": "歴史・文化・史跡",
+   "reasons": [
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4317",
+   "name": "大安寺温泉　萬松閣",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay"
+   ],
+   "hotel_name": "大安寺温泉 萬松閣"
+  },
+  {
+   "id": "detail_4324",
+   "name": "福井アカデミアホテル",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay",
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4325",
+   "name": "リバージュアケボノ",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay"
+   ],
+   "hotel_name": "ホテル リバージュアケボノ"
+  },
+  {
+   "id": "detail_4367",
+   "name": "北国グランドホテル",
+   "category": "温泉",
+   "reasons": [
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4407",
+   "name": "若狭の宿　若狭ふぐとカニのホテルせくみ屋",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay",
+    "name"
+   ],
+   "hotel_name": "夕雅と旬彩の宿　せくみ屋"
+  },
+  {
+   "id": "detail_4414",
+   "name": "九頭竜ホテル　フレアール和泉",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "name"
+   ],
+   "hotel_name": "九頭竜フレアール和泉"
+  },
+  {
+   "id": "detail_4442",
+   "name": "ホテルハーヴェストスキージャム勝山",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay",
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4445",
+   "name": "横倉鉱泉",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay"
+   ]
+  },
+  {
+   "id": "detail_4450",
+   "name": "三六温泉神明苑",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay"
+   ]
+  },
+  {
+   "id": "detail_4456",
+   "name": "あわら温泉グランドホテル",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay",
+    "name"
+   ],
+   "hotel_name": "あわら温泉グランドホテル"
+  },
+  {
+   "id": "detail_4457",
+   "name": "ホテル八木",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "name"
+   ],
+   "hotel_name": "ホテル八木"
+  },
+  {
+   "id": "detail_4461",
+   "name": "グランディア芳泉",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay"
+   ],
+   "hotel_name": "グランディア芳泉"
+  },
+  {
+   "id": "detail_4464",
+   "name": "清風荘",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "name"
+   ],
+   "hotel_name": "清風荘"
+  },
+  {
+   "id": "detail_4465",
+   "name": "政竜閣",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay"
+   ],
+   "hotel_name": "あわら温泉 政竜閣"
+  },
+  {
+   "id": "detail_4467",
+   "name": "越前あわら温泉　つるや",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay"
+   ],
+   "hotel_name": "おとなの湯宿　つるや"
+  },
+  {
+   "id": "detail_4469",
+   "name": "白和荘",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay",
+    "name"
+   ],
+   "hotel_name": "白和荘"
+  },
+  {
+   "id": "detail_4470",
+   "name": "越前あわら温泉　長谷川",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json"
+   ],
+   "hotel_name": "旅館 長谷川"
+  },
+  {
+   "id": "detail_4471",
+   "name": "花の宿福寿",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay",
+    "name"
+   ],
+   "hotel_name": "花の宿 福寿"
+  },
+  {
+   "id": "detail_4473",
+   "name": "北陸 福井 あわら温泉美松",
+   "category": "温泉,お土産店・商業施設",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay"
+   ],
+   "hotel_name": "美松"
+  },
+  {
+   "id": "detail_4474",
+   "name": "ぐらばあ亭",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay"
+   ]
+  },
+  {
+   "id": "detail_4475",
+   "name": "ゆ楽",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay"
+   ],
+   "hotel_name": "あわら温泉 庭園の宿 ゆ楽 YURAKU"
+  },
+  {
+   "id": "detail_4476",
+   "name": "まつや千千",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json"
+   ],
+   "hotel_name": "まつや千千"
+  },
+  {
+   "id": "detail_4478",
+   "name": "みのや泰平閣",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json"
+   ],
+   "hotel_name": "みのや泰平閣"
+  },
+  {
+   "id": "detail_4480",
+   "name": "夢屋　華筑紫",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay"
+   ],
+   "uncertain": "宿泊施設と判定したが、根拠は説明文の「旅館」だけ（他の施設への言及の可能性）"
+  },
+  {
+   "id": "detail_4483",
+   "name": "あわら北潟温泉 hanaゆらり",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay"
+   ],
+   "hotel_name": "あわら北潟温泉hanaゆらり"
+  },
+  {
+   "id": "detail_4489",
+   "name": "しきぶ温泉　湯楽里",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay"
+   ],
+   "hotel_name": "しきぶ温泉湯楽里（ゆらり）"
+  },
+  {
+   "id": "detail_4499",
+   "name": "憩いの宿なかもと",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay",
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4500",
+   "name": "三国温泉 お宿あらや",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay",
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4508",
+   "name": "ペンション　シャロット",
+   "category": "温泉",
+   "reasons": [
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4518",
+   "name": "丸岡温泉たけくらべ",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json"
+   ],
+   "hotel_name": "丸岡温泉 たけくらべ"
+  },
+  {
+   "id": "detail_4519",
+   "name": "三国観光ホテル",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay",
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4539",
+   "name": "渓流温泉　冠荘",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay",
+    "name"
+   ],
+   "hotel_name": "渓流温泉 冠荘"
+  },
+  {
+   "id": "detail_4548",
+   "name": "花はす温泉　そまやま",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay"
+   ]
+  },
+  {
+   "id": "detail_4554",
+   "name": "越前陶芸村　花みずき温泉　若竹荘",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay",
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4563",
+   "name": "こばせ",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay"
+   ],
+   "hotel_name": "ふるさとの宿 こばせ"
+  },
+  {
+   "id": "detail_4569",
+   "name": "泰澄の杜",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay"
+   ]
+  },
+  {
+   "id": "detail_4582",
+   "name": "りぞうと旅館　宿かり",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay",
+    "name"
+   ],
+   "hotel_name": "りぞうと旅館 宿かり"
+  },
+  {
+   "id": "detail_4583",
+   "name": "料理宿やまざき",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay",
+    "name"
+   ],
+   "hotel_name": "料理宿やまざき"
+  },
+  {
+   "id": "detail_4586",
+   "name": "金龍",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay"
+   ],
+   "hotel_name": "くりや温泉 料理旅館 金龍"
+  },
+  {
+   "id": "detail_4587",
+   "name": "旅館はまゆう",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay",
+    "name"
+   ],
+   "hotel_name": "越前海岸 はまゆう 松石庵"
+  },
+  {
+   "id": "detail_4597",
+   "name": "ザ　グランリゾート三方五湖",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay"
+   ],
+   "uncertain": "宿泊施設と判定したが、根拠は説明文の「ホテル」だけ（他の施設への言及の可能性）"
+  },
+  {
+   "id": "detail_4639",
+   "name": "レインボーマリン",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay"
+   ]
+  },
+  {
+   "id": "detail_4699",
+   "name": "若狭町観光ホテル水月花",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay",
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4700",
+   "name": "若狭の宿えびす荘",
+   "category": "温泉",
+   "reasons": [
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4701",
+   "name": "今庄365温泉　やすらぎ",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json"
+   ],
+   "hotel_name": "今庄365温泉やすらぎ"
+  },
+  {
+   "id": "detail_4703",
+   "name": "法恩寺温泉「ささゆり」",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay"
+   ],
+   "uncertain": "宿泊施設と判定したが、説明文に日帰り・入浴施設の語がある"
+  },
+  {
+   "id": "detail_4708",
+   "name": "旅館　明石",
+   "category": "温泉",
+   "reasons": [
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4722",
+   "name": "大江戸温泉物語 芦原温泉 あわら",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay"
+   ],
+   "hotel_name": "大江戸温泉物語 芦原温泉あわら"
+  },
+  {
+   "id": "detail_4739",
+   "name": "みくに隠居処",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json"
+   ],
+   "hotel_name": "みくに隠居処"
+  },
+  {
+   "id": "detail_4744",
+   "name": "天然温泉　岡三屋　彩かさね",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay"
+   ]
+  },
+  {
+   "id": "detail_4817",
+   "name": "三六温泉　神明苑",
+   "category": "温泉",
+   "reasons": [
+    "same_name"
+   ],
+   "uncertain": "同名の宿泊施設があるため宿泊施設と判定（重複登録の行。説明文に宿泊の語は無い）"
+  },
+  {
+   "id": "detail_4827",
+   "name": "永平寺親禅の宿　柏樹關",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay",
+    "name"
+   ],
+   "hotel_name": "永平寺親禅の宿　柏樹關"
+  },
+  {
+   "id": "detail_4828",
+   "name": "若狭美浜温泉　悠久乃碧　ホテル湾彩",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay",
+    "name"
+   ]
+  },
+  {
+   "id": "detail_4893",
+   "name": "グランディア芳泉(恐竜ホテル)",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay",
+    "name"
+   ]
+  },
+  {
+   "id": "detail_5354",
+   "name": "天然温泉　羽二重の湯　ドーミーイン福井",
+   "category": "温泉",
+   "reasons": [
+    "name"
+   ]
+  },
+  {
+   "id": "detail_5369",
+   "name": "ルポの森（恐竜ホテル）",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay",
+    "name"
+   ]
+  },
+  {
+   "id": "detail_5418",
+   "name": "光風湯圃　べにや",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "onsen_stay"
+   ],
+   "hotel_name": "べにや"
+  },
+  {
+   "id": "detail_5711",
+   "name": "今庄365温泉やすらぎ【現在、災害復旧工事のため休業中】",
+   "category": "温泉",
+   "reasons": [
+    "same_name"
+   ],
+   "uncertain": "同名の宿泊施設があるため宿泊施設と判定（重複登録の行。説明文に宿泊の語は無い）"
+  },
+  {
+   "id": "detail_5756",
+   "name": "地域まるっと体感宿 玉村屋",
+   "category": "歴史・文化・史跡,町並み・旧街道,ガイド",
+   "reasons": [
+    "name"
+   ]
+  },
+  {
+   "id": "detail_5796",
+   "name": "福井マンテンホテル駅前",
+   "category": "温泉",
+   "reasons": [
+    "hotels_json",
+    "name"
+   ],
+   "hotel_name": "福井マンテンホテル駅前"
+  },
+  {
+   "id": "detail_5799",
+   "name": "佐野温泉　福の湯",
+   "category": "温泉",
+   "reasons": [
+    "onsen_stay"
+   ]
+  },
+  {
+   "id": "detail_5800",
+   "name": "民宿　こだま荘",
+   "category": null,
+   "reasons": [
+    "name"
+   ]
+  },
+  {
+   "id": "detail_5897",
+   "name": "民宿　よねや",
+   "category": "海水浴",
+   "reasons": [
+    "name"
+   ]
+  }
+ ],
+ "not_lodging_but_uncertain": [
+  {
+   "id": "detail_1246",
+   "name": "京藤甚五郎家",
+   "category": "歴史・文化・史跡",
+   "uncertain": "「温泉」タグが無く名前も宿でないが、説明文に宿泊の語がある"
+  },
+  {
+   "id": "detail_1343",
+   "name": "久々子海水浴場【2023年度開設なし】",
+   "category": "海水浴",
+   "uncertain": "「温泉」タグが無く名前も宿でないが、説明文に宿泊の語がある"
+  },
+  {
+   "id": "detail_1370",
+   "name": "竹波海水浴場",
+   "category": "海水浴",
+   "uncertain": "「温泉」タグが無く名前も宿でないが、説明文に宿泊の語がある"
+  },
+  {
+   "id": "detail_1382",
+   "name": "糠海水浴場（南越前町）",
+   "category": "自然・公園,海水浴",
+   "uncertain": "「温泉」タグが無く名前も宿でないが、説明文に宿泊の語がある"
+  },
+  {
+   "id": "detail_1659",
+   "name": "莨屋旅館跡（たばこやりょかんあと）",
+   "category": "歴史・文化・史跡",
+   "uncertain": "条件（name）に当たるが、名前の「跡」で除外"
+  },
+  {
+   "id": "detail_2083",
+   "name": "福井県立芦原青年の家",
+   "category": "バリアフリー",
+   "uncertain": "「温泉」タグが無く名前も宿でないが、説明文に宿泊の語がある"
+  },
+  {
+   "id": "detail_4015",
+   "name": "昭和館",
+   "category": "温泉",
+   "uncertain": "「温泉」タグで宿らしい説明だが、宿泊の語が無いため宿泊施設にしていない"
+  },
+  {
+   "id": "detail_4031",
+   "name": "魚美家",
+   "category": "温泉",
+   "uncertain": "「温泉」タグで宿らしい説明だが、宿泊の語が無いため宿泊施設にしていない"
+  },
+  {
+   "id": "detail_4064",
+   "name": "ゑびすや",
+   "category": "温泉",
+   "uncertain": "「温泉」タグだが宿泊の語が無いため宿泊施設にしていない（日帰り施設の可能性）"
+  },
+  {
+   "id": "detail_4214",
+   "name": "重田家",
+   "category": "温泉",
+   "uncertain": "「温泉」タグで宿らしい説明だが、宿泊の語が無いため宿泊施設にしていない"
+  },
+  {
+   "id": "detail_4263",
+   "name": "なかで",
+   "category": "温泉",
+   "uncertain": "「温泉」タグで宿らしい説明だが、宿泊の語が無いため宿泊施設にしていない"
+  },
+  {
+   "id": "detail_4311",
+   "name": "コミュニティリゾート　リライム",
+   "category": "温泉",
+   "uncertain": "「温泉」タグだが宿泊の語が無いため宿泊施設にしていない（日帰り施設の可能性）"
+  },
+  {
+   "id": "detail_4315",
+   "name": "すかっとランド九頭竜（休館）",
+   "category": "温泉",
+   "uncertain": "「温泉」タグだが宿泊の語が無いため宿泊施設にしていない（日帰り施設の可能性）"
+  },
+  {
+   "id": "detail_4330",
+   "name": "越前　浜茄子",
+   "category": "温泉",
+   "uncertain": "「温泉」タグで宿らしい説明だが、宿泊の語が無いため宿泊施設にしていない"
+  },
+  {
+   "id": "detail_4345",
+   "name": "ゆけむり温泉ゆ～遊",
+   "category": "温泉",
+   "uncertain": "「温泉」タグで宿らしい説明だが、宿泊の語が無いため宿泊施設にしていない"
+  },
+  {
+   "id": "detail_4455",
+   "name": "かわだ温泉 ラポーゼかわだ",
+   "category": "温泉",
+   "uncertain": "「温泉」タグだが宿泊の語が無いため宿泊施設にしていない（日帰り施設の可能性）"
+  },
+  {
+   "id": "detail_4462",
+   "name": "越路",
+   "category": "温泉",
+   "uncertain": "「温泉」タグで宿らしい説明だが、宿泊の語が無いため宿泊施設にしていない"
+  },
+  {
+   "id": "detail_4538",
+   "name": "永平寺温泉 禅の里",
+   "category": "温泉",
+   "uncertain": "「温泉」タグだが宿泊の語が無いため宿泊施設にしていない（日帰り施設の可能性）"
+  },
+  {
+   "id": "detail_4704",
+   "name": "越前温泉露天風呂　漁火",
+   "category": "温泉",
+   "uncertain": "「温泉」タグで宿らしい説明だが、宿泊の語が無いため宿泊施設にしていない"
+  },
+  {
+   "id": "detail_4844",
+   "name": "レンタサイクル−南越前町−今庄の宿かねおり",
+   "category": "レンタサイクル",
+   "uncertain": "条件（name）に当たるが、名前の「レンタサイクル」で除外"
+  },
+  {
+   "id": "detail_4898",
+   "name": "勝山天然温泉　水芭蕉",
+   "category": "温泉",
+   "uncertain": "「温泉」タグで宿らしい説明だが、宿泊の語が無いため宿泊施設にしていない"
+  },
+  {
+   "id": "detail_4913",
+   "name": "ザ・グラン ユアーズフクイ",
+   "category": "公共交通機関で行ける,駅から徒歩10分以内,雨でもOK(屋根つき),Wi-Fiが使える,クレジットカードOK",
+   "uncertain": "「温泉」タグが無く名前も宿でないが、説明文に宿泊の語がある"
+  },
+  {
+   "id": "detail_5023",
+   "name": "福井市越前海岸盛り上げ隊 - おもてなし特集",
+   "category": null,
+   "uncertain": "「温泉」タグが無く名前も宿でないが、説明文に宿泊の語がある"
+  },
+  {
+   "id": "detail_5318",
+   "name": "福井市観光案内所",
+   "category": "道の駅・観光案内所等,観光案内所,ガイド,レンタサイクル",
+   "uncertain": "「温泉」タグが無く名前も宿でないが、説明文に宿泊の語がある"
+  },
+  {
+   "id": "detail_5667",
+   "name": "河野シーサイド温泉ゆうばえ",
+   "category": "温泉",
+   "uncertain": "「温泉」タグだが宿泊の語が無いため宿泊施設にしていない（日帰り施設の可能性）"
+  },
+  {
+   "id": "detail_5754",
+   "name": "昭和会館",
+   "category": "自然・公園,歴史・文化・史跡",
+   "uncertain": "「温泉」タグが無く名前も宿でないが、説明文に宿泊の語がある"
+  }
+ ]
+}

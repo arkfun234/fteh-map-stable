@@ -1,0 +1,90 @@
+[
+  {
+    "label": "a_openair",
+    "email_address": "compare-a@example.com",
+    "age_group": "40代", "gender": "女", "companions": "夫婦2人",
+    "preferred_travel_month": "10月",
+    "travel_preferences": "露天風呂付き客室に泊まりたい",
+    "recommended_destinations": ""
+  },
+  {
+    "label": "b_budget",
+    "email_address": "compare-b@example.com",
+    "age_group": "50代", "gender": "男", "companions": "夫婦2人",
+    "preferred_travel_month": "11月",
+    "travel_preferences": "1泊2食で一人2万円以内の宿に泊まりたい",
+    "recommended_destinations": ""
+  },
+  {
+    "label": "c_barrierfree",
+    "email_address": "compare-c@example.com",
+    "age_group": "60代", "gender": "女", "companions": "夫婦2人",
+    "preferred_travel_month": "10月",
+    "travel_preferences": "バリアフリーでも安心な宿に泊まりたい",
+    "recommended_destinations": ""
+  },
+  {
+    "label": "d_pet",
+    "email_address": "compare-dpet@example.com",
+    "age_group": "40代", "gender": "女", "companions": "家族（大人のみ）",
+    "preferred_travel_month": "10月",
+    "travel_preferences": "ペットがいるためペットも泊まれる宿を使用したい",
+    "recommended_destinations": ""
+  },
+  {
+    "label": "d_villa",
+    "email_address": "compare-d@example.com",
+    "age_group": "30代", "gender": "男", "companions": "友人",
+    "preferred_travel_month": "11月",
+    "travel_preferences": "一棟貸しの宿に泊まりたい",
+    "recommended_destinations": ""
+  },
+  {
+    "label": "e_pet",
+    "email_address": "compare-e@example.com",
+    "age_group": "40代", "gender": "女", "companions": "家族（大人のみ）",
+    "preferred_travel_month": "10月",
+    "travel_preferences": "ペットと泊まれる宿に泊まりたい",
+    "recommended_destinations": ""
+  },
+  {
+    "label": "f_dino_family",
+    "email_address": "compare-f@example.com",
+    "age_group": "30代", "gender": "女", "companions": "家族（子供あり）",
+    "preferred_travel_month": "8月",
+    "travel_preferences": "恐竜博物館と子供が楽しめる場所に行きたい。温泉のある宿に泊まりたい",
+    "recommended_destinations": "福井県立恐竜博物館 (120回), 東尋坊 (80回), 越前松島水族館 (45回), 芝政ワールド (30回), あわら温泉 (25回)"
+  },
+  {
+    "label": "g_seafood_solo",
+    "email_address": "compare-g@example.com",
+    "age_group": "50代", "gender": "男", "companions": "一人",
+    "preferred_travel_month": "12月",
+    "travel_preferences": "海鮮と日本酒を楽しみたい。温泉宿でゆっくりしたい",
+    "recommended_destinations": ""
+  },
+  {
+    "label": "h_history",
+    "email_address": "compare-h@example.com",
+    "age_group": "60代", "gender": "男", "companions": "夫婦2人",
+    "preferred_travel_month": "11月",
+    "travel_preferences": "永平寺や一乗谷など歴史を巡りたい。静かな宿がよい",
+    "recommended_destinations": "永平寺 (90回), 一乗谷朝倉氏遺跡 (40回), 丸岡城 (30回), 東尋坊 (70回), 福井県立恐竜博物館 (60回)"
+  },
+  {
+    "label": "i_sea_friends",
+    "email_address": "compare-i@example.com",
+    "age_group": "20代", "gender": "女", "companions": "友人",
+    "preferred_travel_month": "7月",
+    "travel_preferences": "夏の海と絶景、おしゃれなカフェに行きたい。ホテルに泊まりたい",
+    "recommended_destinations": ""
+  },
+  {
+    "label": "j_awara_gourmet",
+    "email_address": "compare-j@example.com",
+    "age_group": "40代", "gender": "男", "companions": "家族（大人のみ）",
+    "preferred_travel_month": "10月",
+    "travel_preferences": "あわら温泉でゆっくりしたい。福井のグルメも楽しみたい",
+    "recommended_destinations": ""
+  }
+]

@@ -1,0 +1,1134 @@
+{
+  "source": "old actual worktree, not Git HEAD",
+  "semantic_status": "pending_semantic_review",
+  "source_files_sha256": {
+    "src/travel_cluster_matcher.py": "083170b9c35c6beb2e273280d283a773f68f1098cd2fd7b6f8491d916bf879a9",
+    "data/travel_clusters/cluster_top_places_20.json": "6604cdd87c56908f238ed21ea0e84f6b772801e6da8893bc15602f3d7a568389",
+    "data/travel_clusters/cluster_trait_profiles.json": "bf40910ae4761594e124067eea9cd7e06009590ee0a3142245ed2ac2ce6ba2f4",
+    "data/travel_clusters/psych144_to_53_weights.fixed-new.json": "fda51cdd705cb4cfa8b7df8dbb7d1a3d0535896da4449ca2c37bfbd6c62d12a1",
+    "data/travel_clusters/questions12_to_psych144.json": "754dd2f67bd22a2bc81f497b5003eb5ce9b2822cb876c64044de3838bdbeefda",
+    "data/travel_clusters/travel_cluster_profiles_20.json": "e66ab1a16cfedfdf4f18f1bb119a338b65c336d9eeaec1ea38111bcd8e590ec1"
+  },
+  "questionnaire_digest": "de0932af2b367b7a32a2d550dd51709440baebf0239dbffdbbce27d7474c54ec",
+  "cases": [
+    {
+      "name": "Q1/option_1",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "45023fdba4b8218652580b0ad584f4f51e7a1324448ea23953e8bbb9c54ab647"
+    },
+    {
+      "name": "Q1/option_2",
+      "answers": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "81ba65b8d95edc0d9186b2cc001320a7e7f0228ff29bd989b0b1890edecaa6de"
+    },
+    {
+      "name": "Q1/option_3",
+      "answers": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "4a155224745bd64ce91c5754c8fc9cb85e53b7f58de0b8b5b06278efb0cbc1fe"
+    },
+    {
+      "name": "Q2/option_1",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "45023fdba4b8218652580b0ad584f4f51e7a1324448ea23953e8bbb9c54ab647"
+    },
+    {
+      "name": "Q2/option_2",
+      "answers": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "92d86a95ff2494b69ecc3cad8f5604a2bd50ab8d1db433407939c839c65a1bd1"
+    },
+    {
+      "name": "Q2/option_3",
+      "answers": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "88cff5de624d5a58b1be378f86e54ba108777a0d02209a7fdf31410905b4f3cf"
+    },
+    {
+      "name": "Q3/option_1",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "45023fdba4b8218652580b0ad584f4f51e7a1324448ea23953e8bbb9c54ab647"
+    },
+    {
+      "name": "Q3/option_2",
+      "answers": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "6a0b65e21f26e7763af27697d3a548720a82a25cab69825fbcdf2bbbcfcf755b"
+    },
+    {
+      "name": "Q3/option_3",
+      "answers": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "809ddd807db91886fc24aae479a2444d8d7af1e6d82aba62bddf83688b5b7335"
+    },
+    {
+      "name": "Q3/option_4",
+      "answers": [
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "67ab1ed10665122e197cf15ff144c32f3e3eeb9ee4b2e06025590a2f8c2d388e"
+    },
+    {
+      "name": "Q4/option_1",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "45023fdba4b8218652580b0ad584f4f51e7a1324448ea23953e8bbb9c54ab647"
+    },
+    {
+      "name": "Q4/option_2",
+      "answers": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "81fd2e3bfce3e760fb506263faa920fc7170d2f38eff7a800d75d29fa76632c9"
+    },
+    {
+      "name": "Q4/option_3",
+      "answers": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "5f569d27d42022e470942164e232b44c3d44e3422ca455ab6f418d72c15c4b42"
+    },
+    {
+      "name": "Q4/option_4",
+      "answers": [
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "c2a609e6053e1ff8c79228dd94ddf96a46aeea2e763c254130ed8e76f87a8aaa"
+    },
+    {
+      "name": "Q5/option_1",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "45023fdba4b8218652580b0ad584f4f51e7a1324448ea23953e8bbb9c54ab647"
+    },
+    {
+      "name": "Q5/option_2",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "bbe8031b8b54b755afabce7b5906a463281200f6e8573c973951c4b11ce73574"
+    },
+    {
+      "name": "Q5/option_3",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "f1111c893c813c3882df6e22da536268ed88462d4dff76fb343d38f78e27e93e"
+    },
+    {
+      "name": "Q5/option_4",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "55c1854f8f6a06f9a42ea6f2ebf19d9b697f25872abe8366a635340367018ad2"
+    },
+    {
+      "name": "Q6/option_1",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "45023fdba4b8218652580b0ad584f4f51e7a1324448ea23953e8bbb9c54ab647"
+    },
+    {
+      "name": "Q6/option_2",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "35e5abf1bd8ebba1a14f0bde61b9907ffc18a25d8dcec4b3165b7f7d59a4185d"
+    },
+    {
+      "name": "Q6/option_3",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "db78219c31007beaf90b4aa407b25daa21ee7e6a9c8241807c3e75588e97080d"
+    },
+    {
+      "name": "Q7/option_1",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "45023fdba4b8218652580b0ad584f4f51e7a1324448ea23953e8bbb9c54ab647"
+    },
+    {
+      "name": "Q7/option_2",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "ba447a9c2a1b31c01fb355e45290bd1d7f0c289f5ab71f443a1645880db9f098"
+    },
+    {
+      "name": "Q7/option_3",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "2b66dcba75e5dced732310dd2b4354b9cbf2ff14e84086bcaac96a616ad4fd88"
+    },
+    {
+      "name": "Q7/option_4",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "0ca83687f984bf45630963412e671652b70384aef58d9248eb7443cb699b1db2"
+    },
+    {
+      "name": "Q8/option_1",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "45023fdba4b8218652580b0ad584f4f51e7a1324448ea23953e8bbb9c54ab647"
+    },
+    {
+      "name": "Q8/option_2",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "46ab773be6423f465bef6660a139caab80460d11cb7efce80f18c89cb018fff2"
+    },
+    {
+      "name": "Q8/option_3",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "f97782b5619a6af5a2893cfad24c9ecbae3e2a4d0ad2a05928dfedb36411eb06"
+    },
+    {
+      "name": "Q9/option_1",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "45023fdba4b8218652580b0ad584f4f51e7a1324448ea23953e8bbb9c54ab647"
+    },
+    {
+      "name": "Q9/option_2",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "66a65673a6618677d3470f80a65d0667c1100379e75d20dd44d5775abf11fb4e"
+    },
+    {
+      "name": "Q9/option_3",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "a36901458f516c51239eae89309e24a291756852c6426ea3ce4a9f7c6418ee45"
+    },
+    {
+      "name": "Q9/option_4",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "f6621bb15ce4678cc942d432ee589c9cb11e26cb9a356f3c11f03742dbf7586a"
+    },
+    {
+      "name": "Q10/option_1",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "45023fdba4b8218652580b0ad584f4f51e7a1324448ea23953e8bbb9c54ab647"
+    },
+    {
+      "name": "Q10/option_2",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "expected_digest": "97f5519797dd62e69d4ee11be1c58848e9689f340b750c3fa7d65460c0a3cde7"
+    },
+    {
+      "name": "Q10/option_3",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "expected_digest": "908a84f285bbb0279e439e21509cd0c4e8be885c6ed7820255ba6eb7df9f7cc7"
+    },
+    {
+      "name": "Q10/option_4",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "expected_digest": "6f6a9a65f9f7095765af45ce78c1c71c26d4761edd1a72cde67661ef507b7447"
+    },
+    {
+      "name": "Q11/option_1",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "45023fdba4b8218652580b0ad584f4f51e7a1324448ea23953e8bbb9c54ab647"
+    },
+    {
+      "name": "Q11/option_2",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "expected_digest": "8480f4070956582cf1b03fe3b257df3242bda69b76aaf346698f2afbb03f0905"
+    },
+    {
+      "name": "Q11/option_3",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "expected_digest": "bf0a76e984d6721eb9395d50e297d4532e755ff75b9ed292c45a6c01cb3538bf"
+    },
+    {
+      "name": "Q12/option_1",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "45023fdba4b8218652580b0ad584f4f51e7a1324448ea23953e8bbb9c54ab647"
+    },
+    {
+      "name": "Q12/option_2",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "expected_digest": "d44971ae31063269c0535c87da7d09b9ebfda68b00621ae8f205e8bcb08a75f8"
+    },
+    {
+      "name": "Q12/option_3",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "expected_digest": "af1e897e943190eb0edc590d6be6b646d2a4053d0a94c7e26c5e1580e3f41e05"
+    },
+    {
+      "name": "Q12/option_4",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "expected_digest": "52191f4cd80dbedf29a2afe0a5e81df420ba7c53a76aeb73150e2b589734a37c"
+    },
+    {
+      "name": "pattern_0",
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_digest": "45023fdba4b8218652580b0ad584f4f51e7a1324448ea23953e8bbb9c54ab647"
+    },
+    {
+      "name": "pattern_1",
+      "answers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "expected_digest": "9fc1112debfa6e35da274d1e7f26d2e431dbfc1d25ea8fccf0a2c781f835a4fb"
+    },
+    {
+      "name": "pattern_2",
+      "answers": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "expected_digest": "7729e5ea7cf09521474ca221596dc506dff895dcafe801d38d43cf188de79936"
+    },
+    {
+      "name": "pattern_3",
+      "answers": [
+        0,
+        0,
+        3,
+        3,
+        3,
+        0,
+        3,
+        0,
+        3,
+        3,
+        0,
+        3
+      ],
+      "expected_digest": "12a1c8c23353fa7bce2d1403119582e50bd16f31aacd02b063dfbb2ac3b4542e"
+    }
+  ],
+  "random_seed": 20261118,
+  "random_case_count": 1000,
+  "random_expected_digest": "f1fce662d252211e4150be63abc5f969b19bc8784ec0b55c8a3cc95cf492ab15",
+  "sample_first_options": {
+    "ui": {
+      "planning": 0.617,
+      "relaxation": 0.255,
+      "exploration_experience": 0.294,
+      "food_value": 0.217,
+      "nature": 0.283,
+      "efficiency_touring": 0.607
+    },
+    "tags": {
+      "schedule_density_high": 1,
+      "multi_spot_hopping": 1,
+      "pace_fast": 1,
+      "advance_planning": 3,
+      "information_preparedness": 2,
+      "efficiency_focus": 1,
+      "fixed_companion": 1,
+      "relationship_stability": 1,
+      "consensus_orientation": 1,
+      "sightseeing_priority": 2,
+      "landmark_orientation": 2,
+      "coverage_maximization": 1,
+      "plan_adherence": 3,
+      "change_resistance": 1,
+      "control_orientation": 3,
+      "risk_minimization": 2,
+      "time_optimization": 1,
+      "budget_constraint_strict": 1,
+      "cost_minimization": 1,
+      "price_sensitivity": 1,
+      "official_info_reliance": 1,
+      "authority_trust": 1,
+      "urban_preference": 1,
+      "social_engagement_high": 1,
+      "interaction_seeking": 1,
+      "logical_evaluation": 1
+    },
+    "behavior": {
+      "交通手段_レンタカー": 0.1,
+      "交通手段_在来線": 0.1,
+      "交通手段_新幹線": 2.0999999999999996,
+      "交通手段_自家用車": 0.8,
+      "同行者": 4.300000000000001,
+      "宿泊数（全体）": 1.5,
+      "情報収集_Twitter": 0.0,
+      "情報収集_インターネット・アプリ": 0.6,
+      "情報収集_友人・知人": 0.2,
+      "情報収集_宿泊施設": 0.0,
+      "情報収集_観光パンフレット・ポスター": 1.0,
+      "情報収集_観光協会等の案内所": 0.7,
+      "推奨項目": 0.1,
+      "県内消費額": 0.6000000000000001,
+      "福井県に求めるもの": 0.2,
+      "訪問目的_まちあるき、都市散策": 0.6,
+      "訪問目的_アウトドア（海水浴、釣り、登山など）": 0.6,
+      "訪問目的_テーマパーク（遊園地、動物園、博物館など）": 0.6,
+      "訪問目的_各種体験（手作り、果物狩りなど）": 0.3,
+      "訪問目的_名所、旧跡の観光": 3.5,
+      "訪問目的_地元の美味しいものを食べる": 0.0,
+      "訪問目的_宿でのんびり過ごす": 0.0,
+      "訪問目的_花見や紅葉などの自然鑑賞": 0.0,
+      "訪問目的_買い物、アウトレット": 0.3
+    },
+    "internal": {
+      "planning": 1.0,
+      "relaxation": 0.0,
+      "exploration_experience": 0.0,
+      "food_value": 0.17647058823529413,
+      "nature": 0.0,
+      "efficiency_touring": 0.4117647058823529
+    },
+    "match": {
+      "cluster_id": "cluster_10",
+      "cluster_name": "穏やか美食型家族層",
+      "similarity": 0.566232,
+      "behavior_similarity": 0.842913,
+      "trait_similarity": 0.228067,
+      "psychological_features": {
+        "user_trait_scores": {
+          "planning": 1.0,
+          "relaxation": 0.0,
+          "exploration_experience": 0.0,
+          "food_value": 0.1765,
+          "nature": 0.0,
+          "efficiency_touring": 0.4118
+        },
+        "cluster_trait_scores": {
+          "planning": 0.0875,
+          "relaxation": 0.6805,
+          "exploration_experience": 0.5457,
+          "food_value": 1.0,
+          "nature": 0.2384,
+          "efficiency_touring": 0.1867
+        },
+        "top_cluster_traits": [
+          {
+            "key": "food_value",
+            "value": 1.0
+          },
+          {
+            "key": "relaxation",
+            "value": 0.6805
+          },
+          {
+            "key": "exploration_experience",
+            "value": 0.5457
+          }
+        ]
+      },
+      "behavior_features": {
+        "top_behavior_vector": [
+          {
+            "key": "同行者",
+            "value": 4.3
+          },
+          {
+            "key": "訪問目的_名所、旧跡の観光",
+            "value": 3.5
+          },
+          {
+            "key": "交通手段_新幹線",
+            "value": 2.1
+          },
+          {
+            "key": "宿泊数（全体）",
+            "value": 1.5
+          },
+          {
+            "key": "情報収集_観光パンフレット・ポスター",
+            "value": 1.0
+          },
+          {
+            "key": "交通手段_自家用車",
+            "value": 0.8
+          },
+          {
+            "key": "情報収集_観光協会等の案内所",
+            "value": 0.7
+          },
+          {
+            "key": "県内消費額",
+            "value": 0.6
+          }
+        ],
+        "psych144_tag_counts": {
+          "schedule_density_high": 1,
+          "multi_spot_hopping": 1,
+          "pace_fast": 1,
+          "advance_planning": 3,
+          "information_preparedness": 2,
+          "efficiency_focus": 1,
+          "fixed_companion": 1,
+          "relationship_stability": 1,
+          "consensus_orientation": 1,
+          "sightseeing_priority": 2,
+          "landmark_orientation": 2,
+          "coverage_maximization": 1,
+          "plan_adherence": 3,
+          "change_resistance": 1,
+          "control_orientation": 3,
+          "risk_minimization": 2,
+          "time_optimization": 1,
+          "budget_constraint_strict": 1,
+          "cost_minimization": 1,
+          "price_sensitivity": 1,
+          "official_info_reliance": 1,
+          "authority_trust": 1,
+          "urban_preference": 1,
+          "social_engagement_high": 1,
+          "interaction_seeking": 1,
+          "logical_evaluation": 1
+        }
+      },
+      "travel_style_summary": "中年・家族層で地元食や宿滞在を重視。旅行中は積極的に理由や感想を述べ、安心感と落ち着きを重視する典型的な家族旅行者。",
+      "recommendation_guidance": "移動を詰め込みすぎず、温泉・休憩・ゆったり滞在を重視します。 体験型スポット、学び、穴場やレアな発見を含めます。 地元グルメ、市場、そば・海鮮など食の満足度を重視します。 このクラスタの代表的な訪問傾向として、大本山 永平寺 エリア、越前大野城・城下町 エリア、かつやま恐竜の森 エリア との相性も参考にします。",
+      "related_places": [
+        {
+          "rank": 1,
+          "place": "大本山 永平寺 エリア",
+          "users": 65
+        },
+        {
+          "rank": 2,
+          "place": "越前大野城・城下町 エリア",
+          "users": 57
+        },
+        {
+          "rank": 3,
+          "place": "かつやま恐竜の森 エリア",
+          "users": 39
+        }
+      ],
+      "top5_cluster_similarities": [
+        {
+          "cluster_id": "cluster_10",
+          "similarity": 0.566232,
+          "behavior_similarity": 0.842913,
+          "trait_similarity": 0.228067
+        },
+        {
+          "cluster_id": "cluster_15",
+          "similarity": 0.565989,
+          "behavior_similarity": 0.806745,
+          "trait_similarity": 0.271732
+        },
+        {
+          "cluster_id": "cluster_19",
+          "similarity": 0.544332,
+          "behavior_similarity": 0.613685,
+          "trait_similarity": 0.459567
+        },
+        {
+          "cluster_id": "cluster_1",
+          "similarity": 0.533308,
+          "behavior_similarity": 0.796216,
+          "trait_similarity": 0.211977
+        },
+        {
+          "cluster_id": "cluster_7",
+          "similarity": 0.517715,
+          "behavior_similarity": 0.672554,
+          "trait_similarity": 0.328467
+        }
+      ],
+      "source": "yanyitraveldate: cluster_profiles + questions12_to_psych144 + psych144_to_53_weights.fixed-new + cluster_trait_profiles"
+    },
+    "focus": [
+      [
+        "planning",
+        "efficiency_touring"
+      ],
+      "focused"
+    ],
+    "prompt": "心理傾向は表現だけでなく、選ぶ観光地、訪問地点数、滞在・休憩時間、訪問順序に反映してください。\n今回の明確な希望と条件を優先し、傾向に合わない場所を知名度だけで追加しないでください。\n有効な回答の相対比較による重点（絶対的な性格判定ではありません）:\n- 計画性: 午前・午後の活動と滞在・移動の時間配分を明確にし、不確定な予定を減らす。時間は計画上の目安とし、未確認の交通時刻・営業時間は断定しない。\n- 効率・周遊志向: 地理的に隣接する場所を訪問順に並べ、無意味な折返しを減らす。移動・滞在時間に余裕がある場合のみ訪問内容を増やし、安全性や必要な滞在時間を削らない。\nこの2傾向は近いため同等に扱い、両立しないときは明確な希望と移動・休憩の余裕を優先してください。\n他の軸の行動を一律に追加しないでください。",
+    "cluster_prompt": "20分類は補助的なスタイル参考です。分類に由来する年齢・性別・家族構成は利用者の属性ではありません。\n実際の年代・同行者・日数・交通・明確な希望と六軸の重点を上書きしないでください。\n条件と六軸に合う場合のみ参考: 美食・価値志向、リラックス志向、探索・体験志向"
+  },
+  "feature_keys": [
+    "交通手段_レンタカー",
+    "交通手段_在来線",
+    "交通手段_新幹線",
+    "交通手段_自家用車",
+    "同行者",
+    "宿泊数（全体）",
+    "情報収集_Twitter",
+    "情報収集_インターネット・アプリ",
+    "情報収集_友人・知人",
+    "情報収集_宿泊施設",
+    "情報収集_観光パンフレット・ポスター",
+    "情報収集_観光協会等の案内所",
+    "推奨項目",
+    "県内消費額",
+    "福井県に求めるもの",
+    "訪問目的_まちあるき、都市散策",
+    "訪問目的_アウトドア（海水浴、釣り、登山など）",
+    "訪問目的_テーマパーク（遊園地、動物園、博物館など）",
+    "訪問目的_各種体験（手作り、果物狩りなど）",
+    "訪問目的_名所、旧跡の観光",
+    "訪問目的_地元の美味しいものを食べる",
+    "訪問目的_宿でのんびり過ごす",
+    "訪問目的_花見や紅葉などの自然鑑賞",
+    "訪問目的_買い物、アウトレット"
+  ],
+  "upstream_template_sha256": "893cf11bda012f8cbb431d8ba44ee3b3f13779cb10aef11205cfe8930353103c",
+  "legacy_symbol_ast_sha256": {
+    "calculate_psychological_profile": "16c478625c0f4ccb4b217352670c30f4b91dea192c6cae90992760eb91afac26",
+    "select_psychological_focus_v11": "961f7c00eb9b534b53d1c6cd9de822f3a98784cfb8970ec8427a581311a363c0",
+    "build_psychological_prompt_v11": "03fcba86058065f15ad6a3f74582dd11ead4a8ba7756d54d8009e4d431910590",
+    "build_matched_cluster_prompt_v11": "bfc70f87199ffd73b607f3cc8a438b236056bed148d28e1ec82ae292cd35b945",
+    "build_psychological_cluster_prompt_sql_v11": "ce41614fecd7d7311b23bf89054b14d9490f223fbf5c9dc26cd11dabbc4de59e"
+  }
+}

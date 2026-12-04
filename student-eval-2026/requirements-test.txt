@@ -1,0 +1,3 @@
+# HTTP tests use an in-process ASGI transport, never a live API server.
+-r requirements.txt
+httpx==0.28.1
