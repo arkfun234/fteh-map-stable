@@ -3152,42 +3152,64 @@
     }
 
     const FTEH_AREA_ANCHORS = [
-      { name: '福井駅', aliases: ['JR福井駅', '福井駅前', '福井駅周辺', '福井駅東口', '福井駅西口'], lat: 36.061726, lng: 136.222382 },
-      { name: 'えちぜん鉄道永平寺口駅', aliases: ['永平寺口駅', '旧京都電燈古市変電所', 'レンガ館'], lat: 36.098198, lng: 136.327545 },
-      { name: '永平寺門前', aliases: ['永平寺門前の飲食店街', '永平寺門前町', '永平寺参道'], lat: 36.055313, lng: 136.352173 },
-      { name: 'あわら湯のまち駅', aliases: ['えちぜん鉄道あわら湯のまち駅', 'あわら湯のまち', 'あわら温泉街', 'あわら温泉周辺'], lat: 36.223858, lng: 136.193893 },
-      { name: '芦原温泉駅', aliases: ['JR芦原温泉駅', '北陸新幹線芦原温泉駅'], lat: 36.214794, lng: 136.234848 },
-      { name: '三国湊', aliases: ['三国湊町並み', '三国駅', 'えちぜん鉄道三国駅', '三国周辺'], lat: 36.216808, lng: 136.149475 },
-      { name: '三国港駅', aliases: ['えちぜん鉄道三国港駅'], lat: 36.220345, lng: 136.140274 },
-      { name: '敦賀駅', aliases: ['JR敦賀駅', '北陸新幹線敦賀駅', '敦賀駅周辺'], lat: 35.64389, lng: 136.074875 },
-      { name: '越前たけふ駅', aliases: ['北陸新幹線越前たけふ駅'], lat: 35.895439, lng: 136.191849 },
-      { name: '武生駅', aliases: ['ハピラインふくい武生駅', '武生周辺'], lat: 35.903522, lng: 136.170563 },
-      { name: '鯖江駅', aliases: ['ハピラインふくい鯖江駅', '鯖江周辺'], lat: 35.943401, lng: 136.188507 },
-      { name: '勝山駅', aliases: ['えちぜん鉄道勝山駅', '勝山周辺'], lat: 36.061363, lng: 136.483536 },
-      { name: '越前大野駅', aliases: ['JR越前大野駅', '越前大野周辺'], lat: 35.981609, lng: 136.497757 },
-      { name: '小浜駅', aliases: ['JR小浜駅', '小浜周辺'], lat: 35.491844, lng: 135.745834 },
-      { name: '三方駅', aliases: ['JR三方駅'], lat: 35.559067, lng: 135.910156 },
+      { name: '福井駅', aliases: ['JR福井駅', '福井駅前', '福井駅周辺', '福井駅東口', '福井駅西口'], lat: 36.061726, lng: 136.222382, addr: '福井県福井市中央1-1-1', desc: '北陸新幹線・ハピラインふくい・えちぜん鉄道が発着する福井観光の玄関口。西口前の「恐竜広場」では動く実物大の恐竜モニュメントや観光案内所・飲食店が揃っています。' },
+      { name: 'えちぜん鉄道永平寺口駅', aliases: ['永平寺口駅', '旧京都電燈古市変電所', 'レンガ館'], lat: 36.098198, lng: 136.327545, addr: '福井県吉田郡永平寺町東古市', desc: 'えちぜん鉄道勝山永平寺線の駅で、永平寺行き連絡バスへの乗り換え拠点です。駅構内には登録有形文化財の旧京都電燈古市変電所（レンガ館）があります。' },
+      { name: '永平寺門前', aliases: ['永平寺門前の飲食店街', '永平寺門前町', '永平寺参道'], lat: 36.055313, lng: 136.352173, addr: '福井県吉田郡永平寺町志比', desc: '大本山永平寺の参道前に広がる門前町エリア。名物の永平寺そばや胡麻豆腐、門前スイーツなどの飲食店・土産物店が軒を連ねます。' },
+      { name: 'あわら湯のまち駅', aliases: ['えちぜん鉄道あわら湯のまち駅', 'あわら湯のまち', 'あわら温泉街', 'あわら温泉周辺'], lat: 36.223858, lng: 136.193893, addr: '福井県あわら市温泉1丁目', desc: 'えちぜん鉄道三国芦原線の温泉街最寄り駅。駅前には総檜造りの無料足湯「芦湯」や、地酒・グルメが楽しめる「あわら温泉屋台村 湯けむり横丁」があります。' },
+      { name: '芦原温泉駅', aliases: ['JR芦原温泉駅', '北陸新幹線芦原温泉駅'], lat: 36.214794, lng: 136.234848, addr: '福井県あわら市春宮1丁目', desc: '北陸新幹線・ハピラインふくいが停車する福井北部の玄関駅。東尋坊・あわら温泉・永平寺方面への広域バスが発着します。' },
+      { name: '三国湊', aliases: ['三国湊町並み', '三国駅', 'えちぜん鉄道三国駅', '三国周辺'], lat: 36.216808, lng: 136.149475, addr: '福井県坂井市三国町', desc: '北前船の寄港地として栄えた歴史ある港町。格子戸の町家やレトロな西洋風建築「旧森田銀行本店」などが残る散策エリアです。' },
+      { name: '三国港駅', aliases: ['えちぜん鉄道三国港駅'], lat: 36.220345, lng: 136.140274, addr: '福井県坂井市三国町宿1丁目', desc: 'えちぜん鉄道三国芦原線の終着駅。サンセットビーチや東尋坊方面へのバス接続・海沿い散策の起点です。' },
+      { name: '敦賀駅', aliases: ['JR敦賀駅', '北陸新幹線敦賀駅', '敦賀駅周辺'], lat: 35.64389, lng: 136.074875, addr: '福井県敦賀市鉄輪町1丁目', desc: '北陸新幹線と北陸本線の結節点となる嶺南の玄関口。駅前の「オルパーク」や氣比神宮・赤レンガ倉庫方面へのバス発着拠点です。' },
+      { name: '越前たけふ駅', aliases: ['北陸新幹線越前たけふ駅'], lat: 35.895439, lng: 136.191849, addr: '福井県越前市大屋町', desc: '北陸新幹線の駅で、隣接の「道の駅 越前たけふ」や和紙の里・越前そばの里方面へのアクセス拠点です。' },
+      { name: '武生駅', aliases: ['ハピラインふくい武生駅', '武生周辺'], lat: 35.903522, lng: 136.170563, addr: '福井県越前市府中1丁目', desc: '越前市の中心駅。蔵の辻の町並みや総社大神宮、越前そばの名店巡りの起点となります。' },
+      { name: '鯖江駅', aliases: ['ハピラインふくい鯖江駅', '鯖江周辺'], lat: 35.943401, lng: 136.188507, addr: '福井県鯖江市日の出町', desc: 'めがねの聖地・鯖江の玄関口。めがねミュージアムや西山公園（レッサーパンダ）へ徒歩・バスでアクセスできます。' },
+      { name: '勝山駅', aliases: ['えちぜん鉄道勝山駅', '勝山周辺'], lat: 36.061363, lng: 136.483536, addr: '福井県勝山市遅羽町比島', desc: 'えちぜん鉄道の終着駅。福井県立恐竜博物館・越前大仏方面へのコミュニティバス「ダイナゴン」が接続しています。' },
+      { name: '越前大野駅', aliases: ['JR越前大野駅', '越前大野周辺'], lat: 35.981609, lng: 136.497757, addr: '福井県大野市弥生町', desc: '天空の城「越前大野城」と名水の城下町・七間朝市への拠点駅です。' },
+      { name: '小浜駅', aliases: ['JR小浜駅', '小浜周辺'], lat: 35.491844, lng: 135.745834, addr: '福井県小浜市駅前町', desc: '若狭小浜の玄関口。蘇洞門巡り遊覧船の若狭フィッシャーマンズ・ワーフや三丁町・神宮寺方面への拠点です。' },
+      { name: '三方駅', aliases: ['JR三方駅'], lat: 35.559067, lng: 135.910156, addr: '福井県三方上中郡若狭町三方', desc: '三方五湖レインボーラインや縄文博物館・年縞博物館方面への最寄り駅です。' },
     ];
 
     function resolveV2AreaAnchor(name, lat, lng) {
-      if (lat != null && lng != null) {
-        return { lat: Number(lat), lng: Number(lng), isAnchorResolved: false };
-      }
       const nNorm = String(name || '').replace(/\s+/g, '').replace(/[()（）「」・]/g, '');
-      if (!nNorm) return { lat: null, lng: null, isAnchorResolved: false };
-      for (const a of FTEH_AREA_ANCHORS) {
+      const hitAnchor = FTEH_AREA_ANCHORS.find(a => {
         const keys = [a.name].concat(a.aliases || []);
-        for (const k of keys) {
+        return keys.some(k => {
           const kn = k.replace(/\s+/g, '');
-          if (nNorm === kn || nNorm.includes(kn) || kn.includes(nNorm)) {
-            return { lat: a.lat, lng: a.lng, isAnchorResolved: true, anchorName: a.name };
-          }
-        }
+          return nNorm && (nNorm === kn || nNorm.includes(kn) || kn.includes(nNorm));
+        });
+      });
+      if (lat != null && lng != null) {
+        return {
+          lat: Number(lat),
+          lng: Number(lng),
+          isAnchorResolved: false,
+          anchorName: hitAnchor ? hitAnchor.name : '',
+          anchorAddr: hitAnchor ? hitAnchor.addr : '',
+          anchorDesc: hitAnchor ? hitAnchor.desc : '',
+        };
+      }
+      if (!nNorm) return { lat: null, lng: null, isAnchorResolved: false };
+      if (hitAnchor) {
+        return {
+          lat: hitAnchor.lat,
+          lng: hitAnchor.lng,
+          isAnchorResolved: true,
+          anchorName: hitAnchor.name,
+          anchorAddr: hitAnchor.addr || '',
+          anchorDesc: hitAnchor.desc || '',
+        };
       }
       // Fallback: match against 932-spot offline index by exact/partial name
       const idxHit = FUKUI_SPOT_INDEX.find(r => r[1] === name || (nNorm.length >= 3 && r[1].includes(name)));
       if (idxHit) {
-        return { lat: idxHit[5], lng: idxHit[6], isAnchorResolved: true, anchorName: idxHit[1] };
+        return {
+          lat: idxHit[5],
+          lng: idxHit[6],
+          isAnchorResolved: true,
+          anchorName: idxHit[1],
+          anchorAddr: idxHit[7] || '',
+          anchorDesc: idxHit[9] || '',
+        };
       }
       return { lat: null, lng: null, isAnchorResolved: false };
     }
@@ -3495,13 +3517,14 @@
 
     function lookupIndexBySpotIdOrName(sid, name) {
       const idShort = sid && String(sid).startsWith('detail_') ? String(sid).replace('detail_', '') : null;
+      const byName = name ? FUKUI_SPOT_INDEX.find(r => r[1] === name) : null;
       if (idShort) {
         const hit = FUKUI_SPOT_INDEX.find(r => r[0] === idShort);
-        if (hit) return hit;
+        if (hit && (!name || !byName || hit[1] === name || name.includes(hit[1]) || hit[1].includes(name))) {
+          return hit;
+        }
       }
-      if (name) {
-        return FUKUI_SPOT_INDEX.find(r => r[1] === name) || null;
-      }
+      if (byName) return byName;
       return null;
     }
 
@@ -3599,7 +3622,17 @@
           const shortNm = (s.name || '').replace(/^(?:大本山|福井県立|えちぜん鉄道|宿泊施設周辺（|）)/g, '').slice(0, 10) || s.name;
           const hoursDisplay = s.hours_text || (s.kind === 'transport' ? '始発〜終電（ダイヤ要確認）' : '営業時間・詳細は公式サイト要確認');
           const closedDisplay = s.hours_closed || (s.kind === 'transport' ? '年中無休' : '公式要確認');
-          const descText = [s.reason, s.official_description].filter(Boolean).join(' ') || `${s.area || '福井'}エリアの立ち寄り地点です。`;
+          const idxDesc = idxRow && idxRow[9] ? idxRow[9] : '';
+          const areaDesc = resolvedGeo.anchorDesc || '';
+          const offDesc = s.official_description || idxDesc || areaDesc;
+          const descParts = [];
+          if (s.reason && s.reason !== offDesc) descParts.push(s.reason);
+          if (offDesc) descParts.push(offDesc);
+          const descText = descParts.join(' ') || `${s.area || '福井'}エリアの立ち寄り地点です。`;
+          const resolvedAddr = s.address || (idxRow && idxRow[7]) || resolvedGeo.anchorAddr || s.area || '福井県';
+          const resolvedUrl = s.official_url || s.hours_source || (idxRow ? `https://www.fuku-e.com/spot/detail_${idxRow[0]}.html` : 'https://www.fuku-e.com/');
+          const tipJa = s.reason || `${(idxRow && idxRow[3]) || s.area || '福井'} · ${s.category || (s.kind === 'transport' ? '主要交通・乗り換え拠点' : '推薦スポット')}${s.kind !== 'transport' ? ` · 滞在目安 約${catStay}分` : ''}`;
+          const tipZh = s.reason || `${(idxRow && idxRow[3]) || s.area || '福井'} · ${s.category || (s.kind === 'transport' ? '主要交通枢纽' : '推荐景点')}${s.kind !== 'transport' ? ` · 参考停留约${catStay}分` : ''}`;
 
           stopsOut.push({
             order: s.order,
@@ -3618,12 +3651,9 @@
             hours: { ja: hoursDisplay, zh: hoursDisplay },
             closed: { ja: closedDisplay, zh: closedDisplay },
             desc: { ja: descText, zh: descText },
-            tip: {
-              ja: s.reason || `${s.area || '福井'} · ${resolvedGeo.isAnchorResolved ? '駅/エリア代表座標補完 · ' : ''}滞在目安 約${catStay}分`,
-              zh: s.reason || `${s.area || '福井'} · ${resolvedGeo.isAnchorResolved ? '已自动补全枢纽坐标 · ' : ''}参考停留约${catStay}分`
-            },
-            address: s.address || s.area || '福井県',
-            url: s.official_url || s.hours_source || 'https://www.fuku-e.com/',
+            tip: { ja: tipJa, zh: tipZh },
+            address: resolvedAddr,
+            url: resolvedUrl,
             photo: photoUrl,
             gallery,
             arrMin: arrMin != null ? arrMin : 540,
@@ -3892,8 +3922,9 @@
           hours_text: openHrs,
           hours_closed: closedStr,
           photo_url: spImg,
-          reason: d.guide || d.reason || spMeta.mention || spMeta.description || (dKindRaw === 'area' && geo.isAnchorResolved ? `主要エリア代表座標（${geo.anchorName}）を地図UI側で補完` : ''),
-          official_description: spMeta.summary || spMeta.description || '',
+          reason: d.guide || d.reason || spMeta.mention || '',
+          official_description: spMeta.summary || spMeta.description || geo.anchorDesc || '',
+          address: spMeta.address || d.address || geo.anchorAddr || '',
           official_url: spMeta.official_url || spMeta.url || d.url || '',
         });
       });

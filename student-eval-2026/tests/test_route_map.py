@@ -350,7 +350,7 @@ class TestItineraryMapAdapter(unittest.TestCase):
             "plan": {"days": 2, "markdown": "2日間の旅"},
             "spots": [
                 {
-                    "id": "detail_1001",
+                    "id": "detail_1193",
                     "name": "福井県立恐竜博物館",
                     "lat": 36.082583,
                     "lng": 136.507124,
@@ -360,7 +360,7 @@ class TestItineraryMapAdapter(unittest.TestCase):
                     "images": [{"url": "https://www.fuku-e.com/lsc/api/photo/?src=625"}],
                 },
                 {
-                    "id": "detail_1015",
+                    "id": "detail_1476",
                     "name": "東尋坊",
                     "lat": 36.238192,
                     "lng": 136.125736,
@@ -395,10 +395,10 @@ class TestItineraryMapAdapter(unittest.TestCase):
             ],
             "destinations": [
                 {"day": 1, "index": 0, "kind": "area", "name": "福井駅周辺", "period": "午前", "lat": None, "lng": None},
-                {"day": 1, "index": 1, "kind": "spot", "spot_id": "detail_1001", "name": "福井県立恐竜博物館", "period": "午後"},
+                {"day": 1, "index": 1, "kind": "spot", "spot_id": "detail_1193", "name": "福井県立恐竜博物館", "period": "午後"},
                 {"day": 1, "index": 2, "kind": "hotel", "hotel_id": "hotel_hosen", "name": "グランディア芳泉", "candidate_group": "lodging_day1", "candidate_no": 1, "candidate_count": 2},
                 {"day": 1, "index": 3, "kind": "hotel", "hotel_id": "hotel_beniya", "name": "べにや", "candidate_group": "lodging_day1", "candidate_no": 2, "candidate_count": 2},
-                {"day": 2, "index": 0, "kind": "spot", "spot_id": "detail_1015", "name": "東尋坊", "period": "午前"},
+                {"day": 2, "index": 0, "kind": "spot", "spot_id": "detail_1476", "name": "東尋坊", "period": "午前"},
             ],
         }
         plan = build_map_plan_from_v2(v2_payload, travel_request="1泊2日 車")
