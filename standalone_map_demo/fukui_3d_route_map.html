@@ -3528,6 +3528,40 @@
       return null;
     }
 
+    function lookupBuiltinRichMetadata(name, spotUrl) {
+      const cleanName = String(name || '').replace(/^(?:JR|北陸新幹線|えちぜん鉄道)/, '').replace(/(?:周辺|（出発）|（帰着）|・門前そば|（霞ヶ城）).*$/, '').trim();
+      const allRoutes = Object.keys(ROUTES).filter(k => k !== 'ft_plan').map(k => ROUTES[k]);
+      for (const rt of allRoutes) {
+        const candidates = [];
+        (rt.stops || []).forEach(st => {
+          candidates.push(st);
+          (st.alternatives || []).forEach(alt => candidates.push(alt));
+        });
+        for (const c of candidates) {
+          const cJa = (c.name && c.name.ja) ? c.name.ja : '';
+          const cShort = (c.short && c.short.ja) ? c.short.ja : '';
+          if (spotUrl && c.url && c.url === spotUrl && !c.url.endsWith('fuku-e.com/')) return c;
+          if (cJa && (cJa === name || (cleanName.length >= 2 && (cJa.includes(cleanName) || cleanName.includes(cShort))))) {
+            return c;
+          }
+        }
+      }
+      return null;
+    }
+
+    function lookupBuiltinHotelMetadata(name) {
+      const clean = String(name || '').replace(/^光風湯圃\s*/, '').trim();
+      const allRoutes = Object.keys(ROUTES).filter(k => k !== 'ft_plan').map(k => ROUTES[k]);
+      for (const rt of allRoutes) {
+        for (const h of (rt.hotels || [])) {
+          const hJa = (h.name && h.name.ja) ? h.name.ja : '';
+          const hShort = (h.short && h.short.ja) ? h.short.ja : '';
+          if (hJa && (hJa === name || hJa.includes(clean) || clean.includes(hShort))) return h;
+        }
+      }
+      return null;
+    }
+
     function buildAutoAlternativesForStop(stop, usedIdsSet) {
       if (stop.lat == null || stop.lng == null || stop.kind === 'transport' || stop.kind === 'lodging') return [];
       const cands = [];
@@ -3582,23 +3616,38 @@
           }
           if (s.spot_id) usedSpotIds.add(s.spot_id);
           const idxRow = lookupIndexBySpotIdOrName(s.spot_id, s.name);
+          const resolvedUrlRaw = s.official_url || s.hours_source || (idxRow ? `https://www.fuku-e.com/spot/detail_${idxRow[0]}.html` : '');
+          const richMeta = lookupBuiltinRichMetadata(s.name, resolvedUrlRaw);
           let photoUrl = s.photo_url || '';
           let gallery = [];
+          const seenGalUrls = new Set();
+          const pushGal = (u, capJa, capZh) => {
+            if (!u || seenGalUrls.has(u)) return;
+            seenGalUrls.add(u);
+            gallery.push({ url: u, cap: { ja: capJa || s.name, zh: capZh || capJa || s.name } });
+          };
 
           if (s.spot_id === 'detail_1089' || (s.name && s.name.includes('永平寺') && !s.name.includes('口駅') && !s.name.includes('えい坊'))) {
             if (!photoUrl || photoUrl.includes('fuku-e.com')) {
               photoUrl = CLEAN_EIHEIJI_GALLERY[0].url;
-              gallery = CLEAN_EIHEIJI_GALLERY.slice();
+              CLEAN_EIHEIJI_GALLERY.forEach(g => pushGal(g.url, g.cap && g.cap.ja, g.cap && g.cap.zh));
             }
           }
-          if (!photoUrl && idxRow && idxRow[8]) {
-            photoUrl = `https://www.fuku-e.com/lsc/api/photo/?src=${idxRow[8]}`;
+          if (photoUrl) pushGal(photoUrl, s.name, s.name);
+          (s.extra_photos || []).forEach(u => pushGal(u, s.name, s.name));
+          if (idxRow && idxRow[8]) {
+            const idxPhoto = `https://www.fuku-e.com/lsc/api/photo/?src=${idxRow[8]}`;
+            if (!photoUrl) photoUrl = idxPhoto;
+            pushGal(idxPhoto, s.name, s.name);
+          }
+          if (richMeta) {
+            if (!photoUrl && richMeta.photo) photoUrl = richMeta.photo;
+            (richMeta.gallery || []).forEach(g => pushGal(g.url, g.cap && g.cap.ja, g.cap && g.cap.zh));
+            if (richMeta.photo) pushGal(richMeta.photo, s.name, s.name);
           }
           if (!photoUrl && s.name && s.name.includes('福井駅')) {
             photoUrl = 'https://www.fuku-e.com/lsc/api/photo/?src=6122';
-          }
-          if (!gallery.length && photoUrl) {
-            gallery = [{ url: photoUrl, cap: { ja: s.name, zh: s.name } }];
+            pushGal(photoUrl, s.name, s.name);
           }
 
           const catStay = s.category_stay_minutes != null
@@ -3620,19 +3669,34 @@
           const { openRule, winterClose } = parseHoursRuleFromCache(s);
           const indoor = inferSpotIndoor(s.name, s.category, s.kind);
           const shortNm = (s.name || '').replace(/^(?:大本山|福井県立|えちぜん鉄道|宿泊施設周辺（|）)/g, '').slice(0, 10) || s.name;
-          const hoursDisplay = s.hours_text || (s.kind === 'transport' ? '始発〜終電（ダイヤ要確認）' : '営業時間・詳細は公式サイト要確認');
-          const closedDisplay = s.hours_closed || (s.kind === 'transport' ? '年中無休' : '公式要確認');
-          const idxDesc = idxRow && idxRow[9] ? idxRow[9] : '';
+          const hoursDisplay = s.hours_text || (richMeta && richMeta.hours && richMeta.hours.ja) || (s.kind === 'transport' ? '始発〜終電（ダイヤ要確認）' : '営業時間・詳細は公式サイト要確認');
+          const hoursDisplayZh = s.hours_text || (richMeta && richMeta.hours && richMeta.hours.zh) || hoursDisplay;
+          const closedDisplay = s.hours_closed || (richMeta && richMeta.closed && richMeta.closed.ja) || (s.kind === 'transport' ? '年中無休' : '公式要確認');
+          const closedDisplayZh = s.hours_closed || (richMeta && richMeta.closed && richMeta.closed.zh) || closedDisplay;
+
+          const idxDescRaw = idxRow && idxRow[9] ? idxRow[9] : '';
+          const idxDesc = idxDescRaw && idxDescRaw.length >= 75 && !/[。．.！!？?]$/.test(idxDescRaw) ? `${idxDescRaw}…` : idxDescRaw;
           const areaDesc = resolvedGeo.anchorDesc || '';
-          const offDesc = s.official_description || idxDesc || areaDesc;
-          const descParts = [];
-          if (s.reason && s.reason !== offDesc) descParts.push(s.reason);
-          if (offDesc) descParts.push(offDesc);
-          const descText = descParts.join(' ') || `${s.area || '福井'}エリアの立ち寄り地点です。`;
-          const resolvedAddr = s.address || (idxRow && idxRow[7]) || resolvedGeo.anchorAddr || s.area || '福井県';
-          const resolvedUrl = s.official_url || s.hours_source || (idxRow ? `https://www.fuku-e.com/spot/detail_${idxRow[0]}.html` : 'https://www.fuku-e.com/');
-          const tipJa = s.reason || `${(idxRow && idxRow[3]) || s.area || '福井'} · ${s.category || (s.kind === 'transport' ? '主要交通・乗り換え拠点' : '推薦スポット')}${s.kind !== 'transport' ? ` · 滞在目安 約${catStay}分` : ''}`;
-          const tipZh = s.reason || `${(idxRow && idxRow[3]) || s.area || '福井'} · ${s.category || (s.kind === 'transport' ? '主要交通枢纽' : '推荐景点')}${s.kind !== 'transport' ? ` · 参考停留约${catStay}分` : ''}`;
+          const richDescJa = richMeta && richMeta.desc && richMeta.desc.ja ? richMeta.desc.ja : '';
+          const richDescZh = richMeta && richMeta.desc && richMeta.desc.zh ? richMeta.desc.zh : '';
+          const offDescJa = s.official_description || richDescJa || areaDesc || idxDesc;
+          const descPartsJa = [];
+          if (s.reason && s.reason !== offDescJa) descPartsJa.push(s.reason);
+          if (offDescJa) descPartsJa.push(offDescJa);
+          const descJa = descPartsJa.join(' ') || `${s.area || '福井'}エリアの立ち寄り地点です。`;
+          const descZh = (richDescZh && s.reason && s.reason !== richDescZh)
+            ? `${richDescZh}（推荐理由：${s.reason}）`
+            : (richDescZh || descJa);
+
+          const resolvedAddr = s.address || (richMeta && richMeta.address) || (idxRow && idxRow[7]) || resolvedGeo.anchorAddr || s.area || '福井県';
+          const resolvedUrl = resolvedUrlRaw || (richMeta && richMeta.url) || 'https://www.fuku-e.com/';
+          const richTipJa = richMeta && richMeta.tip && richMeta.tip.ja ? richMeta.tip.ja : '';
+          const richTipZh = richMeta && richMeta.tip && richMeta.tip.zh ? richMeta.tip.zh : '';
+          const tipJa = richTipJa || s.reason || `${(idxRow && idxRow[3]) || s.area || '福井'} · ${s.category || (s.kind === 'transport' ? '主要交通・乗り換え拠点' : '推薦スポット')}${s.kind !== 'transport' ? ` · 滞在目安 約${catStay}分` : ''}`;
+          const tipZh = richTipZh || s.reason || `${(idxRow && idxRow[3]) || s.area || '福井'} · ${s.category || (s.kind === 'transport' ? '主要交通枢纽' : '推荐景点')}${s.kind !== 'transport' ? ` · 参考停留约${catStay}分` : ''}`;
+          const feeObj = (richMeta && richMeta.fee)
+            ? richMeta.fee
+            : { ja: s.kind === 'transport' ? '無料（駅施設）' : '公式要確認', zh: s.kind === 'transport' ? '免费（车站枢纽）' : '以官网为准' };
 
           stopsOut.push({
             order: s.order,
@@ -3645,12 +3709,12 @@
             coordinate_status: stopLat != null ? (resolvedGeo.isAnchorResolved ? 'resolved' : (s.coordinate_status || 'resolved')) : 'unconfirmed',
             lat: stopLat,
             lng: stopLng,
-            name: { ja: s.name, zh: s.name },
-            short: { ja: shortNm, zh: shortNm },
+            name: { ja: s.name, zh: (richMeta && richMeta.name && richMeta.name.zh) || s.name },
+            short: { ja: shortNm, zh: (richMeta && richMeta.short && richMeta.short.zh) || shortNm },
             time: { ja: timeStr, zh: timeStr },
-            hours: { ja: hoursDisplay, zh: hoursDisplay },
-            closed: { ja: closedDisplay, zh: closedDisplay },
-            desc: { ja: descText, zh: descText },
+            hours: { ja: hoursDisplay, zh: hoursDisplayZh },
+            closed: { ja: closedDisplay, zh: closedDisplayZh },
+            desc: { ja: descJa, zh: descZh },
             tip: { ja: tipJa, zh: tipZh },
             address: resolvedAddr,
             url: resolvedUrl,
@@ -3661,17 +3725,24 @@
             openRule,
             winterClose,
             indoor,
-            fee: { ja: s.kind === 'transport' ? '無料（駅施設）' : '公式要確認', zh: s.kind === 'transport' ? '免费（车站枢纽）' : '以官网为准' },
-            alternatives: [],
+            fee: feeObj,
+            alternatives: richMeta && richMeta.alternatives ? richMeta.alternatives.slice() : [],
             _transitHintBefore: lastTransitHint,
           });
           lastTransitHint = null;
         });
       });
 
-      // Populate smart nearby alternatives from 932-spot index for EVERY stop!
+      // Populate smart nearby alternatives from 932-spot index (preserving curated alternatives first!)
       stopsOut.forEach(st => {
-        st.alternatives = buildAutoAlternativesForStop(st, usedSpotIds);
+        const autoAlts = buildAutoAlternativesForStop(st, usedSpotIds);
+        const seenAltNames = new Set((st.alternatives || []).map(a => a.name && a.name.ja));
+        autoAlts.forEach(a => {
+          if (!seenAltNames.has(a.name && a.name.ja)) {
+            st.alternatives.push(a);
+          }
+        });
+        st.alternatives = st.alternatives.slice(0, 3);
       });
 
       // Build initial route legs cleanly (respecting unconfirmed gaps & zero-distance same-spot moves!)
@@ -3717,21 +3788,27 @@
 
       const hotelsOut = (plan.lodging_options || [])
         .filter(h => h.lat != null && h.lng != null)
-        .map((h, i) => ({
-          id: `ft_h${i + 1}`,
-          onsen: Boolean(h.onsen),
-          candidateGroup: h.candidate_group || null,
-          lat: h.lat,
-          lng: h.lng,
-          name: { ja: h.name, zh: h.name },
-          short: { ja: h.name, zh: h.name },
-          hours: { ja: h.hours_text || 'チェックイン要確認', zh: h.hours_text || '入住时间请见官网' },
-          closed: { ja: h.hours_closed || '公式サイト要確認', zh: '请以官网为准' },
-          desc: { ja: h.official_description || `${h.city || ''} ${h.area || ''} の推薦宿泊施設候補。`.trim(), zh: h.official_description || `${h.city || ''} ${h.area || ''} 推荐住宿候选。`.trim() },
-          address: h.address || `${h.city || ''} ${h.area || ''}`.trim(),
-          url: h.homepage || h.maps_url || 'https://www.fuku-e.com/',
-          photo: h.photo_url || 'https://www.fuku-e.com/lsc/api/photo/?src=5027',
-        }));
+        .map((h, i) => {
+          const richH = lookupBuiltinHotelMetadata(h.name);
+          return {
+            id: `ft_h${i + 1}`,
+            onsen: Boolean(h.onsen),
+            candidateGroup: h.candidate_group || null,
+            lat: h.lat,
+            lng: h.lng,
+            name: { ja: h.name, zh: (richH && richH.name && richH.name.zh) || h.name },
+            short: { ja: h.name, zh: (richH && richH.short && richH.short.zh) || h.name },
+            hours: { ja: h.hours_text || (richH && richH.hours && richH.hours.ja) || 'チェックイン要確認', zh: (richH && richH.hours && richH.hours.zh) || h.hours_text || '入住时间请见官网' },
+            closed: { ja: h.hours_closed || (richH && richH.closed && richH.closed.ja) || '公式サイト要確認', zh: (richH && richH.closed && richH.closed.zh) || '请以官网为准' },
+            desc: {
+              ja: (richH && richH.desc && richH.desc.ja) || h.official_description || `${h.city || ''} ${h.area || ''} の推薦宿泊施設候補。`.trim(),
+              zh: (richH && richH.desc && richH.desc.zh) || h.official_description || `${h.city || ''} ${h.area || ''} 推荐住宿候选。`.trim(),
+            },
+            address: h.address || (richH && richH.address) || `${h.city || ''} ${h.area || ''}`.trim(),
+            url: h.homepage || (richH && richH.url) || h.maps_url || 'https://www.fuku-e.com/',
+            photo: h.photo_url || (richH && richH.photo) || 'https://www.fuku-e.com/lsc/api/photo/?src=5027',
+          };
+        });
 
       const heroStop = stopsOut.find(s => s.kind !== 'transport' && s.photo) || stopsOut[0] || {};
       const srcTag = plan.source_label || (plan.source === 'live' ? 'Live生成' : 'Sandbox');
@@ -3902,7 +3979,8 @@
         const closedStr = spMeta.closed || spMeta.regular_holiday || d.closed || '';
         const sidRaw = sidLookup || (spMeta.id != null ? String(spMeta.id) : (spMeta.spot_id != null ? String(spMeta.spot_id) : ''));
         const sidFmt = sidRaw ? (sidRaw.startsWith('detail_') ? sidRaw : `detail_${sidRaw}`) : null;
-        const spImg = spMeta.image_url || (spMeta.images && spMeta.images[0] && spMeta.images[0].url) || d.image_url || '';
+        const spImgs = Array.isArray(spMeta.images) ? spMeta.images.map(im => im && im.url).filter(Boolean) : [];
+        const spImg = spMeta.image_url || spImgs[0] || d.image_url || '';
 
         if (!dayBuckets.has(dayNum)) dayBuckets.set(dayNum, []);
         dayBuckets.get(dayNum).push({
@@ -3922,6 +4000,7 @@
           hours_text: openHrs,
           hours_closed: closedStr,
           photo_url: spImg,
+          extra_photos: spImgs,
           reason: d.guide || d.reason || spMeta.mention || '',
           official_description: spMeta.summary || spMeta.description || geo.anchorDesc || '',
           address: spMeta.address || d.address || geo.anchorAddr || '',
