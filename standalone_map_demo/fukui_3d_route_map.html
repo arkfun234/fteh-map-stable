@@ -1833,6 +1833,113 @@
       white-space: nowrap;
     }
 
+    .act-pill.v2 { border-color: rgba(124, 58, 237, 0.42); color: #6d28d9; background: rgba(124, 58, 237, 0.10); }
+    body:not(.theme-light) .act-pill.v2 { color: #c4b5fd; }
+    .act-pill.v2:hover { background: #7c3aed; color: #ffffff; }
+    .stay-est-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 5px;
+      height: 15px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 700;
+      background: rgba(14, 165, 233, 0.11);
+      color: #0369a1;
+      border: 1px solid rgba(14, 165, 233, 0.25);
+      margin-left: 4px;
+      white-space: nowrap;
+    }
+    body:not(.theme-light) .stay-est-tag { color: #7dd3fc; background: rgba(56, 189, 248, 0.14); }
+
+    /* Common API v2 Live Generator Modal (#v2ApiBackdrop) */
+    #v2ApiBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 165;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #v2ApiBackdrop.open { display: flex; }
+    #v2ApiModal {
+      width: min(560px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface-solid);
+      color: var(--text-1);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .v2-hdr { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .v2-title { font-size: 14px; font-weight: 800; color: var(--text-1); }
+    .v2-close {
+      border: 1px solid var(--hairline);
+      background: transparent;
+      color: var(--text-2);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .v2-row { display: flex; flex-direction: column; gap: 4px; }
+    .v2-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .v2-lbl { font-size: 10.5px; font-weight: 700; color: var(--text-2); }
+    .v2-inp, .v2-ta {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface-2);
+      color: var(--text-1);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 11.5px;
+      font-family: inherit;
+    }
+    .v2-ta { min-height: 68px; resize: vertical; }
+    .v2-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .v2-btn {
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface-2);
+      color: var(--text-1);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .v2-btn.primary {
+      background: #7c3aed;
+      border-color: #6d28d9;
+      color: #ffffff;
+    }
+    .v2-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .v2-wait-box {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(124, 58, 237, 0.35);
+      background: rgba(124, 58, 237, 0.08);
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--text-1);
+    }
+    .v2-wait-box.visible { display: block; }
+    .v2-wait-box.err {
+      border-color: rgba(220, 38, 38, 0.42);
+      background: rgba(220, 38, 38, 0.08);
+    }
+    .v2-req-meta { font-family: ui-monospace, monospace; font-size: 10px; color: var(--text-3); margin-top: 3px; word-break: break-all; }
+
     /* Printable Editorial Guidebook Modal (#shioriBackdrop) */
     #shioriBackdrop {
       position: fixed;
@@ -2275,6 +2382,47 @@
       </div>
     </div>
 
+    <!-- Common API v2 (/v2/plan) Generator & JSON Loader Modal -->
+    <div id="v2ApiBackdrop" role="dialog" aria-modal="true">
+      <div id="v2ApiModal">
+        <div class="v2-hdr">
+          <div class="v2-title" id="v2ModalTitle">⚡ FTEH 共通API v2 プラン生成（POST /v2/plan）</div>
+          <button type="button" class="v2-close" id="v2CloseBtn">✕ 閉じる</button>
+        </div>
+        <div class="v2-row-2">
+          <div class="v2-row">
+            <label class="v2-lbl" for="v2EndpointInp">API ベースURL</label>
+            <input id="v2EndpointInp" class="v2-inp" type="text" value="http://localhost:8000" placeholder="https://api.example.com" />
+          </div>
+          <div class="v2-row">
+            <label class="v2-lbl" for="v2ApiKeyInp">X-API-Key（合言葉）</label>
+            <input id="v2ApiKeyInp" class="v2-inp" type="password" placeholder="任意の X-API-Key" />
+          </div>
+        </div>
+        <div class="v2-row">
+          <label class="v2-lbl" for="v2PromptInp">旅行要望（travel_request）</label>
+          <textarea id="v2PromptInp" class="v2-ta" placeholder="例: 福井駅発で1泊2日、恐竜博物館と東尋坊を公共交通で巡りたい">福井駅発で1泊2日、恐竜博物館と東尋坊・あわら温泉を巡りたい</textarea>
+        </div>
+        <div class="v2-actions">
+          <button type="button" class="v2-btn primary" id="v2SubmitBtn">⚡ v2 APIで生成して地図に表示</button>
+          <button type="button" class="v2-btn" id="v2RetryBtn" style="display:none;">↻ 同じ request_id で再試行</button>
+          <button type="button" class="v2-btn" id="v2ToggleJsonBtn">📄 JSON直接読込</button>
+        </div>
+        <div id="v2WaitBox" class="v2-wait-box">
+          <div id="v2WaitMain" style="font-weight:700;"></div>
+          <div id="v2WaitSub" style="margin-top:2px;color:var(--text-2);"></div>
+          <div id="v2ReqMeta" class="v2-req-meta"></div>
+        </div>
+        <div id="v2JsonPane" style="display:none;flex-direction:column;gap:6px;">
+          <label class="v2-lbl" for="v2JsonTa">v2 レスポンス JSON（spots[] / hotels[] / destinations[] を直接テスト）</label>
+          <textarea id="v2JsonTa" class="v2-ta" style="min-height:110px;font-family:ui-monospace,monospace;font-size:10.5px;" placeholder='{"plan_id":"...","spots":[...],"destinations":[...]}'></textarea>
+          <div class="v2-actions">
+            <button type="button" class="v2-btn primary" id="v2LoadJsonBtn">🗺️ このJSONを地図に描画</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Printable Editorial Travel Guidebook ('旅のしおり') with Offline QR Code -->
     <div id="shioriBackdrop" role="dialog" aria-modal="true">
       <div id="shioriModal">
@@ -2342,6 +2490,7 @@
           <button type="button" class="act-pill add" id="actAddBtn">＋ 追加</button>
           <button type="button" class="act-pill opt" id="actOptBtn" title="移動距離が最短になるよう自動並べ替え">🧭 最適化</button>
           <button type="button" class="act-pill maps" id="actMapsBtn" title="現在の全ルートをGoogleマップで開く">🗺️ ナビ</button>
+          <button type="button" class="act-pill v2" id="actV2Btn" title="FTEH 共通API v2 (/v2/plan) を呼び出して地図表示">⚡ v2生成</button>
           <button type="button" class="act-pill reset" id="actResetBtn" style="display:none;" title="元の行程に戻す">↺ 戻す</button>
         </div>
         <div id="feasSummary" class="feas-summary ok" title="クリックで出発時刻・曜日シミュレーションを開閉"></div>
@@ -2648,8 +2797,10 @@
         mapsExportToast: n => `🗺️ 全${n}地点のルートをGoogleマップで開きました！`,
         exportMapsBottom: '🗺️ Googleマップで開く',
         shioriBtn: 'しおり',
-        stayLabel: '⏱️ 滞在目安',
-        stayShort: m => `滞在${m}分`,
+        actV2: '⚡ v2生成',
+        v2LoadedToast: n => `⚡ 共通API v2 プランを読み込みました（${n}地点）`,
+        stayLabel: '⏱️ 滞在目安（カテゴリ基準）',
+        stayShort: m => `滞在目安${m}分`,
         stayChangedToast: (name, m) => `⏱️ 「${name}」を${m}分滞在に変更・後続時刻を再計算しました`,
         depWord: '出発',
         retWord: '帰着',
@@ -2813,13 +2964,15 @@
         mapsExportToast: n => `🗺️ 已将全部 ${n} 站路线发送到 Google Maps！`,
         exportMapsBottom: '🗺️ 在 Google 地图打开整条路线',
         shioriBtn: '路书',
+        actV2: '⚡ v2生成',
+        v2LoadedToast: n => `⚡ 已载入共通 API v2 行程（共 ${n} 站）`,
         stayNightBtn: (n, active) => active ? `✓ 已设为第${n}晚住宿（点击取消）` : `🏨 设为第${n}晚住宿`,
         stayNightTag: n => `第${n}晚宿`,
         staySetToast: (name, n) => `🏨 已将第 ${n} 晚住宿设为「${name}」并自动衔接次日路线`,
         stayClearedToast: n => `↺ 已取消第 ${n} 晚住宿设置`,
         hotelsTipToast: '♨ 点击紫色酒店图标，可将该酒店「设为当晚住宿」串联多日动线',
-        stayLabel: '⏱️ 停留时长',
-        stayShort: m => `游览${m}分`,
+        stayLabel: '⏱️ 停留估算（按分类）',
+        stayShort: m => `停留约${m}分`,
         stayChangedToast: (name, m) => `⏱️ 已将「${name}」调为 ${m} 分钟并自动顺延后续时间`,
         depWord: '出发',
         retWord: '返程抵达',
@@ -2998,15 +3151,65 @@
       return lang === 'zh' ? `${mins}分钟` : `${mins}分`;
     }
 
+    const FTEH_AREA_ANCHORS = [
+      { name: '福井駅', aliases: ['JR福井駅', '福井駅前', '福井駅周辺', '福井駅東口', '福井駅西口'], lat: 36.061726, lng: 136.222382 },
+      { name: 'えちぜん鉄道永平寺口駅', aliases: ['永平寺口駅', '旧京都電燈古市変電所', 'レンガ館'], lat: 36.098198, lng: 136.327545 },
+      { name: '永平寺門前', aliases: ['永平寺門前の飲食店街', '永平寺門前町', '永平寺参道'], lat: 36.055313, lng: 136.352173 },
+      { name: 'あわら湯のまち駅', aliases: ['えちぜん鉄道あわら湯のまち駅', 'あわら湯のまち', 'あわら温泉街', 'あわら温泉周辺'], lat: 36.223858, lng: 136.193893 },
+      { name: '芦原温泉駅', aliases: ['JR芦原温泉駅', '北陸新幹線芦原温泉駅'], lat: 36.214794, lng: 136.234848 },
+      { name: '三国湊', aliases: ['三国湊町並み', '三国駅', 'えちぜん鉄道三国駅', '三国周辺'], lat: 36.216808, lng: 136.149475 },
+      { name: '三国港駅', aliases: ['えちぜん鉄道三国港駅'], lat: 36.220345, lng: 136.140274 },
+      { name: '敦賀駅', aliases: ['JR敦賀駅', '北陸新幹線敦賀駅', '敦賀駅周辺'], lat: 35.64389, lng: 136.074875 },
+      { name: '越前たけふ駅', aliases: ['北陸新幹線越前たけふ駅'], lat: 35.895439, lng: 136.191849 },
+      { name: '武生駅', aliases: ['ハピラインふくい武生駅', '武生周辺'], lat: 35.903522, lng: 136.170563 },
+      { name: '鯖江駅', aliases: ['ハピラインふくい鯖江駅', '鯖江周辺'], lat: 35.943401, lng: 136.188507 },
+      { name: '勝山駅', aliases: ['えちぜん鉄道勝山駅', '勝山周辺'], lat: 36.061363, lng: 136.483536 },
+      { name: '越前大野駅', aliases: ['JR越前大野駅', '越前大野周辺'], lat: 35.981609, lng: 136.497757 },
+      { name: '小浜駅', aliases: ['JR小浜駅', '小浜周辺'], lat: 35.491844, lng: 135.745834 },
+      { name: '三方駅', aliases: ['JR三方駅'], lat: 35.559067, lng: 135.910156 },
+    ];
+
+    function resolveV2AreaAnchor(name, lat, lng) {
+      if (lat != null && lng != null) {
+        return { lat: Number(lat), lng: Number(lng), isAnchorResolved: false };
+      }
+      const nNorm = String(name || '').replace(/\s+/g, '').replace(/[()（）「」・]/g, '');
+      if (!nNorm) return { lat: null, lng: null, isAnchorResolved: false };
+      for (const a of FTEH_AREA_ANCHORS) {
+        const keys = [a.name].concat(a.aliases || []);
+        for (const k of keys) {
+          const kn = k.replace(/\s+/g, '');
+          if (nNorm === kn || nNorm.includes(kn) || kn.includes(nNorm)) {
+            return { lat: a.lat, lng: a.lng, isAnchorResolved: true, anchorName: a.name };
+          }
+        }
+      }
+      // Fallback: match against 932-spot offline index by exact/partial name
+      const idxHit = FUKUI_SPOT_INDEX.find(r => r[1] === name || (nNorm.length >= 3 && r[1].includes(name)));
+      if (idxHit) {
+        return { lat: idxHit[5], lng: idxHit[6], isAnchorResolved: true, anchorName: idxHit[1] };
+      }
+      return { lat: null, lng: null, isAnchorResolved: false };
+    }
+
+    function estimateCategoryStayMin(category, name, kind) {
+      if (kind === 'transport') return 0;
+      const text = `${category || ''} ${name || ''}`;
+      if (/恐竜|博物館|水族館|美術館|資料館|永平寺|一乗谷|大仏/.test(text)) return 90;
+      if (/城|神社|寺|体験|グルメ|そば|さかな街|食事|市場|歴史|文化|道の駅|ショッピング|物産/.test(text)) return 60;
+      if (/東尋坊|温泉|足湯|公園|庭園|自然|海岸|岬|展望|浜|滝/.test(text)) return 45;
+      return 60;
+    }
+
     function getDefaultStayMin(stop) {
       if (stop.kind === 'transport') return 0;
       if (stop.isGourmetStop) return 50;
-      if (stop.isCustomAdded) return 60;
+      if (stop.categoryStayMin != null) return stop.categoryStayMin;
       const orig = stop.originalStop || stop;
       if (orig.arrMin != null && orig.depMin != null) {
         return Math.max(30, orig.depMin - orig.arrMin);
       }
-      return 60;
+      return estimateCategoryStayMin(stop.category || '', loc(stop.name || ''), stop.kind);
     }
 
     function getStopStayMin(stop) {
@@ -3236,33 +3439,50 @@
       return m ? (parseInt(m[1], 10) * 60 + parseInt(m[2], 10)) : null;
     }
 
+    function _normalizeHoursAscii(str) {
+      return String(str || '')
+        .replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        .replace(/：/g, ':')
+        .replace(/[〜～－–—-]/g, '〜');
+    }
+
     function parseHoursRuleFromCache(s) {
       if (s.kind === 'transport') {
         return { openRule: { type: 'transit', open: 330, close: 1380, last: 1380, closedRule: null }, winterClose: null };
       }
-      if (!s.hours_verified_cache || !s.hours_text) {
+      const rawTxt = String(s.hours_text || s.opening_hours || '').trim();
+      const rawClosed = String(s.hours_closed || s.closed || '').trim();
+      // v2 API supplies official free-form opening_hours/closed even when hours_verified_cache is not precomputed
+      if (!rawTxt) {
         return { openRule: { type: 'unverified', open: 540, close: 1020, last: 1020, closedRule: null }, winterClose: null };
       }
-      const txt = String(s.hours_text);
-      const closedTxt = String(s.hours_closed || '');
-      const closedRule = closedTxt.includes('第2') ? '2nd_4th_wed' : (closedTxt.includes('水曜') ? '2nd_4th_wed' : null);
-      const winterClosed = closedTxt.includes('冬季閉館') || closedTxt.includes('12月1日〜3月31日');
+      const txt = _normalizeHoursAscii(rawTxt);
+      const closedTxt = _normalizeHoursAscii(rawClosed);
+      const closedRule = closedTxt.includes('第2')
+        ? '2nd_4th_wed'
+        : (closedTxt.includes('水曜') ? '2nd_4th_wed' : null);
+      const winterClosed = closedTxt.includes('冬季閉館') || closedTxt.includes('冬季休業') || closedTxt.includes('12月1日〜3月31日');
       let winterClose = null;
-      const wm = txt.match(/冬季は(\d{1,2}):(\d{2})/);
-      if (wm) winterClose = parseInt(wm[1], 10) * 60 + parseInt(wm[2], 10);
+      const wm = txt.match(/冬季[^\d]*(\d{1,2}):(\d{2})\s*〜?\s*(\d{1,2}):(\d{2})?/);
+      if (wm) {
+        winterClose = wm[4]
+          ? (parseInt(wm[3], 10) * 60 + parseInt(wm[4], 10))
+          : (parseInt(wm[1], 10) * 60 + parseInt(wm[2], 10));
+      }
 
-      if (txt.includes('終日')) {
+      if (txt.includes('終日') || txt.includes('24時間')) {
         return { openRule: { type: '24h', open: 540, close: 1020, last: 1020, closedRule, winterClosed }, winterClose };
       }
-      const hm = txt.match(/(\d{1,2}):(\d{2})\s*[〜～\-]\s*(\d{1,2}):(\d{2})/);
+      const hm = txt.match(/(\d{1,2}):(\d{2})\s*〜\s*(\d{1,2}):(\d{2})/);
       if (hm) {
         const op = parseInt(hm[1], 10) * 60 + parseInt(hm[2], 10);
-        const cl = parseInt(hm[3], 10) * 60 + parseInt(hm[4], 10);
-        const lm = txt.match(/最終(?:受付|入館|入場)\s*(\d{1,2}):(\d{2})/);
+        const clRaw = parseInt(hm[3], 10) * 60 + parseInt(hm[4], 10);
+        const cl = clRaw <= op ? clRaw + 1440 : clRaw;
+        const lm = txt.match(/(?:最終|ラスト)[^\d]*(\d{1,2}):(\d{2})/);
         const last = lm ? (parseInt(lm[1], 10) * 60 + parseInt(lm[2], 10)) : (cl - 30);
         return { openRule: { type: 'hours', open: op, close: cl, last, closedRule, winterClosed }, winterClose };
       }
-      return { openRule: { type: 'unverified', open: 540, close: 1020, last: 1020, closedRule }, winterClose };
+      return { openRule: { type: 'unverified', open: 540, close: 1020, last: 1020, closedRule, winterClosed }, winterClose };
     }
 
     function inferSpotIndoor(name, category, kind) {
@@ -3358,10 +3578,17 @@
             gallery = [{ url: photoUrl, cap: { ja: s.name, zh: s.name } }];
           }
 
+          const catStay = s.category_stay_minutes != null
+            ? Number(s.category_stay_minutes)
+            : estimateCategoryStayMin(s.category, s.name, s.kind);
+          const resolvedGeo = resolveV2AreaAnchor(s.name, s.lat, s.lng);
+          const stopLat = resolvedGeo.lat;
+          const stopLng = resolvedGeo.lng;
+
           const arrMin = parseHhmmToMin(s.arrival);
           let depMin = parseHhmmToMin(s.departure);
           if (arrMin != null && depMin == null && s.kind !== 'transport') {
-            depMin = arrMin + (s.stay_minutes || 60);
+            depMin = arrMin + (s.stay_minutes || catStay || 60);
           }
           const timeStr = s.arrival && s.departure
             ? `${s.arrival}〜${s.departure}`
@@ -3378,17 +3605,23 @@
             order: s.order,
             day: dNum,
             kind: s.kind || 'visit',
+            category: s.category || '',
+            categoryStayMin: catStay,
+            stayIsEstimate: s.kind !== 'transport',
             spot_id: s.spot_id || null,
-            coordinate_status: s.coordinate_status || (s.lat != null ? 'resolved' : 'unconfirmed'),
-            lat: s.lat,
-            lng: s.lng,
+            coordinate_status: stopLat != null ? (resolvedGeo.isAnchorResolved ? 'resolved' : (s.coordinate_status || 'resolved')) : 'unconfirmed',
+            lat: stopLat,
+            lng: stopLng,
             name: { ja: s.name, zh: s.name },
             short: { ja: shortNm, zh: shortNm },
             time: { ja: timeStr, zh: timeStr },
             hours: { ja: hoursDisplay, zh: hoursDisplay },
             closed: { ja: closedDisplay, zh: closedDisplay },
             desc: { ja: descText, zh: descText },
-            tip: { ja: s.reason || `${s.area || '福井'} · FTEH推薦ポイント`, zh: s.reason || `${s.area || '福井'} · FTEH 推荐站点` },
+            tip: {
+              ja: s.reason || `${s.area || '福井'} · ${resolvedGeo.isAnchorResolved ? '駅/エリア代表座標補完 · ' : ''}滞在目安 約${catStay}分`,
+              zh: s.reason || `${s.area || '福井'} · ${resolvedGeo.isAnchorResolved ? '已自动补全枢纽坐标 · ' : ''}参考停留约${catStay}分`
+            },
             address: s.address || s.area || '福井県',
             url: s.official_url || s.hours_source || 'https://www.fuku-e.com/',
             photo: photoUrl,
@@ -3457,14 +3690,15 @@
         .map((h, i) => ({
           id: `ft_h${i + 1}`,
           onsen: Boolean(h.onsen),
+          candidateGroup: h.candidate_group || null,
           lat: h.lat,
           lng: h.lng,
           name: { ja: h.name, zh: h.name },
           short: { ja: h.name, zh: h.name },
           hours: { ja: h.hours_text || 'チェックイン要確認', zh: h.hours_text || '入住时间请见官网' },
           closed: { ja: h.hours_closed || '公式サイト要確認', zh: '请以官网为准' },
-          desc: { ja: h.official_description || `${h.city} ${h.area} の推薦宿泊施設候補。`, zh: h.official_description || `${h.city} ${h.area} 推荐住宿候选。` },
-          address: h.address || `${h.city} ${h.area}`.trim(),
+          desc: { ja: h.official_description || `${h.city || ''} ${h.area || ''} の推薦宿泊施設候補。`.trim(), zh: h.official_description || `${h.city || ''} ${h.area || ''} 推荐住宿候选。`.trim() },
+          address: h.address || `${h.city || ''} ${h.area || ''}`.trim(),
           url: h.homepage || h.maps_url || 'https://www.fuku-e.com/',
           photo: h.photo_url || 'https://www.fuku-e.com/lsc/api/photo/?src=5027',
         }));
@@ -3486,6 +3720,227 @@
         hotels: hotelsOut,
       };
     }
+
+    function _v2TimeHintToMin(th, prevEndMin, dayIdx) {
+      const s = String(th || '');
+      const m = s.match(/(\d{1,2}):(\d{2})/);
+      if (m) return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+      if (s.includes('夕方') || s.includes('夜')) return Math.max(prevEndMin || 960, 960);
+      if (s.includes('午後')) return Math.max(prevEndMin || 810, 810);
+      if (s.includes('昼') || s.includes('ランチ')) return Math.max(prevEndMin || 720, 720);
+      if (s.includes('午前')) return prevEndMin ? prevEndMin : 540;
+      return prevEndMin != null ? prevEndMin : (540 + (dayIdx - 1) * 0);
+    }
+
+    function _fmtMinHhmm(totalMin) {
+      const m = Math.max(0, Math.round(totalMin));
+      const hh = String(Math.floor(m / 60) % 24).padStart(2, '0');
+      const mm = String(m % 60).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+
+    function buildRouteFromV2Response(v2, travelRequest = '') {
+      if (!v2 || typeof v2 !== 'object') return null;
+      const reqText = String(travelRequest || v2.travel_request || '').trim();
+      const spotsById = new Map();
+      const spotsByName = new Map();
+      (v2.spots || []).forEach(sp => {
+        const spId = sp.id != null ? sp.id : sp.spot_id;
+        if (spId != null) spotsById.set(String(spId), sp);
+        if (sp.name) spotsByName.set(String(sp.name).trim(), sp);
+      });
+      const hotelsById = new Map();
+      const hotelsByName = new Map();
+      (v2.hotels || []).forEach(h => {
+        const hid = h.id != null ? h.id : h.hotel_id;
+        if (hid != null) hotelsById.set(String(hid), h);
+        if (h.name) hotelsByName.set(String(h.name).trim(), h);
+      });
+
+      const destsRaw = Array.isArray(v2.destinations) ? v2.destinations : [];
+      const dests = destsRaw.slice().sort((a, b) => {
+        const da = Number.isFinite(Number(a.day)) ? Number(a.day) : 999;
+        const db = Number.isFinite(Number(b.day)) ? Number(b.day) : 999;
+        if (da !== db) return da - db;
+        const ia = a.index != null ? Number(a.index) : (a.order != null ? Number(a.order) : 999);
+        const ib = b.index != null ? Number(b.index) : (b.order != null ? Number(b.order) : 999);
+        return ia - ib;
+      });
+      const candGroupByHotelKey = new Map();
+      const hotelCandidates = [];
+      const seenHotels = new Set();
+      const visitEntries = [];
+
+      if (dests.length > 0) {
+        dests.forEach(d => {
+          const dKind = String(d.kind || '').toLowerCase();
+          const hasCand = Boolean(d.candidate_group) || dKind === 'hotel';
+          if (hasCand) {
+            const hKey = d.hotel_id != null ? String(d.hotel_id) : '';
+            if (hKey && d.candidate_group) candGroupByHotelKey.set(hKey, d.candidate_group);
+            const hMeta = (hKey && hotelsById.get(hKey)) || hotelsByName.get(String(d.name || '').trim()) || {};
+            const hName = d.name || hMeta.name || '';
+            if (hName && !seenHotels.has(hName)) {
+              seenHotels.add(hName);
+              const rawLat = d.lat != null ? d.lat : (d.latitude != null ? d.latitude : (hMeta.lat != null ? hMeta.lat : hMeta.latitude));
+              const rawLng = d.lng != null ? d.lng : (d.longitude != null ? d.longitude : (hMeta.lng != null ? hMeta.lng : hMeta.longitude));
+              const geo = resolveV2AreaAnchor(hName, rawLat, rawLng);
+              const imgUrl = hMeta.image_url || (hMeta.images && hMeta.images[0] && hMeta.images[0].url) || '';
+              hotelCandidates.push({
+                name: hName,
+                city: hMeta.city || d.area || '',
+                area: hMeta.area || d.area || '',
+                onsen: hMeta.onsen != null ? Boolean(hMeta.onsen) : /温泉|湯|芳泉|べにや|あわら/.test(`${hName} ${hMeta.area || ''}`),
+                lat: geo.lat,
+                lng: geo.lng,
+                candidate_group: d.candidate_group || hMeta.candidate_group || null,
+                homepage: hMeta.homepage || d.homepage || '',
+                maps_url: d.maps_url || hMeta.maps_url || '',
+                photo_url: imgUrl || undefined,
+                hours_text: hMeta.checkin ? `チェックイン ${hMeta.checkin}${hMeta.checkout ? ' ／ チェックアウト ' + hMeta.checkout : ''}` : 'チェックイン要確認',
+                official_description: hMeta.summary || `${d.candidate_group || '宿泊候補'}（ルート別レイヤー・クリックで連泊接続可）`,
+              });
+            }
+            return; // Advisor rule: candidate_group stays strictly off default linear route legs!
+          }
+          visitEntries.push(d);
+        });
+      }
+
+      // Include any remaining hotels[] that weren't listed in destinations[]
+      (v2.hotels || []).forEach(h => {
+        const hName = String(h.name || '').trim();
+        if (!hName || seenHotels.has(hName)) return;
+        seenHotels.add(hName);
+        const rawLat = h.lat != null ? h.lat : h.latitude;
+        const rawLng = h.lng != null ? h.lng : h.longitude;
+        const geo = resolveV2AreaAnchor(hName, rawLat, rawLng);
+        const hid = h.id != null ? String(h.id) : (h.hotel_id != null ? String(h.hotel_id) : '');
+        hotelCandidates.push({
+          name: hName,
+          city: h.city || '',
+          area: h.area || '',
+          onsen: h.onsen != null ? Boolean(h.onsen) : /温泉|湯|芳泉|べにや|あわら/.test(`${hName} ${h.area || ''}`),
+          lat: geo.lat,
+          lng: geo.lng,
+          candidate_group: h.candidate_group || (hid ? candGroupByHotelKey.get(hid) : null) || null,
+          homepage: h.homepage || '',
+          maps_url: h.maps_url || '',
+          hours_text: h.checkin ? `チェックイン ${h.checkin}${h.checkout ? ' ／ チェックアウト ' + h.checkout : ''}` : 'チェックイン要確認',
+          official_description: h.summary || `${h.city || ''} ${h.area || ''} の宿泊候補`.trim(),
+        });
+      });
+
+      if (!visitEntries.length && Array.isArray(v2.spots)) {
+        v2.spots.forEach((sp, idx) => {
+          visitEntries.push({
+            order: idx + 1,
+            day: sp.day || 1,
+            kind: 'spot',
+            spot_id: sp.id != null ? sp.id : sp.spot_id,
+            name: sp.name,
+            area: sp.area,
+            period: sp.period || sp.time_hint || '',
+            lat: sp.lat != null ? sp.lat : sp.latitude,
+            lng: sp.lng != null ? sp.lng : sp.longitude,
+          });
+        });
+      }
+
+      const dayBuckets = new Map();
+      const cursorEndByDay = new Map();
+      visitEntries.forEach((d, idx) => {
+        const dayNum = Math.max(1, Number(d.day || 1));
+        const sidLookup = d.spot_id != null ? String(d.spot_id) : (d.id != null ? String(d.id) : '');
+        const spMeta = (sidLookup && spotsById.get(sidLookup)) || spotsByName.get(String(d.name || '').trim()) || {};
+        const dName = spMeta.name || d.name || `地点${idx + 1}`;
+        const dKindRaw = String(d.kind || '').toLowerCase();
+        const isStation = dKindRaw === 'station' || (dKindRaw === 'area' && /駅/.test(dName));
+        const stopKind = isStation ? 'transport' : 'visit';
+        const rawLat = d.lat != null ? d.lat : (d.latitude != null ? d.latitude : (spMeta.lat != null ? spMeta.lat : spMeta.latitude));
+        const rawLng = d.lng != null ? d.lng : (d.longitude != null ? d.longitude : (spMeta.lng != null ? spMeta.lng : spMeta.longitude));
+        const geo = resolveV2AreaAnchor(dName, rawLat, rawLng);
+        const category = spMeta.category || d.category || (dKindRaw === 'area' ? 'エリア' : '');
+        const stayMin = estimateCategoryStayMin(category, dName, stopKind);
+
+        const prevEnd = cursorEndByDay.has(dayNum) ? cursorEndByDay.get(dayNum) : null;
+        const arrMin = _v2TimeHintToMin(d.period || d.time_hint || d.time_period || spMeta.period || spMeta.time_hint, prevEnd != null ? prevEnd + 20 : null, dayNum);
+        const depMin = stopKind === 'transport' ? arrMin : (arrMin + stayMin);
+        cursorEndByDay.set(dayNum, depMin);
+
+        const openHrs = spMeta.opening_hours || d.opening_hours || '';
+        const closedStr = spMeta.closed || spMeta.regular_holiday || d.closed || '';
+        const sidRaw = sidLookup || (spMeta.id != null ? String(spMeta.id) : (spMeta.spot_id != null ? String(spMeta.spot_id) : ''));
+        const sidFmt = sidRaw ? (sidRaw.startsWith('detail_') ? sidRaw : `detail_${sidRaw}`) : null;
+        const spImg = spMeta.image_url || (spMeta.images && spMeta.images[0] && spMeta.images[0].url) || d.image_url || '';
+
+        if (!dayBuckets.has(dayNum)) dayBuckets.set(dayNum, []);
+        dayBuckets.get(dayNum).push({
+          order: idx + 1,
+          kind: stopKind,
+          spot_id: sidFmt,
+          name: dName,
+          area: spMeta.area || d.area || '福井',
+          category,
+          category_stay_minutes: stayMin,
+          stay_minutes: stayMin,
+          arrival: _fmtMinHhmm(arrMin),
+          departure: stopKind === 'transport' ? null : _fmtMinHhmm(depMin),
+          lat: geo.lat,
+          lng: geo.lng,
+          coordinate_status: geo.lat != null ? 'resolved' : 'unconfirmed',
+          hours_text: openHrs,
+          hours_closed: closedStr,
+          photo_url: spImg,
+          reason: d.guide || d.reason || spMeta.mention || spMeta.description || (dKindRaw === 'area' && geo.isAnchorResolved ? `主要エリア代表座標（${geo.anchorName}）を地図UI側で補完` : ''),
+          official_description: spMeta.summary || spMeta.description || '',
+          official_url: spMeta.official_url || spMeta.url || d.url || '',
+        });
+      });
+
+      const daysArr = Array.from(dayBuckets.keys()).sort((a, b) => a - b).map(dNum => ({
+        day: dNum,
+        stops: dayBuckets.get(dNum),
+      }));
+      const explicitV2Mode = String(v2.transport_mode || (v2.meta && v2.meta.transport_mode) || '').toLowerCase();
+      let defProf = 'transit';
+      if (['car', 'driving', 'drive', '自家用車', 'レンタカー'].includes(explicitV2Mode)) {
+        defProf = 'car';
+      } else if (['transit', 'public', 'rail', 'bus', '公共交通機関'].includes(explicitV2Mode)) {
+        defProf = 'transit';
+      } else {
+        const explicitCar = /車|ドライブ|レンタカー|自動車/.test(reqText);
+        const explicitTransit = /電車|バス|列車|新幹線|えちぜん鉄道|JR|公共/.test(reqText);
+        defProf = explicitCar && !explicitTransit ? 'car' : 'transit';
+      }
+      transportProfile = defProf;
+      document.querySelectorAll('#transportProfileGroup .sim-btn').forEach(b => b.classList.toggle('active', b.dataset.tprof === defProf));
+
+      const planDaysHint = v2.plan && Number.isInteger(v2.plan.days) ? v2.plan.days : null;
+      const isDayTripV2 = planDaysHint != null ? planDaysHint <= 1 : (daysArr.length <= 1 && hotelCandidates.length === 0);
+
+      const adapted = {
+        plan_id: v2.plan_id || 'v2_live',
+        source: 'v2_api',
+        source_label: `共通API v2 (${v2.plan_id ? String(v2.plan_id).slice(0, 8) : 'Live'})`,
+        is_day_trip: isDayTripV2,
+        default_transport_profile: defProf,
+        route_disclaimer: '地図上の線は訪問順の目安です（共通API v2 構造化データ + ローカル駅座標補完）',
+        days: daysArr.length ? daysArr : [{ day: 1, stops: [] }],
+        lodging_options: hotelCandidates,
+      };
+      const builtRoute = buildRouteFromFtehPlan(adapted);
+      ROUTES.ft_plan = builtRoute;
+      currentRouteId = 'ft_plan';
+      activeDay = 'all';
+      _startedOsrm = false;
+      stopPlayback();
+      refreshAll(true);
+      hydrateExternalLegsOsrm();
+      showCopyToast(t('v2LoadedToast', builtRoute.stops.length));
+      return builtRoute;
+    }
+    window.__ftehBuildRouteFromV2 = buildRouteFromV2Response;
 
     function hydrateExternalLegsOsrm() {
       const r = ROUTES.ft_plan;
@@ -5244,6 +5699,8 @@
       document.getElementById('actAddBtn').textContent = t('actAdd');
       document.getElementById('actOptBtn').textContent = t('actOpt');
       document.getElementById('actMapsBtn').textContent = t('actMaps');
+      const actV2El = document.getElementById('actV2Btn');
+      if (actV2El) actV2El.textContent = t('actV2');
       const actRst = document.getElementById('actResetBtn');
       actRst.textContent = t('actReset');
       actRst.style.display = hasCustomizations() ? 'inline-flex' : 'none';
@@ -5346,6 +5803,9 @@
         const reorderHtml = (movableSameDay && dayMovables.length > 1)
           ? `<span class="reorder-btns"><button type="button" class="reord-btn" data-move="up" ${movIdx <= 0 ? 'disabled' : ''} title="上へ">↑</button><button type="button" class="reord-btn" data-move="down" ${movIdx >= dayMovables.length - 1 ? 'disabled' : ''} title="下へ">↓</button></span>`
           : '';
+        const stayBadgeHtml = (s.kind !== 'transport' && !s.isStayHotelStop)
+          ? `<span class="stay-est-tag">${t('stayShort', getStopStayMin(s))}</span>`
+          : '';
         card.innerHTML = `
           <div class="thumb-wrap">
             ${thumbImgHtml}
@@ -5356,7 +5816,7 @@
               <div class="stop-name">${loc(s.name)}</div>
               ${rightTag}
             </div>
-            <div class="stop-subline"><span>${getShiftedTimeLabel(s)}</span>${swapChip}${favSpotKeys.has(stopKey) ? `<span class="fav-star-tag">★</span>` : ``}${reorderHtml}</div>
+            <div class="stop-subline"><span>${getShiftedTimeLabel(s)}</span>${stayBadgeHtml}${swapChip}${favSpotKeys.has(stopKey) ? `<span class="fav-star-tag">★</span>` : ``}${reorderHtml}</div>
             <div class="stop-subline" style="margin-top:2px;">
               <span class="status-dot-sm ${isSkipped ? '' : feas.level}"></span>
               <span class="stop-hours-short">${loc(s.hours)}</span>
@@ -7223,6 +7683,160 @@
     document.getElementById('actOptBtn').onclick = optimizeRouteOrder;
     document.getElementById('actMapsBtn').onclick = openFullRouteInGoogleMaps;
     document.getElementById('actResetBtn').onclick = resetCurrentRouteCustomizations;
+
+    // Common API v2 Client Controller (§10.3: >=120s timeout, double-submit lock, elapsed wait UX, same request_id on 409 retry)
+    (function initV2ApiClient() {
+      const bd = document.getElementById('v2ApiBackdrop');
+      const btnOpen = document.getElementById('actV2Btn');
+      const btnClose = document.getElementById('v2CloseBtn');
+      const btnSubmit = document.getElementById('v2SubmitBtn');
+      const btnRetry = document.getElementById('v2RetryBtn');
+      const btnToggleJson = document.getElementById('v2ToggleJsonBtn');
+      const jsonPane = document.getElementById('v2JsonPane');
+      const btnLoadJson = document.getElementById('v2LoadJsonBtn');
+      const waitBox = document.getElementById('v2WaitBox');
+      const waitMain = document.getElementById('v2WaitMain');
+      const waitSub = document.getElementById('v2WaitSub');
+      const reqMeta = document.getElementById('v2ReqMeta');
+      if (!bd || !btnOpen) return;
+
+      let v2Busy = false;
+      let activeReqId = null;
+      let elapsedTimer = null;
+
+      function makeUuid() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID();
+        }
+        return 'req-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+      }
+
+      function stopV2Timer() {
+        if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = null; }
+      }
+
+      function setWaitState(mainText, subText, reqId, isError = false) {
+        waitBox.classList.add('visible');
+        waitBox.classList.toggle('err', Boolean(isError));
+        waitMain.textContent = mainText;
+        waitSub.textContent = subText || '';
+        reqMeta.textContent = reqId ? `request_id: ${reqId}` : '';
+      }
+
+      async function executeV2PlanRequest(reuseRequestId) {
+        if (v2Busy) return;
+        const base = String(document.getElementById('v2EndpointInp').value || '').trim().replace(/\/+$/, '');
+        const apiKey = String(document.getElementById('v2ApiKeyInp').value || '').trim();
+        const travelReq = String(document.getElementById('v2PromptInp').value || '').trim();
+        if (!base || !travelReq) {
+          setWaitState('⚠️ API URL と旅行要望を入力してください', '', '', true);
+          return;
+        }
+        v2Busy = true;
+        btnSubmit.disabled = true;
+        btnRetry.style.display = 'none';
+        const reqId = reuseRequestId || makeUuid();
+        activeReqId = reqId;
+        const startedAt = Date.now();
+        stopV2Timer();
+        const updateTimerMsg = (prefix = '⏳ 共通API v2 でプランを生成中です…') => {
+          const sec = Math.floor((Date.now() - startedAt) / 1000);
+          let sub = '通常の生成時間は30秒前後です（二重送信防止のためボタンをロック中）。';
+          if (sec >= 45) sub = '混雑中または詳細検索のため時間がかかっています。150秒までこのまま待機します…';
+          else if (sec >= 20) sub = '引き続き福井県内の候補スポットと宿泊施設を選定しています…（もう少々お待ちください）';
+          setWaitState(`${prefix}（経過 ${sec}秒）`, sub, reqId, false);
+        };
+        updateTimerMsg();
+        elapsedTimer = setInterval(() => updateTimerMsg(), 1000);
+
+        const headers = { 'Content-Type': 'application/json' };
+        if (apiKey) headers['X-API-Key'] = apiKey;
+
+        try {
+          let attempts = 0;
+          while (attempts < 5) {
+            attempts += 1;
+            const ctrl = new AbortController();
+            const toId = setTimeout(() => ctrl.abort(), 150000); // >= 120s spec (§10.3)
+            let resp;
+            try {
+              resp = await fetch(`${base}/v2/plan`, {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({
+                  request_id: reqId,
+                  client: 'map',
+                  travel_request: travelReq,
+                  persist: false,
+                }),
+                signal: ctrl.signal,
+              });
+            } finally {
+              clearTimeout(toId);
+            }
+
+            if (resp.status === 409) {
+              let errBody = {};
+              try { errBody = await resp.json(); } catch (_) {}
+              const waitSec = Math.max(1, Math.min(20, Number(errBody.retry_after_sec || 3)));
+              stopV2Timer();
+              setWaitState(
+                `⏳ 409 生成処理中：同一 request_id のまま ${waitSec}秒後に自動再試行します（試行 ${attempts}/5）`,
+                errBody.detail || 'サーバー側で同じリクエストを処理中です。新しい request_id は発行しません。',
+                reqId,
+                false
+              );
+              await new Promise(r => setTimeout(r, waitSec * 1000));
+              elapsedTimer = setInterval(() => updateTimerMsg('⏳ 共通API v2 再取得中…'), 1000);
+              continue;
+            }
+
+            if (!resp.ok) {
+              const errTxt = await resp.text().catch(() => '');
+              throw new Error(`HTTP ${resp.status} ${errTxt.slice(0, 140)}`);
+            }
+
+            const payload = await resp.json();
+            stopV2Timer();
+            buildRouteFromV2Response(payload, travelReq);
+            bd.classList.remove('open');
+            return;
+          }
+          throw new Error('409 再試行の上限に達しました。同じ request_id で手動再試行できます。');
+        } catch (err) {
+          stopV2Timer();
+          setWaitState(
+            `⚠️ v2 API エラー: ${err && err.message ? err.message : String(err)}`,
+            '下のボタンから同一 request_id を維持したまま再試行・結果再取得できます。',
+            reqId,
+            true
+          );
+          btnRetry.style.display = 'inline-flex';
+        } finally {
+          stopV2Timer();
+          v2Busy = false;
+          btnSubmit.disabled = false;
+        }
+      }
+
+      btnOpen.onclick = () => bd.classList.add('open');
+      btnClose.onclick = () => { if (!v2Busy) bd.classList.remove('open'); };
+      bd.onclick = (e) => { if (e.target === bd && !v2Busy) bd.classList.remove('open'); };
+      btnSubmit.onclick = () => executeV2PlanRequest(null);
+      btnRetry.onclick = () => executeV2PlanRequest(activeReqId);
+      btnToggleJson.onclick = () => {
+        jsonPane.style.display = jsonPane.style.display === 'none' ? 'flex' : 'none';
+      };
+      btnLoadJson.onclick = () => {
+        try {
+          const parsed = JSON.parse(String(document.getElementById('v2JsonTa').value || '{}'));
+          buildRouteFromV2Response(parsed, String(document.getElementById('v2PromptInp').value || ''));
+          bd.classList.remove('open');
+        } catch (err) {
+          setWaitState(`⚠️ JSON 解析エラー: ${err.message}`, '', '', true);
+        }
+      };
+    })();
 
     // Weather & Season Preview Switcher (Sunny / Rain / Winter)
     document.querySelectorAll('#weatherGroup .sim-btn').forEach(btn => {

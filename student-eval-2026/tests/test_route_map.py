@@ -22,8 +22,13 @@ SRC_DIR = APP_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from itinerary_map_adapter import build_map_plan, load_coordinate_cache
-from route_map_view import render_route_map_html
+from itinerary_map_adapter import (
+    build_map_plan,
+    build_map_plan_from_v2,
+    estimate_category_stay_minutes,
+    load_coordinate_cache,
+)
+from route_map_view import render_route_map_html, render_v2_plan_section
 
 
 class TestItineraryMapAdapter(unittest.TestCase):
@@ -338,6 +343,94 @@ class TestItineraryMapAdapter(unittest.TestCase):
         names = [s["name"] for s in stops]
         self.assertEqual(names[1], "永平寺町魅力発信交流施設えい坊館")
         self.assertEqual(names[3], "越前松島水族館")
+
+    def test_v2_api_response_adapts_anchors_candidates_hours_and_category_stays(self) -> None:
+        v2_payload = {
+            "plan_id": "v2-test-001",
+            "plan": {"days": 2, "markdown": "2日間の旅"},
+            "spots": [
+                {
+                    "id": "detail_1001",
+                    "name": "福井県立恐竜博物館",
+                    "lat": 36.082583,
+                    "lng": 136.507124,
+                    "category": "博物館・体験",
+                    "opening_hours": "９：００〜１７：００（最終入館 16:30）",
+                    "closed": "第2・4水曜",
+                    "images": [{"url": "https://www.fuku-e.com/lsc/api/photo/?src=625"}],
+                },
+                {
+                    "id": "detail_1015",
+                    "name": "東尋坊",
+                    "lat": 36.238192,
+                    "lng": 136.125736,
+                    "category": "自然・名勝",
+                    "opening_hours": "終日散策可",
+                    "closed": "年中無休",
+                },
+            ],
+            "hotels": [
+                {
+                    "id": "hotel_hosen",
+                    "name": "グランディア芳泉",
+                    "city": "あわら市",
+                    "area": "あわら湯のまち",
+                    "onsen": True,
+                    "lat": 36.2248,
+                    "lng": 136.1912,
+                    "checkin": "15:00",
+                    "checkout": "10:00",
+                },
+                {
+                    "id": "hotel_beniya",
+                    "name": "べにや",
+                    "city": "あわら市",
+                    "area": "あわら湯のまち",
+                    "onsen": True,
+                    "lat": 36.2255,
+                    "lng": 136.1920,
+                    "checkin": "15:00",
+                    "checkout": "11:00",
+                },
+            ],
+            "destinations": [
+                {"day": 1, "index": 0, "kind": "area", "name": "福井駅周辺", "period": "午前", "lat": None, "lng": None},
+                {"day": 1, "index": 1, "kind": "spot", "spot_id": "detail_1001", "name": "福井県立恐竜博物館", "period": "午後"},
+                {"day": 1, "index": 2, "kind": "hotel", "hotel_id": "hotel_hosen", "name": "グランディア芳泉", "candidate_group": "lodging_day1", "candidate_no": 1, "candidate_count": 2},
+                {"day": 1, "index": 3, "kind": "hotel", "hotel_id": "hotel_beniya", "name": "べにや", "candidate_group": "lodging_day1", "candidate_no": 2, "candidate_count": 2},
+                {"day": 2, "index": 0, "kind": "spot", "spot_id": "detail_1015", "name": "東尋坊", "period": "午前"},
+            ],
+        }
+        plan = build_map_plan_from_v2(v2_payload, travel_request="1泊2日 車")
+        self.assertEqual(plan["source"], "v2_api")
+        self.assertEqual(plan["default_transport_profile"], "car")
+        self.assertFalse(plan["is_day_trip"])
+        stops = [s for d in plan["days"] for s in d["stops"]]
+        self.assertEqual([s["name"] for s in stops], ["福井駅周辺", "福井県立恐竜博物館", "東尋坊"])
+        # Null area coordinates for 福井駅周辺 complemented via local 15 anchors
+        self.assertEqual(stops[0]["coordinate_status"], "resolved")
+        self.assertAlmostEqual(stops[0]["lat"], 36.061726, places=4)
+        self.assertAlmostEqual(stops[0]["lng"], 136.222382, places=4)
+        # Category-based default stays explicitly labeled 目安
+        self.assertEqual(stops[1]["category_stay_minutes"], 90)
+        self.assertIn("目安", stops[1]["stay_estimate_label"])
+        self.assertEqual(stops[2]["category_stay_minutes"], 45)
+        self.assertIn("目安", stops[2]["stay_estimate_label"])
+        self.assertEqual(stops[1]["hours_closed"], "第2・4水曜")
+        # candidate_group hotels separated into lodging_options, never linear stops
+        self.assertEqual(len(plan["lodging_options"]), 2)
+        self.assertEqual(plan["lodging_options"][0]["candidate_group"], "lodging_day1")
+        # Rendered HTML contains v2 client hooks + zero non-BMP chars
+        markup = render_route_map_html(plan)
+        self.assertEqual([ch for ch in markup if ord(ch) > 0xFFFF], [])
+        self.assertIn("actV2Btn", markup)
+        self.assertIn("v2ApiBackdrop", markup)
+        self.assertIn("buildRouteFromV2Response", markup)
+        self.assertIn("estimateCategoryStayMin", markup)
+        self.assertTrue(callable(render_v2_plan_section))
+        mins, lbl = estimate_category_stay_minutes("博物館", "恐竜博物館", "visit")
+        self.assertEqual(mins, 90)
+        self.assertIn("目安", lbl)
 
 
 if __name__ == "__main__":

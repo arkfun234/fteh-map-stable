@@ -868,6 +868,10 @@ def build_map_plan(
                 resolved["name"], live_images=live_images, image_groups=image_groups
             )
 
+        cat_str = resolved.get("category") or ""
+        cat_stay_min, cat_stay_label = estimate_category_stay_minutes(
+            cat_str, resolved["name"], kind
+        )
         stop_obj = {
             "order": global_map_order if not is_transit_leg else None,
             "day": day_num,
@@ -883,11 +887,13 @@ def build_map_plan(
             "arrival": block["arrival"],
             "departure": block["departure"],
             "stay_minutes": stay_minutes,
+            "category_stay_minutes": cat_stay_min,
+            "stay_estimate_label": cat_stay_label,
             "reason": _clean_reason(block["body_lines"]),
             "official_description": resolved.get("official_description") or "",
             "address": resolved.get("address") or "",
             "area": resolved.get("area") or "",
-            "category": resolved.get("category") or "",
+            "category": cat_str,
             "official_url": resolved.get("official_url") or "",
             "hours_text": hours_text,
             "hours_closed": hours_closed,
@@ -920,6 +926,384 @@ def build_map_plan(
         "source_label": source_label
         or ("保存済みサンプル（履歴回放）" if source == "replay" else "今回の生成プラン"),
         "is_day_trip": day_trip_flag,
+        "default_transport_profile": default_transport_profile,
+        "days": days_list,
+        "lodging_options": lodging_options,
+        "route_geometry": None,
+        "route_type": "visit_order_only",
+        "route_disclaimer": "地図上の線は訪問順の目安です（実道路ルート・運行時刻表ではありません）",
+        "hours_disclaimer": hours_cache.get(
+            "disclaimer",
+            "営業時間・拝観時間は季節や行事により変動します。必ず公式サイトで最新情報をご確認ください。",
+        ),
+        "analysis": analysis,
+    }
+
+
+def estimate_category_stay_minutes(
+    category: str = "",
+    name: str = "",
+    kind: str = "visit",
+) -> Tuple[int, str]:
+    """Return conservative category-based stay estimate in minutes + explicit '目安' label."""
+    if kind == "transport":
+        return 0, "交通拠点"
+    txt = f"{category} {name}"
+    if any(k in txt for k in ("博物館", "美術館", "資料館", "水族館", "テーマパーク", "恐竜")):
+        return 90, "博物館・体験施設目安（約90分）"
+    if any(k in txt for k in ("寺社", "神社", "仏閣", "永平寺", "城", "歴史", "史跡", "伝統工芸")):
+        return 60, "歴史・寺社・施設目安（約60分）"
+    if kind == "meal" or any(k in txt for k in ("食事", "グルメ", "道の駅", "お土産", "商業施設", "カフェ")):
+        return 60, "食事・立ち寄り目安（約60分）"
+    if any(k in txt for k in ("自然", "公園", "山", "川", "湖", "海", "海岸", "東尋坊", "足湯", "温泉", "展望")):
+        return 45, "自然・景勝・温泉目安（約45分）"
+    if kind == "lodging":
+        return 45, "宿泊エリア到着目安（約45分）"
+    return 60, "標準観光目安（約60分）"
+
+
+def _resolve_anchor_for_v2_area(
+    area_name: str,
+    coord_cache: Dict[str, Any],
+) -> Optional[Dict[str, Any]]:
+    """Complement null-coord v2 `kind='area'` hubs using verified local Fukui station/area anchors."""
+    anchors = coord_cache.get("anchors", {})
+    norm = normalize_name(area_name)
+    if not norm:
+        return None
+    for kw, target_type, target_id in _EXPLICIT_ALIASES:
+        if target_type == "anchor" and normalize_name(kw) in norm:
+            a = anchors.get(target_id)
+            if a and _is_valid_fukui_coord(a.get("lat"), a.get("lng")):
+                return {
+                    "spot_id": target_id,
+                    "name": a.get("name") or area_name,
+                    "lat": float(a["lat"]),
+                    "lng": float(a["lng"]),
+                    "coordinate_source": a.get("coordinate_source") or "anchor_cache",
+                    "address": a.get("address") or "",
+                    "area": a.get("area") or "",
+                    "kind": a.get("kind") or "transport",
+                }
+    for aid, a in anchors.items():
+        names = [a.get("name", "")] + list(a.get("aliases") or [])
+        for nm in names:
+            nn = normalize_name(str(nm))
+            if len(nn) >= 3 and nn in norm and _is_valid_fukui_coord(a.get("lat"), a.get("lng")):
+                return {
+                    "spot_id": aid,
+                    "name": a.get("name") or area_name,
+                    "lat": float(a["lat"]),
+                    "lng": float(a["lng"]),
+                    "coordinate_source": a.get("coordinate_source") or "anchor_cache",
+                    "address": a.get("address") or "",
+                    "area": a.get("area") or "",
+                    "kind": a.get("kind") or "transport",
+                }
+    return None
+
+
+def build_map_plan_from_v2(
+    v2_payload: Dict[str, Any],
+    *,
+    travel_request: str = "",
+    source_label: str = "共通API v2 プラン",
+) -> Dict[str, Any]:
+    """Build standardized map_plan JSON from Common API v2 (`/v2/plan`) response.
+
+    Consumes structured `spots[]`, `hotels[]`, `destinations[]`, and optional
+    `opening_hours` / `closed` / `category` / period / transport fields without
+    fabricating coordinates or treating `candidate_group` hotels as linear route stops.
+    """
+    spots_catalog = load_spots_catalog()
+    coord_cache = load_coordinate_cache()
+    hours_cache = load_hours_cache()
+    hours_spots = hours_cache.get("spots", {})
+
+    plan_obj = v2_payload.get("plan") or {}
+    raw_spots = v2_payload.get("spots") or []
+    raw_hotels = v2_payload.get("hotels") or []
+    raw_dests = v2_payload.get("destinations") or []
+
+    spots_by_id: Dict[str, Dict[str, Any]] = {
+        str(sp["id"]): sp for sp in raw_spots if isinstance(sp, dict) and sp.get("id")
+    }
+    hotels_by_id: Dict[str, Dict[str, Any]] = {
+        str(h["id"]): h for h in raw_hotels if isinstance(h, dict) and h.get("id")
+    }
+
+    plan_days_hint = plan_obj.get("days")
+    is_day_trip_flag = (
+        bool(plan_days_hint <= 1)
+        if isinstance(plan_days_hint, int) and plan_days_hint >= 1
+        else (is_day_trip(travel_request) if travel_request else False)
+    )
+
+    days_map: Dict[int, List[Dict[str, Any]]] = {}
+    cand_group_map: Dict[str, Dict[str, Any]] = {}
+    order_seq = 0
+
+    def _pick_first_photo(sp: Dict[str, Any]) -> Optional[str]:
+        if sp.get("image_url"):
+            return str(sp["image_url"])
+        imgs = sp.get("images") or []
+        if imgs and isinstance(imgs[0], dict) and imgs[0].get("url"):
+            return str(imgs[0]["url"])
+        return _find_photo_url(str(sp.get("name") or ""))
+
+    if raw_dests:
+        ordered_dests = sorted(
+            enumerate(raw_dests),
+            key=lambda pair: (
+                pair[1].get("day") if isinstance(pair[1].get("day"), int) else 999,
+                pair[1].get("index") if isinstance(pair[1].get("index"), int) else pair[0],
+            ),
+        )
+        for _, dest in ordered_dests:
+            dkind = str(dest.get("kind") or "spot")
+            day_num = dest.get("day") if isinstance(dest.get("day"), int) and dest.get("day") >= 1 else 1
+            if dkind == "hotel":
+                hid = str(dest.get("hotel_id") or "")
+                if hid:
+                    cand_group_map[hid] = {
+                        "candidate_group": dest.get("candidate_group"),
+                        "candidate_no": dest.get("candidate_no"),
+                        "candidate_count": dest.get("candidate_count"),
+                        "day": day_num,
+                    }
+                if dest.get("candidate_group"):
+                    # Per API_SPEC_v2 §8.7(3): candidate hotels belong in separate lodging layer
+                    continue
+
+            order_seq += 1
+            if dkind == "spot":
+                sid = str(dest.get("spot_id") or "")
+                sp = spots_by_id.get(sid, {})
+                cat_info = spots_catalog.get(sid, {})
+                name = str(sp.get("name") or dest.get("name") or "")
+                lat = dest.get("lat") if dest.get("lat") is not None else sp.get("lat")
+                lng = dest.get("lng") if dest.get("lng") is not None else sp.get("lng")
+                if not _is_valid_fukui_coord(lat, lng):
+                    lat, lng = None, None
+                geo_src = dest.get("geo_source") or sp.get("geo_source")
+                category = str(sp.get("category") or dest.get("category") or cat_info.get("category") or "")
+                period = str(dest.get("period") or sp.get("period") or dest.get("time_period") or "").strip()
+
+                raw_hours = sp.get("opening_hours") or dest.get("opening_hours")
+                raw_closed = sp.get("closed") or sp.get("regular_holiday") or dest.get("closed")
+                hc_entry = hours_spots.get(sid) if sid else None
+                hours_text = str(raw_hours) if raw_hours else (hc_entry.get("hours") if hc_entry else None)
+                hours_closed = str(raw_closed) if raw_closed else (hc_entry.get("closed") if hc_entry else None)
+                hours_verified = bool(hours_text)
+                official_url = str(sp.get("official_url") or cat_info.get("url") or "")
+                kind = "meal" if any(k in category for k in ("食事", "グルメ")) else "visit"
+                cat_stay_min, cat_stay_label = estimate_category_stay_minutes(category, name, kind)
+
+                days_map.setdefault(day_num, []).append(
+                    {
+                        "order": order_seq,
+                        "day": day_num,
+                        "spot_id": sid or None,
+                        "name": name,
+                        "title": f"{period}：{name}" if period else name,
+                        "kind": kind,
+                        "is_transit_leg": False,
+                        "lat": float(lat) if lat is not None else None,
+                        "lng": float(lng) if lng is not None else None,
+                        "coordinate_source": geo_src if lat is not None else None,
+                        "coordinate_status": "resolved" if lat is not None else "unconfirmed",
+                        "arrival": dest.get("arrival") or sp.get("arrival"),
+                        "departure": dest.get("departure") or sp.get("departure"),
+                        "period_label": period or None,
+                        "stay_minutes": None,
+                        "category_stay_minutes": cat_stay_min,
+                        "stay_estimate_label": cat_stay_label,
+                        "reason": str(sp.get("mention") or dest.get("guide") or sp.get("summary") or ""),
+                        "official_description": str(cat_info.get("description") or sp.get("summary") or ""),
+                        "address": str(sp.get("address") or cat_info.get("address") or ""),
+                        "area": str(sp.get("area") or cat_info.get("area") or ""),
+                        "category": category,
+                        "official_url": official_url,
+                        "hours_text": hours_text,
+                        "hours_closed": hours_closed,
+                        "hours_source": official_url or (hc_entry.get("source") if hc_entry else None),
+                        "hours_verified_cache": hours_verified,
+                        "photo_url": _pick_first_photo(sp) if sp else _find_photo_url(name),
+                    }
+                )
+            else:
+                # `kind == "area"` (e.g. "福井駅周辺"): complement null coords from local 15 anchors ONLY
+                area_name = str(dest.get("name") or "")
+                period = str(dest.get("period") or dest.get("time_period") or "").strip()
+                lat, lng = dest.get("lat"), dest.get("lng")
+                coord_src = dest.get("geo_source")
+                anchor_hit = None
+                if not _is_valid_fukui_coord(lat, lng):
+                    anchor_hit = _resolve_anchor_for_v2_area(area_name, coord_cache)
+                    if anchor_hit:
+                        lat, lng = anchor_hit["lat"], anchor_hit["lng"]
+                        coord_src = anchor_hit["coordinate_source"]
+                    else:
+                        lat, lng = None, None
+                        coord_src = None
+                stop_kind = (anchor_hit["kind"] if anchor_hit else "transport") if "駅" in area_name else "visit"
+                cat_stay_min, cat_stay_label = estimate_category_stay_minutes("", area_name, stop_kind)
+                days_map.setdefault(day_num, []).append(
+                    {
+                        "order": order_seq,
+                        "day": day_num,
+                        "spot_id": anchor_hit["spot_id"] if anchor_hit else None,
+                        "name": area_name,
+                        "title": f"{period}：{area_name}" if period else area_name,
+                        "kind": stop_kind,
+                        "is_transit_leg": False,
+                        "lat": float(lat) if lat is not None else None,
+                        "lng": float(lng) if lng is not None else None,
+                        "coordinate_source": coord_src,
+                        "coordinate_status": "resolved" if lat is not None else "unconfirmed",
+                        "arrival": dest.get("arrival"),
+                        "departure": dest.get("departure"),
+                        "period_label": period or None,
+                        "stay_minutes": None,
+                        "category_stay_minutes": cat_stay_min,
+                        "stay_estimate_label": cat_stay_label,
+                        "reason": str(dest.get("guide") or ""),
+                        "official_description": "",
+                        "address": anchor_hit["address"] if anchor_hit else "",
+                        "area": anchor_hit["area"] if anchor_hit else area_name,
+                        "category": "交通・エリア拠点" if stop_kind == "transport" else "エリア",
+                        "official_url": "",
+                        "hours_text": None,
+                        "hours_closed": None,
+                        "hours_source": None,
+                        "hours_verified_cache": False,
+                        "photo_url": _find_photo_url(anchor_hit["name"] if anchor_hit else area_name),
+                    }
+                )
+    elif raw_spots:
+        for sp in sorted(raw_spots, key=lambda x: (x.get("day") or 1, x.get("order") or 999)):
+            order_seq += 1
+            day_num = sp.get("day") if isinstance(sp.get("day"), int) and sp.get("day") >= 1 else 1
+            sid = str(sp.get("id") or "")
+            cat_info = spots_catalog.get(sid, {})
+            name = str(sp.get("name") or "")
+            lat, lng = sp.get("lat"), sp.get("lng")
+            if not _is_valid_fukui_coord(lat, lng):
+                lat, lng = None, None
+            category = str(sp.get("category") or cat_info.get("category") or "")
+            hc_entry = hours_spots.get(sid) if sid else None
+            hours_text = str(sp.get("opening_hours")) if sp.get("opening_hours") else (hc_entry.get("hours") if hc_entry else None)
+            hours_closed = str(sp.get("closed") or sp.get("regular_holiday") or "") or (hc_entry.get("closed") if hc_entry else None)
+            cat_stay_min, cat_stay_label = estimate_category_stay_minutes(category, name, "visit")
+            days_map.setdefault(day_num, []).append(
+                {
+                    "order": order_seq,
+                    "day": day_num,
+                    "spot_id": sid or None,
+                    "name": name,
+                    "title": name,
+                    "kind": "visit",
+                    "is_transit_leg": False,
+                    "lat": float(lat) if lat is not None else None,
+                    "lng": float(lng) if lng is not None else None,
+                    "coordinate_source": sp.get("geo_source") if lat is not None else None,
+                    "coordinate_status": "resolved" if lat is not None else "unconfirmed",
+                    "arrival": None,
+                    "departure": None,
+                    "stay_minutes": None,
+                    "category_stay_minutes": cat_stay_min,
+                    "stay_estimate_label": cat_stay_label,
+                    "reason": str(sp.get("mention") or sp.get("summary") or ""),
+                    "official_description": str(cat_info.get("description") or sp.get("summary") or ""),
+                    "address": str(sp.get("address") or cat_info.get("address") or ""),
+                    "area": str(sp.get("area") or cat_info.get("area") or ""),
+                    "category": category,
+                    "official_url": str(sp.get("official_url") or cat_info.get("url") or ""),
+                    "hours_text": hours_text,
+                    "hours_closed": hours_closed,
+                    "hours_source": str(sp.get("official_url") or "") or (hc_entry.get("source") if hc_entry else None),
+                    "hours_verified_cache": bool(hours_text),
+                    "photo_url": _pick_first_photo(sp),
+                }
+            )
+    elif plan_obj.get("markdown"):
+        return build_map_plan(
+            str(plan_obj["markdown"]),
+            source="v2_api",
+            plan_id=str(v2_payload.get("plan_id") or "") or None,
+            travel_request=travel_request,
+            source_label=source_label,
+        )
+
+    days_list = [{"day": d_num, "stops": days_map[d_num]} for d_num in sorted(days_map.keys())]
+    if len(days_list) > 1:
+        is_day_trip_flag = False
+
+    spots_coords = coord_cache.get("spots", {})
+    lodging_options: List[Dict[str, Any]] = []
+    if not is_day_trip_flag:
+        for idx, h in enumerate(raw_hotels, start=1):
+            hid = str(h.get("id") or "")
+            sid = h.get("spot_id")
+            lat, lng, coord_src = h.get("lat"), h.get("lng"), h.get("geo_source")
+            if not _is_valid_fukui_coord(lat, lng):
+                lat, lng, coord_src = None, None, None
+                if sid and sid in spots_coords:
+                    c = spots_coords[sid]
+                    if _is_valid_fukui_coord(c.get("lat"), c.get("lng")):
+                        lat, lng = c["lat"], c["lng"]
+                        coord_src = c.get("coordinate_source")
+            checkin = h.get("checkin") or "要確認"
+            checkout = h.get("checkout") or "要確認"
+            cg = cand_group_map.get(hid, {})
+            lodging_options.append(
+                {
+                    "order": idx,
+                    "hotel_id": hid,
+                    "spot_id": sid,
+                    "name": str(h.get("name") or ""),
+                    "kind": "lodging_option",
+                    "city": str(h.get("city") or ""),
+                    "area": str(h.get("area") or ""),
+                    "type": str(h.get("type") or "宿泊施設"),
+                    "onsen": bool(h.get("onsen")),
+                    "checkin": checkin,
+                    "checkout": checkout,
+                    "hours_text": f"チェックイン {checkin} ／ チェックアウト {checkout}",
+                    "homepage": h.get("homepage") or "",
+                    "maps_url": h.get("maps_url") or "",
+                    "lat": float(lat) if lat is not None else None,
+                    "lng": float(lng) if lng is not None else None,
+                    "coordinate_source": coord_src,
+                    "coordinate_status": "resolved" if lat is not None else "unconfirmed",
+                    "candidate_group": cg.get("candidate_group"),
+                    "candidate_no": cg.get("candidate_no"),
+                    "candidate_count": cg.get("candidate_count"),
+                }
+            )
+
+    analysis = _compute_analysis(days_list)
+
+    v2_transport = str(
+        v2_payload.get("transport_mode")
+        or (v2_payload.get("meta") or {}).get("transport_mode")
+        or ""
+    ).lower()
+    req_norm = normalize_name(travel_request or "")
+    if v2_transport in ("car", "driving", "drive", "自家用車", "レンタカー"):
+        default_transport_profile = "car"
+    elif v2_transport in ("transit", "public", "rail", "bus", "公共交通機関"):
+        default_transport_profile = "transit"
+    else:
+        has_car_req = any(k in req_norm for k in ("車", "レンタカー", "マイカー", "ドライブ"))
+        has_transit_req = any(k in req_norm for k in ("公共交通", "電車", "鉄道", "バス", "新幹線"))
+        default_transport_profile = "car" if (has_car_req and not has_transit_req) else "transit"
+
+    return {
+        "plan_id": str(v2_payload.get("plan_id") or v2_payload.get("request_id") or "v2"),
+        "source": "v2_api",
+        "source_label": source_label,
+        "is_day_trip": is_day_trip_flag,
         "default_transport_profile": default_transport_profile,
         "days": days_list,
         "lodging_options": lodging_options,

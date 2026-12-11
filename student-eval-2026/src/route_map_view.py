@@ -23,7 +23,7 @@ from typing import Any, Dict, List, Optional, Sequence
 import streamlit as st
 import streamlit.components.v1 as components
 
-from itinerary_map_adapter import REPO_ROOT, build_map_plan
+from itinerary_map_adapter import REPO_ROOT, build_map_plan, build_map_plan_from_v2
 
 logger = logging.getLogger(__name__)
 
@@ -97,6 +97,113 @@ def render_route_map_section(
     Never triggers LLM calls or DB writes. Any rendering exception is caught so
     the main itinerary text, photos, and hotel cards remain completely intact.
     """
+def _render_map_plan_widget(
+    map_plan: dict,
+    *,
+    source: str,
+    raw_text_for_diag: str = "",
+) -> dict | None:
+    """Shared Streamlit renderer for both v1 parsed plans and Common API v2 payloads."""
+    st.markdown("---")
+    st.markdown(
+        "<style>div.block-container{padding-left:1.5rem;padding-right:1.5rem;max-width:100%;}</style>",
+        unsafe_allow_html=True,
+    )
+    st.markdown("### 🗺️ 旅行ルートマップ（3D・インタラクティブ）")
+    if map_plan.get("source_label"):
+        st.caption(
+            f"表示対象：{map_plan['source_label']} ｜ 各地点の確認・天気/時間シミュレーション・入替・しおり出力が可能です。右上の「⛶ 全画面」「↗ 別タブ」で100%大画面表示できます。"
+        )
+    else:
+        st.caption(
+            "今回の生成プランをインタラクティブ地図へ連動表示しています。右上の「⛶ 全画面」「↗ 別タブ」で100%大画面表示できます。"
+        )
+
+    analysis = map_plan["analysis"]
+    map_html = render_route_map_html(map_plan, height_px=840)
+    components.html(map_html, height=850, scrolling=False)
+
+    # Compact transparent spatial & schedule analysis metrics
+    col1, col2, col3, col4 = st.columns(4)
+    col1.metric("地図表示スポット", f"{analysis['resolved_map_stops']} 箇所")
+    col2.metric("座標未確認", f"{analysis['unconfirmed_stops']} 箇所")
+    col3.metric("直線移動距離（目安）", f"{analysis['total_straight_distance_km']} km")
+    col4.metric(
+        "宿泊候補（別レイヤー）",
+        f"{len(map_plan['lodging_options'])} 件" if not map_plan["is_day_trip"] else "日帰り（なし）",
+    )
+    st.caption(f"※{map_plan['route_disclaimer']} ／ {analysis['distance_note']}")
+
+    if analysis.get("backtrack_notes"):
+        st.info("ルート空間分析メモ：" + " ／ ".join(analysis["backtrack_notes"]))
+
+    if analysis["total_items"] == 0 and raw_text_for_diag:
+        candidate_lines = [
+            ln.strip() for ln in raw_text_for_diag.splitlines()
+            if any(k in ln for k in ("日目", "午前", "午後", "夕方", "昼", ":"))
+        ][:8]
+        st.warning(
+            "生成プランから時間帯付きスポット行を自動抽出できませんでした。"
+            + ("（候補行: " + " / ".join(candidate_lines[:4]) + "）" if candidate_lines else "")
+        )
+
+    # Full chronological itinerary list (always preserves unconfirmed stops!)
+    with st.expander("📋 マップ対応スポット一覧・営業時間（目安）", expanded=False):
+        for day_block in map_plan["days"]:
+            st.markdown(f"**{day_block['day']}日目**")
+            for s in day_block["stops"]:
+                time_txt = (
+                    f"{s['arrival']}〜{s['departure']}"
+                    if s.get("arrival") and s.get("departure")
+                    else (s.get("arrival") or "時間目安")
+                )
+                if s.get("is_transit_leg"):
+                    st.markdown(f"- 🚌 `{time_txt}` {s['title']}（移動区間）")
+                    continue
+                status_tag = (
+                    "" if s["coordinate_status"] == "resolved" else " ⚠️ **座標未確認**"
+                )
+                hours_txt = (
+                    f" ｜ 🕐 {s['hours_text']}"
+                    if s.get("hours_text")
+                    else " ｜ 🕐 公式サイト要確認"
+                )
+                stay_tag = (
+                    f" ｜ ⏱️ {s['stay_estimate_label']}"
+                    if s.get("stay_estimate_label")
+                    else ""
+                )
+                st.markdown(
+                    f"- **#{s['order']}** `{time_txt}` **{s['name']}**{status_tag}{stay_tag}{hours_txt}"
+                )
+        if map_plan["lodging_options"]:
+            st.markdown("**🏨 宿泊候補（ルートとは別レイヤー表示）**")
+            for h in map_plan["lodging_options"]:
+                status_tag = (
+                    "" if h["coordinate_status"] == "resolved" else " ⚠️ **座標未確認**"
+                )
+                st.markdown(
+                    f"- **{h['name']}**（{h['city']} {h['area']}）{status_tag} ｜ 🕐 {h['hours_text']}"
+                )
+        st.caption(map_plan["hours_disclaimer"])
+
+    return map_plan
+
+
+def render_route_map_section(
+    recommendation_text: str,
+    *,
+    source: str,
+    plan_id: str | None = None,
+    travel_request: str = "",
+    is_day_trip_override: bool | None = None,
+    matched_hotels: list[dict] | None = None,
+    grounding_spot_names: list[str] | None = None,
+    live_images: list[dict] | None = None,
+    image_groups: list[dict] | None = None,
+    source_label: str = "",
+) -> dict | None:
+    """Safely parse the generated itinerary and render the interactive route map."""
     if not recommendation_text or not recommendation_text.strip():
         return None
 
@@ -113,87 +220,40 @@ def render_route_map_section(
             image_groups=image_groups,
             source_label=source_label,
         )
-
-        st.markdown("---")
-        st.markdown(
-            "<style>div.block-container{padding-left:1.5rem;padding-right:1.5rem;max-width:100%;}</style>",
-            unsafe_allow_html=True,
+        return _render_map_plan_widget(
+            map_plan,
+            source=source,
+            raw_text_for_diag=recommendation_text,
         )
-        st.markdown("### 🗺️ 旅行ルートマップ（3D・インタラクティブ）")
-        if source == "replay":
-            st.caption(
-                f"表示対象：{map_plan['source_label']} ｜ 各地点の確認・天気/時間シミュレーション・入替・しおり出力が可能です。右上の「⛶ 全画面」「↗ 別タブ」で100%大画面表示できます。"
-            )
-        else:
-            st.caption(
-                "今回の生成プランをインタラクティブ地図へ連動表示しています。右上の「⛶ 全画面」「↗ 別タブ」で100%大画面表示できます。"
-            )
-
-        analysis = map_plan["analysis"]
-        map_html = render_route_map_html(map_plan, height_px=840)
-        components.html(map_html, height=850, scrolling=False)
-
-        # Compact transparent spatial & schedule analysis metrics
-        col1, col2, col3, col4 = st.columns(4)
-        col1.metric("地図表示スポット", f"{analysis['resolved_map_stops']} 箇所")
-        col2.metric("座標未確認", f"{analysis['unconfirmed_stops']} 箇所")
-        col3.metric("直線移動距離（目安）", f"{analysis['total_straight_distance_km']} km")
-        col4.metric(
-            "宿泊候補（別レイヤー）",
-            f"{len(map_plan['lodging_options'])} 件" if not map_plan["is_day_trip"] else "日帰り（なし）",
-        )
-        st.caption(f"※{map_plan['route_disclaimer']} ／ {analysis['distance_note']}")
-
-        if analysis.get("backtrack_notes"):
-            st.info("ルート空間分析メモ：" + " ／ ".join(analysis["backtrack_notes"]))
-
-        if analysis["total_items"] == 0:
-            candidate_lines = [
-                ln.strip() for ln in recommendation_text.splitlines()
-                if any(k in ln for k in ("日目", "午前", "午後", "夕方", "昼", ":"))
-            ][:8]
-            st.warning(
-                "生成プランから時間帯付きスポット行を自動抽出できませんでした。"
-                + ("（候補行: " + " / ".join(candidate_lines[:4]) + "）" if candidate_lines else "")
-            )
-
-        # Full chronological itinerary list (always preserves unconfirmed stops!)
-        with st.expander("📋 マップ対応スポット一覧・営業時間（目安）", expanded=False):
-            for day_block in map_plan["days"]:
-                st.markdown(f"**{day_block['day']}日目**")
-                for s in day_block["stops"]:
-                    time_txt = (
-                        f"{s['arrival']}〜{s['departure']}"
-                        if s.get("arrival") and s.get("departure")
-                        else (s.get("arrival") or "時間目安")
-                    )
-                    if s.get("is_transit_leg"):
-                        st.markdown(f"- 🚌 `{time_txt}` {s['title']}（移動区間）")
-                        continue
-                    status_tag = (
-                        "" if s["coordinate_status"] == "resolved" else " ⚠️ **座標未確認**"
-                    )
-                    hours_txt = (
-                        f" ｜ 🕐 {s['hours_text']}"
-                        if s.get("hours_text")
-                        else " ｜ 🕐 公式サイト要確認"
-                    )
-                    st.markdown(
-                        f"- **#{s['order']}** `{time_txt}` **{s['name']}**{status_tag}{hours_txt}"
-                    )
-            if map_plan["lodging_options"]:
-                st.markdown("**🏨 宿泊候補（ルートとは別レイヤー表示）**")
-                for h in map_plan["lodging_options"]:
-                    status_tag = (
-                        "" if h["coordinate_status"] == "resolved" else " ⚠️ **座標未確認**"
-                    )
-                    st.markdown(
-                        f"- **{h['name']}**（{h['city']} {h['area']}）{status_tag} ｜ 🕐 {h['hours_text']}"
-                    )
-            st.caption(map_plan["hours_disclaimer"])
-
-        return map_plan
     except Exception as exc:
         logger.error("Route map rendering failed safely: %s", exc, exc_info=True)
         st.warning("旅行ルートマップの表示中に問題が発生しました。上の旅行プラン本文・写真・宿泊情報はそのままご利用いただけます。")
+        return None
+
+
+def render_v2_plan_section(
+    v2_payload: dict,
+    *,
+    travel_request: str = "",
+    source_label: str = "共通API v2 プラン",
+) -> dict | None:
+    """Render the interactive route map directly from a Common API v2 POST /v2/plan response."""
+    if not isinstance(v2_payload, dict) or not v2_payload:
+        return None
+
+    try:
+        map_plan = build_map_plan_from_v2(
+            v2_payload,
+            travel_request=travel_request,
+            source_label=source_label,
+        )
+        raw_md = str(((v2_payload.get("plan") or {}).get("markdown")) or "")
+        return _render_map_plan_widget(
+            map_plan,
+            source="v2_api",
+            raw_text_for_diag=raw_md,
+        )
+    except Exception as exc:
+        logger.error("v2 API route map rendering failed safely: %s", exc, exc_info=True)
+        st.warning("共通API v2 ルートマップの表示中に問題が発生しました。プラン本文・宿泊情報はそのままご利用いただけます。")
         return None
