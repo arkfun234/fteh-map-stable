@@ -1002,6 +1002,17 @@ def _main_pages():
 
 
 def main():
+    import importlib
+    import pathlib
+    import sys
+
+    for _mod_name in ("itinerary_map_adapter", "route_map_view", "live_demo_ui"):
+        _mod = sys.modules.get(_mod_name)
+        if _mod is not None and getattr(_mod, "__file__", None):
+            _cur_mt = pathlib.Path(_mod.__file__).stat().st_mtime
+            if getattr(_mod, "_fteh_loaded_mtime", None) != _cur_mt:
+                _mod = importlib.reload(_mod)
+                _mod._fteh_loaded_mtime = _cur_mt
     restore_page_session(st, "live_demo" if LIVE_DEMO else ("sandbox" if SANDBOX else OFFLINE_RESEARCH))
     try:
         _main_pages()

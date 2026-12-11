@@ -80,13 +80,15 @@ def show_live_recommendation(user_id, profile):
         render_live_result(previous['result'], profile)
         return
     if st.session_state.generation_status in ('failed', 'interrupted', 'generating'):
-        st.error('生成に失敗したか、処理中・状態不明です。重複課金防止のため自動再試行しません。')
+        st.error(st.session_state.get('live_demo_error') or
+                 '生成に失敗したか、処理中・状態不明です。重複課金防止のため自動再試行しません。')
         st.info('旅行条件は保持されています。ブラウザーの更新では再生成されません。')
         return
     st.info('本当に新しいプランを生成します。通常1件のBigQuery作業に資料検索・Embedding 2式・Gemini 1回を含みます。画像補足で最大1件追加します。数分かかる場合があります。')
     st.caption('各作業のスキャン上限は1 GBです。Gemini・Embedding料金はこの上限とは別です。正式DBへの登録・評価・ログ保存は行いません。')
     consent = st.checkbox('クラウド送信と費用発生を確認し、今回の入力で1回生成することに同意します', key='live_consent_' + key)
     if st.button('✨ 今回の条件で新しいプランを生成', disabled=not consent, key='live_generate_' + key, type='primary'):
+        st.session_state.pop('live_demo_error', None)
         st.session_state.generation_status = 'generating'
         from psychological_session import save_page_session
         save_page_session(st, 'live_demo')
@@ -98,9 +100,13 @@ def show_live_recommendation(user_id, profile):
                 st.session_state.recommendation_generated = True
             except DemoError as exc:
                 st.session_state.generation_status = 'failed'
-                st.error(str(exc))
+                st.session_state.live_demo_error = str(exc)
+                st.error(st.session_state.live_demo_error)
             except Exception as exc:
                 st.session_state.generation_status = 'failed'
-                st.error('生成に失敗しました（' + type(exc).__name__ + '）。認証・権限・通信状態を確認してください。自動再試行は行いません。')
+                st.session_state.live_demo_error = (
+                    '生成に失敗しました（' + type(exc).__name__ +
+                    '）。認証・権限・通信状態を確認してください。自動再試行は行いません。')
+                st.error(st.session_state.live_demo_error)
         if st.session_state.generation_status == 'succeeded':
             st.rerun()

@@ -11,18 +11,18 @@ py -3.11 -m venv .venv
 & .\.venv\Scripts\python.exe -m pip install -r .\student-eval-2026\requirements.txt
 ```
 
-默认安全预览：
+默认采用费用确认的 Live Demo（8505）：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\Start-MapStable.ps1
 ```
 
-进入旅行条件，选择「普通FTEH」或「Psychological V1.1」。Sandbox 用带标记的历史测试样例检查日归、多日和地图。选择「旅行ルートマップを表示」后才加载地图。地图基础图层依赖现有公开资源。坐标、营业时间和线路是现有缓存和展示机制，不能作为实时验证。
+进入旅行条件，选择「普通FTEH」或「Psychological V1.1」。心理模式先完成 12 问。提交旅行条件后，确认费用并点击「今回の条件で新しいプランを生成」。成功后打开「旅行ルートマップを表示」，地图会读取本次计划。坐标、营业时间和线路仍使用既有缓存与地图机制。
 
-经单独授权后，可先停止同一端口的 Sandbox，或使用一个空闲端口启动 Live Demo：
+历史回放可用下列命令在其他空闲端口启动。把 `-Sandbox` 替换成 `-Offline` 可进入离线诊断模式：
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\Start-MapStable.ps1 -LiveDemo -Port 8506
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Start-MapStable.ps1 -Sandbox -Port 8506
 ```
 
 Live Demo 在本地使用 ADC，点击费用确认及生成才提交。一次生成 BigQuery 查询含两个 Embedding 表达式及一次 Gemini 3.8 Flash 生成，图片可能增加一个只读作业。每个作业扫描上限为 1 GB，模型用量另计。使用既有只读客户端和本地去重记录。正式数据库表不在允许的查询范围内。不要把密钥存入项目。旧 Cluster 无法从运行入口启用，相关计算只留给已有离线审计函数。

@@ -34,27 +34,41 @@ FUKUI_LNG_MIN, FUKUI_LNG_MAX = 135.40, 136.90
 #   ### 【1日目：荘厳な歴史に触れ、名湯あわら温泉へ】
 #   ## 2日目
 #   **Day 2**
+_TIME_OF_DAY_WORDS = r"(?:早朝|朝|午前中?|お昼|昼前?|昼食|昼|ランチ|日中|午後|夕方|夕食|夜|夜間|深夜)"
+_TIME_OF_DAY_PREFIX_RE = re.compile(
+    rf"^{_TIME_OF_DAY_WORDS}(?:\s*[〜～~\-－・]\s*{_TIME_OF_DAY_WORDS})?$"
+)
+_GENERIC_TIME_MEAL_TITLE_RE = re.compile(
+    rf"^(?:{_TIME_OF_DAY_WORDS}(?:\s*[〜～~\-－・]\s*{_TIME_OF_DAY_WORDS})?(?:の?(?:観光|散策|見学|食事|移動|グルメ))?|自由行動|フリータイム|自由散策|チェックイン)$"
+)
+
 _DAY_HEADING_RE = re.compile(
-    r"^(?:#{1,6}\s*|\*\*)?(?:【\s*)?(?:第?\s*(\d+)\s*日目|Day\s*(\d+))",
+    r"^(?:【\s*)?(?:第?\s*(\d+)\s*日目|Day\s*(\d+))",
     re.IGNORECASE,
 )
 
-# Timed item headings in generated plans:
-#   #### 09:40～11:30 大本山永平寺
-#   #### 9:00　福井駅を出発
-#   **10:45〜13:00 大本山永平寺を参拝**
-_TIMED_HEADING_RE = re.compile(
-    r"^(?:#{2,6}\s+|\*\*)(\d{1,2}:\d{2})(?:\s*[〜～~\-－]\s*(\d{1,2}:\d{2}))?[\s　]+(.+?)(?:\*\*)?\s*$"
+# Normalized (markdown-stripped) timed patterns:
+# 1) "09:40〜11:30 大本山永平寺" / "11:00～12:30：福井駅到着"
+_TIMED_PLAIN_START_RE = re.compile(
+    r"^(\d{1,2}:\d{2})\s*頃?(?:\s*[〜～~\-－]\s*(\d{1,2}:\d{2})?\s*頃?)?(?:\s*[:：]|[\s　]+)\s*(.+?)\s*$"
 )
-
-# Fallback timed bullets if a plan has no detailed timed headings:
-#   * 09:40～11:30　大本山永平寺を参拝
-_TIMED_BULLET_RE = re.compile(
-    r"^[\*\-・]\s+(\d{1,2}:\d{2})(?:\s*[〜～~\-－]\s*(\d{1,2}:\d{2}))?[\s　]+(.+?)\s*$"
+# 2) "午前（11:00～12:30）：福井駅到着" / "午前 (計画上の目安: 10:00〜12:00)" / "大本山永平寺（13:30～15:30）"
+_TIMED_PAREN_RE = re.compile(
+    r"^([^()（）]{0,40}?)\s*[（(]\s*(?:[^()（）\d]{0,24}?[:：\s　]+)?(\d{1,2}:\d{2})\s*頃?(?:\s*[〜～~\-－]\s*(\d{1,2}:\d{2})?\s*頃?)?\s*[）)]\s*(?:[:：]|[\s　]+)?\s*(.*)$"
+)
+# 3) "午前 11:00～12:30：福井駅到着" (no parentheses, time-of-day word + space + time)
+_TIMED_NODEC_PERIOD_RE = re.compile(
+    r"^(?:早朝|朝|午前中?|お昼|昼前?|日中|午後|夕方|夜|夜間|深夜)(?:\s*[〜～~\-－・]\s*(?:早朝|朝|午前|昼|午後|夕方|夜))?[\s　]+(\d{1,2}:\d{2})\s*頃?(?:\s*[〜～~\-－]\s*(\d{1,2}:\d{2})?\s*頃?)?(?:\s*[:：]|[\s　]+)\s*(.+?)\s*$"
+)
+# 4) Period-only heading without explicit HH:MM clock times, e.g.:
+#    "午前：福井駅到着・福井駅前散策" / "昼食：東尋坊周辺のグルメ" / "夕方：あわら温泉へ移動"
+_PERIOD_HEADING_WORD_RE = r"(?:早朝|朝|午前中?|お昼|昼前?|昼食|昼|ランチ|日中|午後|夕方|夕食|夜|夜間|深夜)"
+_PERIOD_ONLY_LINE_RE = re.compile(
+    rf"^({_PERIOD_HEADING_WORD_RE}(?:\s*[〜～~\-－・]\s*{_PERIOD_HEADING_WORD_RE})?)\s*[:：]\s*(.+?)\s*$"
 )
 
 _NON_ITINERARY_SECTION_RE = re.compile(
-    r"^(?:#{1,6}\s*|【)(?:旅のポイント|旅行のポイント|注意事項|観光スポット|ギャラリー|アンケート|おすすめ宿泊|宿泊施設)"
+    r"^(?:【)?(?:旅のポイント|旅行のポイント|注意事項|観光スポット|ギャラリー|アンケート|おすすめ宿泊施設|宿泊施設の提案|宿泊施設)(?:】)?\s*[:：]?\s*$"
 )
 
 # Well-known alias phrases -> canonical spot id or anchor id
@@ -72,6 +86,7 @@ _EXPLICIT_ALIASES: List[Tuple[str, str, str]] = [
     ("越前松島水族館", "spot", "detail_1459"),
     ("あわら温泉「芦湯」", "spot", "detail_1589"),
     ("芦湯", "spot", "detail_1589"),
+    ("あわら温泉", "spot", "detail_1589"),
     ("あわら湯のまち駅", "anchor", "station_awara_yunomachi"),
     ("あわら湯のまち", "anchor", "station_awara_yunomachi"),
     ("芦原温泉駅", "anchor", "station_awara_onsen"),
@@ -241,86 +256,152 @@ def _find_photo_url(
     return None
 
 
+def _strip_md_line(s: str) -> Tuple[str, bool]:
+    """Strip Markdown heading/bullet/bold wrappers and return (plain_line, is_formatted_item)."""
+    is_formatted = bool(re.match(r"^(?:#{1,6}\s+|[\*\-・•]\s+|\d+[.)]\s+|\*\*)", s))
+    p = re.sub(r"^#{1,6}\s*", "", s)
+    p = re.sub(r"^(?:[\*\-・•]\s+|\d+[.)]\s+)", "", p)
+    p = p.replace("**", "").replace("__", "").strip()
+    return p, is_formatted
+
+
 def _strip_lodging_and_footer(text: str) -> str:
     """Return only the itinerary body before lodging recommendations / footer."""
     lines = text.splitlines()
     kept: List[str] = []
     for line in lines:
         s = line.strip()
-        if is_lodging_heading(s):
-            break
-        if _NON_ITINERARY_SECTION_RE.match(s):
+        plain, _ = _strip_md_line(s)
+        if is_lodging_heading(s) or _NON_ITINERARY_SECTION_RE.match(plain):
             break
         kept.append(line)
     return "\n".join(kept)
 
 
+_METADATA_PREFIX_RE = re.compile(
+    r"^(?:営業時間|最終受付|受付時間|拝観時間|開館時間|利用時間|定休|休館|料金|費用|予算|アクセス|住所|公式|備考)"
+)
+
+
+def _match_timed_line(plain: str, is_formatted: bool) -> Optional[Tuple[Optional[str], Optional[str], str]]:
+    """Parse (arrival, departure, title) from a markdown-normalized line."""
+    m = _TIMED_PLAIN_START_RE.match(plain)
+    if m and (is_formatted or "：" in plain[:25] or ":" in plain[:25]):
+        title = m.group(3).strip()
+        if title and not title.endswith("。"):
+            return _format_hhmm(m.group(1)), _format_hhmm(m.group(2)), title
+
+    m2 = _TIMED_PAREN_RE.match(plain)
+    if m2:
+        prefix = m2.group(1).strip()
+        if _METADATA_PREFIX_RE.match(prefix):
+            return None
+        arr = _format_hhmm(m2.group(2))
+        dep = _format_hhmm(m2.group(3))
+        rest = m2.group(4).strip()
+        # Reject prose notes that happen to contain parentheses unless formatted or period-prefixed
+        is_period = bool(_TIME_OF_DAY_PREFIX_RE.match(prefix))
+        has_colon = bool(re.search(r"[）)]\s*[:：]", plain))
+        if is_period or is_formatted or has_colon:
+            if is_period:
+                title = rest if rest else prefix
+            elif prefix and not rest:
+                title = prefix
+            elif prefix and rest:
+                title = f"{prefix} {rest}".strip()
+            else:
+                title = rest
+            if title and not (not is_formatted and title.endswith("。")):
+                return arr, dep, title
+
+    m3 = _TIMED_NODEC_PERIOD_RE.match(plain)
+    if m3:
+        title = m3.group(3).strip()
+        if title and (is_formatted or not title.endswith("。")):
+            return _format_hhmm(m3.group(1)), _format_hhmm(m3.group(2)), title
+
+    m4 = _PERIOD_ONLY_LINE_RE.match(plain)
+    if m4:
+        period_prefix = m4.group(1).strip()
+        rest = m4.group(2).strip()
+        if rest and not rest.endswith("。") and not _METADATA_PREFIX_RE.match(rest):
+            if any(w in period_prefix for w in ("朝食", "昼食", "夕食", "ランチ")):
+                title = f"{period_prefix}：{rest}"
+            else:
+                title = rest
+            return None, None, title
+
+    return None
+
+
 def _extract_raw_timed_blocks(itinerary_text: str) -> List[Dict[str, Any]]:
-    """Extract day-ordered timed blocks from Japanese itinerary markdown."""
+    """Extract day-ordered timed blocks from Japanese itinerary markdown/text."""
     lines = itinerary_text.splitlines()
+    blocks: List[Dict[str, Any]] = []
+    current_day = 1
+    current_block: Optional[Dict[str, Any]] = None
 
-    def _scan(pattern: re.Pattern) -> List[Dict[str, Any]]:
-        blocks: List[Dict[str, Any]] = []
-        current_day = 1
-        current_block: Optional[Dict[str, Any]] = None
+    for raw_line in lines:
+        s = raw_line.strip()
+        if not s:
+            continue
+        if s.startswith("---") or s.startswith("※"):
+            continue
 
-        for raw_line in lines:
-            s = raw_line.strip()
-            if not s:
-                continue
+        plain, is_formatted = _strip_md_line(s)
+        if not plain:
+            continue
 
-            dm = _DAY_HEADING_RE.match(s)
-            if dm:
-                day_num = int(dm.group(1) or dm.group(2))
-                if day_num >= 1:
-                    current_day = day_num
+        dm = _DAY_HEADING_RE.match(plain)
+        if dm:
+            day_num = int(dm.group(1) or dm.group(2))
+            if day_num >= 1:
+                current_day = day_num
+            current_block = None
+            continue
+
+        parsed = _match_timed_line(plain, is_formatted)
+        if parsed:
+            arrival, departure, title = parsed
+            current_block = {
+                "day": current_day,
+                "arrival": arrival,
+                "departure": departure,
+                "title": title.strip("* ").strip(),
+                "body_lines": [],
+            }
+            blocks.append(current_block)
+        elif current_block is not None:
+            if re.match(r"^#{1,3}\s+", s):
                 current_block = None
-                continue
+            else:
+                current_block["body_lines"].append(s)
 
-            if s.startswith("---") or s.startswith("※"):
-                continue
-
-            tm = pattern.match(s)
-            if tm:
-                arrival = _format_hhmm(tm.group(1))
-                departure = _format_hhmm(tm.group(2))
-                title = tm.group(3).strip().strip("*").strip()
-                current_block = {
-                    "day": current_day,
-                    "arrival": arrival,
-                    "departure": departure,
-                    "title": title,
-                    "body_lines": [],
-                }
-                blocks.append(current_block)
-            elif current_block is not None:
-                # Stop appending to current block if a new top-level heading appears
-                if re.match(r"^#{1,3}\s+", s):
-                    current_block = None
-                else:
-                    current_block["body_lines"].append(s)
-        return blocks
-
-    blocks = _scan(_TIMED_HEADING_RE)
-    if len(blocks) < 2:
-        blocks = _scan(_TIMED_BULLET_RE)
     return blocks
 
 
 def _classify_kind(title: str, body: str, matched_kind: Optional[str]) -> Tuple[str, bool]:
     """Classify stop kind and whether it is purely an in-between transit leg."""
     t_norm = normalize_name(title)
+    # Strip parenthetical notes like "（移動の目安：バスで約10分）" before checking transit keywords
+    t_core = re.sub(r"\([^()]*\)", "", t_norm)
+    b_norm = normalize_name(body)
     has_sightseeing_verb = any(
-        w in t_norm for w in ("散策", "見学", "拝観", "参拝", "巡り", "鑑賞", "体験", "観光", "お買い物")
+        w in t_core for w in ("散策", "見学", "拝観", "参拝", "巡り", "鑑賞", "体験", "観光", "お買い物")
     )
-    has_meal_word = any(w in t_norm for w in ("昼食", "ランチ", "夕食", "朝食", "グルメ", "そば", "食事", "カフェ"))
-    has_rest_word = any(w in t_norm for w in ("休憩", "ひと休み"))
-    has_lodging_depart = any(w in t_norm for w in ("宿泊施設を出発", "宿を出発", "ホテルを出発", "チェックアウト"))
+    has_meal_word = any(w in t_core for w in ("昼食", "ランチ", "夕食", "朝食", "グルメ", "そば", "食事", "カフェ"))
+    has_rest_word = any(w in t_core for w in ("休憩", "ひと休み"))
+    has_lodging_depart = any(
+        w in t_core for w in ("宿泊施設を出発", "宿を出発", "ホテルを出発", "チェックアウト", "チェックイン")
+    ) or (
+        any(w in b_norm for w in ("チェックイン", "宿泊", "一泊", "泊ま", "旅館", "温泉街へ"))
+        and any(k in t_core for k in ("あわら", "福井", "宿", "ホテル", "温泉"))
+    ) or ("あわら温泉へ移動" in t_core)
     has_station_depart_or_arrive = any(
-        w in t_norm for w in ("を出発", "へ到着", "に到着", "帰着", "解散")
+        w in t_core for w in ("を出発", "へ到着", "に到着", "帰着", "解散", "帰路")
     )
     has_transit_move = any(
-        w in t_norm for w in ("へ移動", "で移動", "に乗車し", "バスで", "鉄道で", "電車で")
+        w in t_core for w in ("へ移動", "で移動", "に乗車し", "バスで", "鉄道で", "電車で")
     )
 
     if has_lodging_depart:
@@ -434,9 +515,9 @@ def _resolve_place(
             if len(nn) >= 3 and nn in t_norm:
                 return _from_anchor(aid)
 
-    # 4. Special conservative body fallback ONLY for "宿泊施設を出発" where the
-    # departure sentence names a verified station/area (e.g. "あわら湯のまち駅から...")
-    if any(w in t_norm for w in ("宿泊施設を出発", "宿を出発", "ホテルを出発")):
+    # 4. Special conservative body fallback ONLY for lodging arrival/departure or帰路
+    # where the first sentence names a verified station/area (e.g. "あわら湯のまち駅から...")
+    if any(w in t_norm for w in ("宿泊施設を出発", "宿を出発", "ホテルを出発", "チェックイン")):
         first_sentence = re.split(r"[。！？\n]", body)[0] if body else ""
         fs_norm = normalize_name(first_sentence)
         for kw, target_type, target_id in _EXPLICIT_ALIASES:
@@ -445,6 +526,69 @@ def _resolve_place(
                 res["name"] = f"宿泊施設周辺（{res['name']}）"
                 res["kind_hint"] = "lodging"
                 return res
+    if any(w in t_norm for w in ("帰路", "帰着", "解散")):
+        first_sentence = re.split(r"[。！？\n]", body)[0] if body else ""
+        fs_norm = normalize_name(first_sentence)
+        for kw, target_type, target_id in _EXPLICIT_ALIASES:
+            if target_type == "anchor" and normalize_name(kw) in fs_norm:
+                res = _from_anchor(target_id)
+                res["kind_hint"] = "transport"
+                return res
+
+    # 4b. When the timed heading is generic ("午前", "昼食") OR is a poetic/descriptive
+    # subheading that omits the venue name ("永平寺町の文化体験から...", "海の生きものとふれあう...")
+    # while naming a verified Fukui spot in the body right below it, resolve from body.
+    _is_explicit_fictional = any(w in t_norm for w in ("存在しない", "架空", "謎の", "未知の"))
+    _is_generic_header = bool(_GENERIC_TIME_MEAL_TITLE_RE.match(t_norm))
+    if b_norm and not _is_explicit_fictional:
+        spot_alias_hits: List[Tuple[int, int, str]] = []
+        anchor_alias_hits: List[Tuple[int, int, str]] = []
+        for kw, target_type, target_id in _EXPLICIT_ALIASES:
+            kwn = normalize_name(kw)
+            pos = b_norm.find(kwn)
+            if pos >= 0:
+                if target_type == "spot":
+                    spot_alias_hits.append((pos, -len(kwn), target_id))
+                else:
+                    anchor_alias_hits.append((pos, -len(kwn), target_id))
+        if spot_alias_hits:
+            spot_alias_hits.sort()
+            t_id = spot_alias_hits[0][2]
+            res = _from_spot(t_id)
+            if t_id == "detail_1589" and any(w in b_norm for w in ("宿泊", "チェックイン", "一泊", "旅館")):
+                res["kind_hint"] = "lodging"
+            return res
+
+        body_spot_hits: List[Tuple[int, int, int, str]] = []
+        for sid, spot in spots_catalog.items():
+            sn = normalize_name(spot.get("name") or "")
+            if len(sn) < (3 if sn in grounding_norms else 4):
+                continue
+            pos = b_norm.find(sn)
+            if pos >= 0:
+                boost = 0 if sn in grounding_norms else 1
+                body_spot_hits.append((pos, boost, -len(sn), sid))
+        if body_spot_hits:
+            body_spot_hits.sort()
+            return _from_spot(body_spot_hits[0][3])
+
+        if _is_generic_header:
+            if anchor_alias_hits:
+                anchor_alias_hits.sort()
+                return _from_anchor(anchor_alias_hits[0][2])
+
+            anchor_hits: List[Tuple[int, int, str]] = []
+            for aid, anchor in anchors_coords.items():
+                names = [anchor.get("name", "")] + list(anchor.get("aliases") or [])
+                for nm in names:
+                    nn = normalize_name(str(nm))
+                    if len(nn) >= 3:
+                        pos = b_norm.find(nn)
+                        if pos >= 0:
+                            anchor_hits.append((pos, -len(nn), aid))
+            if anchor_hits:
+                anchor_hits.sort()
+                return _from_anchor(anchor_hits[0][2])
 
     # 5. Conservative unconfirmed fallback (never invent coordinates!)
     cleaned_title = re.sub(
@@ -765,12 +909,18 @@ def build_map_plan(
 
     analysis = _compute_analysis(days_list)
 
+    req_norm = normalize_name(travel_request or "")
+    has_car_req = any(k in req_norm for k in ("車", "レンタカー", "マイカー", "ドライブ"))
+    has_transit_req = any(k in req_norm for k in ("公共交通", "電車", "鉄道", "バス", "新幹線"))
+    default_transport_profile = "car" if (has_car_req and not has_transit_req) else "transit"
+
     return {
         "plan_id": fingerprint,
         "source": source,
         "source_label": source_label
         or ("保存済みサンプル（履歴回放）" if source == "replay" else "今回の生成プラン"),
         "is_day_trip": day_trip_flag,
+        "default_transport_profile": default_transport_profile,
         "days": days_list,
         "lodging_options": lodging_options,
         "route_geometry": None,

@@ -14,7 +14,7 @@ KEYS = PROFILE_DRAFT_KEYS + (
     "research_mode", "travel_style_draft", "travel_style_answers", "psychological_profile",
     "diagnosis_status", "generation_status", "page", "session_id", "user_id", "user_profile",
     "recommended_destinations", "recommendation_generated", "recommendation_text",
-    "image_groups", "grounding_spot_names", "offline_travel_request", "sandbox_loaded_label", "live_demo_result",
+    "image_groups", "grounding_spot_names", "offline_travel_request", "sandbox_loaded_label", "live_demo_result", "live_demo_error",
 )
 
 

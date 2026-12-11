@@ -156,6 +156,189 @@ class TestItineraryMapAdapter(unittest.TestCase):
         self.assertIn("大本山永平寺", markup)
         self.assertIn("8:30〜16:30", markup)
 
+    def test_live_ai_period_format_three_days_and_open_end(self) -> None:
+        sample = """
+【1日目：福井タウンと永平寺の歴史】
+午前（11:00～12:30）：福井駅到着・名物ランチ
+福井駅に到着後、名物を楽しみます。
+午後（12:45～13:30）：永平寺へ移動（計画上の目安：約30分～45分）
+京福バスで向かいます。
+午後（13:30～15:30）：大本山永平寺を参拝
+禅の修行道場を拝観します。
+夕方（16:30～17:30）：移動とチェックイン（計画上の目安：約45分）
+バスで福井駅方面へ戻り、駅周辺の宿へチェックイン。
+
+【2日目：勝山で恐竜体験】
+午前（09:00～10:30）：えちぜん鉄道で勝山へ移動（計画上の目安：約1時間）
+勝山駅へ向かいます。
+午前～午後（10:30～13:30）：福井県立恐竜博物館・かつやま恐竜の森
+恐竜の世界を鑑賞します。
+午後（13:45～15:15）：道の駅 恐竜渓谷かつやまでランチ＆お土産選び
+地元ランチを楽しみます。
+午後～夕方（15:30～17:00）：あわら温泉へ移動（計画上の目安：約1時間15分～1時間30分）
+あわら温泉にチェックインし、疲れを癒やします。
+
+【3日目：東尋坊と海】
+午前（10:15～12:00）：世界三大奇勝・東尋坊の絶景散策
+断崖絶壁を散策します。
+午後（13:45～15:00）：越前松島水族館へ（移動の目安：バスで約10分）
+イルカショーやペンギンの散歩を見学します。
+夕方（15:30～）：帰路へ
+バスでJR芦原温泉駅へ向かい帰路につきます。
+
+宿泊施設の提案
+まつや千千
+"""
+        plan = build_map_plan(sample, source="live", travel_request="4月 2泊3日 公共交通機関")
+        self.assertEqual([d["day"] for d in plan["days"]], [1, 2, 3])
+        self.assertFalse(plan["is_day_trip"])
+        all_stops = [s for d in plan["days"] for s in d["stops"] if not s["is_transit_leg"]]
+        names = [s["name"] for s in all_stops]
+        self.assertTrue(any("越前松島水族館" in n for n in names), names)
+        self.assertTrue(any("道の駅" in n and "恐竜渓谷かつやま" in n for n in names), names)
+        self.assertTrue(any("芦原温泉駅" in n for n in names), names)
+        self.assertGreaterEqual(plan["analysis"]["resolved_map_stops"], 9)
+        markup = render_route_map_html(plan)
+        self.assertIn("day3", markup)
+
+    def test_raw_gemini_markdown_bullet_bold_period_headings(self) -> None:
+        raw_md = """
+### **【1日目：福井タウンと永平寺】**
+*   **午前（11:00～12:30）**：福井駅到着・名物ランチ
+福井駅周辺でランチ。
+*   **午後（13:30～15:30）**：大本山永平寺を参拝
+永平寺を拝観します。
+
+### **【2日目：勝山とあわら】**
+1. **午前～午後（10:30～13:30）**：福井県立恐竜博物館
+恐竜博物館を鑑賞します。
+*   **午後～夕方（15:30～17:00）**：あわら温泉へ移動（目安：約1時間15分）
+あわら温泉にチェックイン。
+
+## 宿泊施設の提案
+### まつや千千
+"""
+        plan = build_map_plan(raw_md, source="live", travel_request="4月 1泊2日 公共交通機関")
+        self.assertEqual(plan["default_transport_profile"], "transit")
+        car_plan = build_map_plan(raw_md, source="live", travel_request="4月 1泊2日 レンタカー・車")
+        self.assertEqual(car_plan["default_transport_profile"], "car")
+        self.assertEqual([d["day"] for d in plan["days"]], [1, 2])
+        stops = [s for d in plan["days"] for s in d["stops"] if not s["is_transit_leg"]]
+        self.assertEqual(len(stops), 4)
+        self.assertEqual(plan["analysis"]["resolved_map_stops"], 4)
+        markup = render_route_map_html(plan)
+        self.assertIn("leg-gmaps-link", markup)
+        self.assertIn("setStayHotelForNight", markup)
+
+    def test_period_only_live_gemini_format_and_no_non_bmp_in_html(self) -> None:
+        raw_live = """
+### 【1日目：恐竜の世界を体感し、あわら温泉へ】
+*   **午前：福井駅到着・福井駅前散策**
+福井駅に到着後、ハピリン周辺を散策します。
+昼食は福井駅前ハピリン周辺で越前おろしそばを楽しみましょう。
+*   **午後：福井県立恐竜博物館へ移動**
+えちぜん鉄道とバスを乗り継ぎます。
+*   **午後：福井県立恐竜博物館・野外恐竜博物館の見学**
+圧巻の恐竜骨格標本を見学します。
+*   **夕方：あわら温泉へ移動**
+あわら温泉街へ移動し、チェックインして温泉を満喫します。
+
+### 【2日目：名勝・東尋坊の雄大な自然を満喫】
+*   **午前：東尋坊へ移動・散策**
+柱状節理の断崖絶壁を散策します。
+*   **昼食：東尋坊周辺のグルメ**
+新鮮な日本海の海の幸を味わいます。
+*   **午後：越前松島水族館または三国湊エリア散策**
+イルカショーや海の生き物を楽しみます。
+
+### おすすめ宿泊施設
+- 花の宿 福寿
+- 清風荘
+"""
+        plan = build_map_plan(raw_live, source="live", travel_request="4月 1泊2日 公共交通機関")
+        self.assertEqual([d["day"] for d in plan["days"]], [1, 2])
+        stops = [s for d in plan["days"] for s in d["stops"] if not s["is_transit_leg"]]
+        self.assertEqual(len(stops), 6)
+        self.assertEqual(plan["analysis"]["resolved_map_stops"], 6)
+        self.assertEqual(plan["analysis"]["unconfirmed_stops"], 0)
+        kinds = [s["kind"] for s in stops]
+        self.assertEqual(kinds, ["transport", "visit", "lodging", "visit", "meal", "visit"])
+        markup = render_route_map_html(plan)
+        # Ensure zero non-BMP surrogate pairs remain anywhere in emitted srcdoc HTML
+        non_bmp = [ch for ch in markup if ord(ch) > 0xFFFF]
+        self.assertEqual(non_bmp, [])
+        self.assertIn("height: 840px;", markup)
+        self.assertIn("btnExpandFrame", markup)
+        self.assertIn("toggleIframeExpand", markup)
+        self.assertIn("btnPopoutTab", markup)
+        self.assertIn("openMapInNewTab", markup)
+
+    def test_labeled_paren_time_period_only_headers_resolve_from_body(self) -> None:
+        raw_live = """
+### 【1日目：坂井・あわらの絶景と海の幸、名湯をめぐる旅路】
+午前 (計画上の目安: 10:00〜12:00)
+福井駅から車で北上し、東尋坊の迫力ある断崖絶壁を散策します。
+昼食 (計画上の目安: 12:00〜13:00)
+お昼は東尋坊周辺の飲食店街で名物の海の幸を堪能しましょう。春の鮮やかな魚介を使った海鮮丼が味わえます。
+午後 (計画上の目安: 13:30〜15:30)
+続いて越前松島水族館へ向かい、海の生き物たちを見学します。
+夕方 (計画上の目安: 16:30〜18:00)
+あわら温泉にチェックインし、温泉街でゆっくり過ごします。
+
+### 【2日目：禅の心と恐竜】
+午前 (計画上の目安: 09:30〜11:30)
+大本山永平寺を参拝します。
+午後 (計画上の目安: 13:00〜15:30)
+福井県立恐竜博物館を見学して帰路につきます。
+"""
+        plan = build_map_plan(raw_live, source="live", travel_request="4月 1泊2日 自家用車")
+        self.assertEqual([d["day"] for d in plan["days"]], [1, 2])
+        self.assertEqual(plan["default_transport_profile"], "car")
+        stops = [s for d in plan["days"] for s in d["stops"] if not s["is_transit_leg"]]
+        self.assertEqual(len(stops), 6)
+        self.assertEqual(plan["analysis"]["resolved_map_stops"], 6)
+        self.assertEqual(plan["analysis"]["unconfirmed_stops"], 0)
+        names = [s["name"] for s in stops]
+        self.assertEqual(
+            names,
+            [
+                "東尋坊",
+                "東尋坊",
+                "越前松島水族館",
+                "あわら温泉「芦湯」",
+                "大本山永平寺",
+                "福井県立恐竜博物館",
+            ],
+        )
+        kinds = [s["kind"] for s in stops]
+        self.assertEqual(kinds, ["visit", "meal", "visit", "lodging", "visit", "visit"])
+        self.assertEqual(stops[0]["arrival"], "10:00")
+        self.assertEqual(stops[1]["arrival"], "12:00")
+
+    def test_poetic_subheadings_resolve_body_spots_while_fake_stays_unconfirmed(self) -> None:
+        raw_live = """
+### 【1日目】
+* **午前：大本山永平寺を参拝**
+永平寺をじっくり見学します。
+* **午後：永平寺町の文化体験から日本海方面へ**
+永平寺町魅力発信交流施設えい坊館で体験を楽しみます。
+* **夕方：あわら温泉へ移動**
+あわら温泉にチェックイン。
+
+### 【2日目】
+* **午前：海の生きものとふれあう楽しい時間**
+越前松島水族館でイルカショーを見学します。
+* **午後：東尋坊の絶景**
+東尋坊の断崖を散策。
+"""
+        plan = build_map_plan(raw_live, source="live", travel_request="4月 1泊2日 自家用車")
+        stops = [s for d in plan["days"] for s in d["stops"] if not s["is_transit_leg"]]
+        self.assertEqual(len(stops), 5)
+        self.assertEqual(plan["analysis"]["unconfirmed_stops"], 0)
+        names = [s["name"] for s in stops]
+        self.assertEqual(names[1], "永平寺町魅力発信交流施設えい坊館")
+        self.assertEqual(names[3], "越前松島水族館")
+
 
 if __name__ == "__main__":
     unittest.main()
