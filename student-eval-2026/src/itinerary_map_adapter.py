@@ -949,6 +949,10 @@ def estimate_category_stay_minutes(
     if kind == "transport":
         return 0, "交通拠点"
     txt = f"{category} {name}"
+    if any(k in txt for k in ("広場", "案内所", "モニュメント", "オブジェ")) and not any(
+        k in txt for k in ("博物館", "美術館", "水族館", "公園")
+    ):
+        return 30, "立ち寄り・案内・広場目安（約30分）"
     if any(k in txt for k in ("博物館", "美術館", "資料館", "水族館", "テーマパーク", "恐竜")):
         return 90, "博物館・体験施設目安（約90分）"
     if any(k in txt for k in ("寺社", "神社", "仏閣", "永平寺", "城", "歴史", "史跡", "伝統工芸")):

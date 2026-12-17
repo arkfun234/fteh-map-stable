@@ -3281,6 +3281,7 @@
     function estimateCategoryStayMin(category, name, kind) {
       if (kind === 'transport') return 0;
       const text = `${category || ''} ${name || ''}`;
+      if (/広場|案内所|モニュメント|オブジェ/.test(text) && !/博物館|美術館|水族館|公園/.test(text)) return 30;
       if (/恐竜|博物館|水族館|美術館|資料館|永平寺|一乗谷|大仏/.test(text)) return 90;
       if (/城|神社|寺|体験|グルメ|そば|さかな街|食事|市場|歴史|文化|道の駅|ショッピング|物産/.test(text)) return 60;
       if (/東尋坊|温泉|足湯|公園|庭園|自然|海岸|岬|展望|浜|滝/.test(text)) return 45;
@@ -3343,10 +3344,11 @@
           }
           const arr = cursor;
           const isStart = idx === 0 && st.kind === 'transport';
-          const isReturn = idx > 0 && st.kind === 'transport';
+          const isReturn = idx > 0 && idx === dayStops.length - 1 && st.kind === 'transport';
+          const isMidTransit = idx > 0 && idx < dayStops.length - 1 && st.kind === 'transport';
           const stay = (st.kind === 'transport' || st.isStayHotelStop) ? 0 : getStopStayMin(st);
           const dep = arr + stay;
-          sched.set(st.order, { arrMin: arr, depMin: dep, stayMin: stay, isStart, isReturn });
+          sched.set(st.order, { arrMin: arr, depMin: dep, stayMin: stay, isStart, isReturn, isMidTransit });
           cursor = dep;
         });
       });
@@ -3360,6 +3362,7 @@
       if (dyn) {
         if (dyn.isStart) return `${fmtMin(dyn.arrMin)} ${t('depWord')}`;
         if (dyn.isReturn) return `${fmtMin(dyn.arrMin)} ${t('retWord')}`;
+        if (dyn.isMidTransit) return `${fmtMin(dyn.arrMin)} ${lang === 'zh' ? '经由/换乘' : '経由・乗換'}`;
         return `${fmtMin(dyn.arrMin)}〜${fmtMin(dyn.depMin)}`;
       }
       if (stop.arrMin == null) return loc(stop.time);
@@ -3532,13 +3535,22 @@
         .replace(/[〜～－–—-]/g, '〜');
     }
 
+    function _parseJpClockToken(ampm, hStr, mStr) {
+      let h = parseInt(hStr, 10);
+      const m = mStr ? parseInt(mStr, 10) : 0;
+      if (!Number.isFinite(h) || h < 0 || h > 29 || m < 0 || m > 59) return null;
+      if (ampm === '午後' && h < 12) h += 12;
+      if (ampm === '午前' && h === 12) h = 0;
+      return h * 60 + m;
+    }
+
     function parseHoursRuleFromCache(s) {
       if (s.kind === 'transport') {
         return { openRule: { type: 'transit', open: 330, close: 1380, last: 1380, closedRule: null }, winterClose: null };
       }
       const rawTxt = String(s.hours_text || s.opening_hours || '').trim();
-      const rawClosed = String(s.hours_closed || s.closed || '').trim();
-      // v2 API supplies official free-form opening_hours/closed even when hours_verified_cache is not precomputed
+      const rawClosed = String(s.hours_closed || s.closed_days || s.closed || '').trim();
+      // v2 API supplies official free-form opening_hours/closed_days even when hours_verified_cache is not precomputed
       if (!rawTxt) {
         return { openRule: { type: 'unverified', open: 540, close: 1020, last: 1020, closedRule: null }, winterClose: null };
       }
@@ -3549,23 +3561,31 @@
         : (closedTxt.includes('水曜') ? '2nd_4th_wed' : null);
       const winterClosed = closedTxt.includes('冬季閉館') || closedTxt.includes('冬季休業') || closedTxt.includes('12月1日〜3月31日');
       let winterClose = null;
-      const wm = txt.match(/冬季[^\d]*(\d{1,2}):(\d{2})\s*〜?\s*(\d{1,2}):(\d{2})?/);
+      const wm = txt.match(/冬季[^\d\n]{0,12}(午前|午後)?\s*(\d{1,2})(?::(\d{2})|時(?:(\d{1,2})分?)?)(?:\s*(?:〜|から)\s*(午前|午後)?\s*(\d{1,2})(?::(\d{2})|時(?:(\d{1,2})分?)?))?/);
       if (wm) {
-        winterClose = wm[4]
-          ? (parseInt(wm[3], 10) * 60 + parseInt(wm[4], 10))
-          : (parseInt(wm[1], 10) * 60 + parseInt(wm[2], 10));
+        winterClose = wm[6]
+          ? _parseJpClockToken(wm[5], wm[6], wm[7] || wm[8])
+          : _parseJpClockToken(wm[1], wm[2], wm[3] || wm[4]);
       }
 
-      if (txt.includes('終日') || txt.includes('24時間')) {
+      if (txt.includes('終日') || txt.includes('24時間') || txt.includes('見学自由')) {
         return { openRule: { type: '24h', open: 540, close: 1020, last: 1020, closedRule, winterClosed }, winterClose };
       }
-      const hm = txt.match(/(\d{1,2}):(\d{2})\s*〜\s*(\d{1,2}):(\d{2})/);
-      if (hm) {
-        const op = parseInt(hm[1], 10) * 60 + parseInt(hm[2], 10);
-        const clRaw = parseInt(hm[3], 10) * 60 + parseInt(hm[4], 10);
+      const hmColon = txt.match(/(午前|午後)?\s*(\d{1,2}):(\d{2})\s*(?:〜|から)\s*(午前|午後)?\s*(\d{1,2}):(\d{2})/);
+      const hmJp = !hmColon && txt.match(/(午前|午後)?\s*(\d{1,2})(?::(\d{2})|時(?:(\d{1,2})分?)?)?\s*(?:〜|から)\s*(午前|午後)?\s*(\d{1,2})(?::(\d{2})|時(?:(\d{1,2})分?)?)/);
+      let op = null, clRaw = null;
+      if (hmColon) {
+        op = _parseJpClockToken(hmColon[1], hmColon[2], hmColon[3]);
+        clRaw = _parseJpClockToken(hmColon[4], hmColon[5], hmColon[6]);
+      } else if (hmJp && (hmJp[0].includes('時') || hmJp[0].includes(':'))) {
+        op = _parseJpClockToken(hmJp[1], hmJp[2], hmJp[3] || hmJp[4]);
+        clRaw = _parseJpClockToken(hmJp[5], hmJp[6], hmJp[7] || hmJp[8]);
+      }
+      if (op != null && clRaw != null) {
         const cl = clRaw <= op ? clRaw + 1440 : clRaw;
-        const lm = txt.match(/(?:最終|ラスト)[^\d]*(\d{1,2}):(\d{2})/);
-        const last = lm ? (parseInt(lm[1], 10) * 60 + parseInt(lm[2], 10)) : (cl - 30);
+        const lm = txt.match(/(?:最終|ラスト|入館は|入場は|受付は)[^\d\n]{0,8}(午前|午後)?\s*(\d{1,2})(?::(\d{2})|時(?:(\d{1,2})分?)?)/);
+        const lastParsed = lm ? _parseJpClockToken(lm[1], lm[2], lm[3] || lm[4]) : null;
+        const last = lastParsed != null ? lastParsed : (cl - 30);
         return { openRule: { type: 'hours', open: op, close: cl, last, closedRule, winterClosed }, winterClose };
       }
       return { openRule: { type: 'unverified', open: 540, close: 1020, last: 1020, closedRule, winterClosed }, winterClose };
@@ -3851,15 +3871,17 @@
       });
 
       const hotelsOut = (plan.lodging_options || [])
-        .filter(h => h.lat != null && h.lng != null)
         .map((h, i) => {
           const richH = lookupBuiltinHotelMetadata(h.name);
+          const hasCoords = h.lat != null && h.lng != null;
           return {
             id: `ft_h${i + 1}`,
             onsen: Boolean(h.onsen),
             candidateGroup: h.candidate_group || null,
-            lat: h.lat,
-            lng: h.lng,
+            hasCoords,
+            lat: hasCoords ? h.lat : null,
+            lng: hasCoords ? h.lng : null,
+            mapsUrl: h.maps_url || '',
             name: { ja: h.name, zh: (richH && richH.name && richH.name.zh) || h.name },
             short: { ja: h.name, zh: (richH && richH.short && richH.short.zh) || h.name },
             hours: { ja: h.hours_text || (richH && richH.hours && richH.hours.ja) || 'チェックイン要確認', zh: (richH && richH.hours && richH.hours.zh) || h.hours_text || '入住时间请见官网' },
@@ -4756,7 +4778,7 @@
         geometry: { type: 'Point', coordinates: [item.lng, item.lat] }
       }));
 
-      const hotelFeatures = (showHotels ? (getRoute().hotels || []) : []).map(h => ({
+      const hotelFeatures = (showHotels ? (getRoute().hotels || []).filter(h => h.lat != null && h.lng != null) : []).map(h => ({
         type: 'Feature',
         properties: { id: h.id, label: '♨ ' + loc(h.short) },
         geometry: { type: 'Point', coordinates: [h.lng, h.lat] }
@@ -6137,6 +6159,28 @@
       mapsCta.onclick = () => openFullRouteInGoogleMaps();
       ctaRow.appendChild(addCta);
       ctaRow.appendChild(mapsCta);
+      if (showHotels) {
+        const unmappedHotels = (r.hotels || []).filter(h => h.lat == null || h.lng == null);
+        if (unmappedHotels.length > 0) {
+          const box = document.createElement('div');
+          box.style.cssText = 'margin:8px 0;padding:8px 10px;border-radius:10px;border:1px dashed rgba(124,58,237,0.38);background:rgba(124,58,237,0.06);font-size:11px;display:flex;flex-direction:column;gap:5px;';
+          const hdr = document.createElement('div');
+          hdr.style.cssText = 'font-weight:800;color:#6d28d9;';
+          hdr.textContent = lang === 'zh'
+            ? `🏨 无坐标住宿候选（共${unmappedHotels.length}家 · 可点链接在Google地图查看）`
+            : `🏨 座標未登録の宿泊候補（${unmappedHotels.length}件 · Googleマップで確認）`;
+          box.appendChild(hdr);
+          unmappedHotels.forEach(uh => {
+            const row = document.createElement('div');
+            row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:6px;';
+            const linkUrl = uh.mapsUrl || uh.url || 'https://www.google.com/maps';
+            row.innerHTML = `<span style="font-weight:700;color:var(--text-1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${loc(uh.name)}</span><a href="${linkUrl}" target="_blank" rel="noopener noreferrer" style="flex-shrink:0;font-weight:700;color:#0284c7;text-decoration:none;">🗺️ Maps ↗</a>`;
+            box.appendChild(row);
+          });
+          body.appendChild(box);
+        }
+      }
+
       body.appendChild(ctaRow);
 
       body.scrollTop = savedScrollTop;

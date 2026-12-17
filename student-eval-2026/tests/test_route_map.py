@@ -441,6 +441,14 @@ class TestItineraryMapAdapter(unittest.TestCase):
         mins, lbl = estimate_category_stay_minutes("博物館", "恐竜博物館", "visit")
         self.assertEqual(mins, 90)
         self.assertIn("目安", lbl)
+        plaza_mins, _ = estimate_category_stay_minutes("恐竜", "福井駅西口広場（恐竜広場）", "visit")
+        self.assertEqual(plaza_mins, 30)
+        info_mins, _ = estimate_category_stay_minutes("観光", "福井市観光案内所", "visit")
+        self.assertEqual(info_mins, 30)
+        self.assertIn("_parseJpClockToken", markup)
+        self.assertIn("見学自由", markup)
+        self.assertIn("isMidTransit", markup)
+        self.assertIn("unmappedHotels", markup)
 
 
 if __name__ == "__main__":
