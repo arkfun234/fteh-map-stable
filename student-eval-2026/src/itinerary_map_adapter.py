@@ -1087,10 +1087,18 @@ def build_map_plan_from_v2(
                     lat, lng = None, None
                 geo_src = dest.get("geo_source") or sp.get("geo_source")
                 category = str(sp.get("category") or dest.get("category") or cat_info.get("category") or "")
-                period = str(dest.get("period") or sp.get("period") or dest.get("time_period") or "").strip()
+                raw_slot = str(dest.get("time_slot") or sp.get("time_slot") or "").strip().lower()
+                _slot_labels = {"morning": "午前", "noon": "昼", "afternoon": "午後", "evening": "夕方"}
+                period = _slot_labels.get(raw_slot) or str(dest.get("period") or sp.get("period") or dest.get("time_period") or "").strip()
 
                 raw_hours = sp.get("opening_hours") or dest.get("opening_hours")
-                raw_closed = sp.get("closed") or sp.get("regular_holiday") or dest.get("closed")
+                raw_closed = (
+                    sp.get("closed_days")
+                    or sp.get("closed")
+                    or sp.get("regular_holiday")
+                    or dest.get("closed_days")
+                    or dest.get("closed")
+                )
                 hc_entry = hours_spots.get(sid) if sid else None
                 hours_text = str(raw_hours) if raw_hours else (hc_entry.get("hours") if hc_entry else None)
                 hours_closed = str(raw_closed) if raw_closed else (hc_entry.get("closed") if hc_entry else None)
@@ -1134,7 +1142,9 @@ def build_map_plan_from_v2(
             else:
                 # `kind == "area"` (e.g. "福井駅周辺"): complement null coords from local 15 anchors ONLY
                 area_name = str(dest.get("name") or "")
-                period = str(dest.get("period") or dest.get("time_period") or "").strip()
+                raw_slot = str(dest.get("time_slot") or "").strip().lower()
+                _slot_labels = {"morning": "午前", "noon": "昼", "afternoon": "午後", "evening": "夕方"}
+                period = _slot_labels.get(raw_slot) or str(dest.get("period") or dest.get("time_period") or "").strip()
                 lat, lng = dest.get("lat"), dest.get("lng")
                 coord_src = dest.get("geo_source")
                 anchor_hit = None
@@ -1193,7 +1203,10 @@ def build_map_plan_from_v2(
             category = str(sp.get("category") or cat_info.get("category") or "")
             hc_entry = hours_spots.get(sid) if sid else None
             hours_text = str(sp.get("opening_hours")) if sp.get("opening_hours") else (hc_entry.get("hours") if hc_entry else None)
-            hours_closed = str(sp.get("closed") or sp.get("regular_holiday") or "") or (hc_entry.get("closed") if hc_entry else None)
+            hours_closed = (
+                str(sp.get("closed_days") or sp.get("closed") or sp.get("regular_holiday") or "")
+                or (hc_entry.get("closed") if hc_entry else None)
+            )
             cat_stay_min, cat_stay_label = estimate_category_stay_minutes(category, name, "visit")
             days_map.setdefault(day_num, []).append(
                 {
@@ -1285,7 +1298,8 @@ def build_map_plan_from_v2(
     analysis = _compute_analysis(days_list)
 
     v2_transport = str(
-        v2_payload.get("transport_mode")
+        v2_payload.get("transport_hint")
+        or v2_payload.get("transport_mode")
         or (v2_payload.get("meta") or {}).get("transport_mode")
         or ""
     ).lower()

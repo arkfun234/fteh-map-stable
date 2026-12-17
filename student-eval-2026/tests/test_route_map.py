@@ -347,6 +347,7 @@ class TestItineraryMapAdapter(unittest.TestCase):
     def test_v2_api_response_adapts_anchors_candidates_hours_and_category_stays(self) -> None:
         v2_payload = {
             "plan_id": "v2-test-001",
+            "transport_hint": "car",
             "plan": {"days": 2, "markdown": "2日間の旅"},
             "spots": [
                 {
@@ -356,7 +357,7 @@ class TestItineraryMapAdapter(unittest.TestCase):
                     "lng": 136.507124,
                     "category": "博物館・体験",
                     "opening_hours": "９：００〜１７：００（最終入館 16:30）",
-                    "closed": "第2・4水曜",
+                    "closed_days": "第2・4水曜",
                     "images": [{"url": "https://www.fuku-e.com/lsc/api/photo/?src=625"}],
                 },
                 {
@@ -366,7 +367,7 @@ class TestItineraryMapAdapter(unittest.TestCase):
                     "lng": 136.125736,
                     "category": "自然・名勝",
                     "opening_hours": "終日散策可",
-                    "closed": "年中無休",
+                    "closed_days": "年中無休",
                 },
             ],
             "hotels": [
@@ -394,19 +395,21 @@ class TestItineraryMapAdapter(unittest.TestCase):
                 },
             ],
             "destinations": [
-                {"day": 1, "index": 0, "kind": "area", "name": "福井駅周辺", "period": "午前", "lat": None, "lng": None},
-                {"day": 1, "index": 1, "kind": "spot", "spot_id": "detail_1193", "name": "福井県立恐竜博物館", "period": "午後"},
+                {"day": 1, "index": 0, "kind": "area", "name": "福井駅周辺", "time_slot": "morning", "lat": None, "lng": None},
+                {"day": 1, "index": 1, "kind": "spot", "spot_id": "detail_1193", "name": "福井県立恐竜博物館", "time_slot": "afternoon"},
                 {"day": 1, "index": 2, "kind": "hotel", "hotel_id": "hotel_hosen", "name": "グランディア芳泉", "candidate_group": "lodging_day1", "candidate_no": 1, "candidate_count": 2},
                 {"day": 1, "index": 3, "kind": "hotel", "hotel_id": "hotel_beniya", "name": "べにや", "candidate_group": "lodging_day1", "candidate_no": 2, "candidate_count": 2},
-                {"day": 2, "index": 0, "kind": "spot", "spot_id": "detail_1476", "name": "東尋坊", "period": "午前"},
+                {"day": 2, "index": 0, "kind": "spot", "spot_id": "detail_1476", "name": "東尋坊", "time_slot": "morning"},
             ],
         }
-        plan = build_map_plan_from_v2(v2_payload, travel_request="1泊2日 車")
+        plan = build_map_plan_from_v2(v2_payload, travel_request="1泊2日")
         self.assertEqual(plan["source"], "v2_api")
         self.assertEqual(plan["default_transport_profile"], "car")
         self.assertFalse(plan["is_day_trip"])
         stops = [s for d in plan["days"] for s in d["stops"]]
         self.assertEqual([s["name"] for s in stops], ["福井駅周辺", "福井県立恐竜博物館", "東尋坊"])
+        self.assertEqual(stops[0]["period_label"], "午前")
+        self.assertEqual(stops[1]["period_label"], "午後")
         # Null area coordinates for 福井駅周辺 complemented via local 15 anchors
         self.assertEqual(stops[0]["coordinate_status"], "resolved")
         self.assertAlmostEqual(stops[0]["lat"], 36.061726, places=4)
@@ -420,13 +423,20 @@ class TestItineraryMapAdapter(unittest.TestCase):
         # candidate_group hotels separated into lodging_options, never linear stops
         self.assertEqual(len(plan["lodging_options"]), 2)
         self.assertEqual(plan["lodging_options"][0]["candidate_group"], "lodging_day1")
-        # Rendered HTML contains v2 client hooks + zero non-BMP chars
+        # Rendered HTML contains v2 client hooks, quickstart profile fields, zero non-BMP chars, and zero hardcoded secrets
         markup = render_route_map_html(plan)
         self.assertEqual([ch for ch in markup if ord(ch) > 0xFFFF], [])
         self.assertIn("actV2Btn", markup)
         self.assertIn("v2ApiBackdrop", markup)
+        self.assertIn("v2GenderSel", markup)
+        self.assertIn("v2HealthBtn", markup)
+        self.assertIn("closed_days", markup)
+        self.assertIn("time_slot", markup)
+        self.assertIn("transport_hint", markup)
         self.assertIn("buildRouteFromV2Response", markup)
         self.assertIn("estimateCategoryStayMin", markup)
+        self.assertIn('id="v2ApiKeyInp"', markup)
+        self.assertNotIn('id="v2ApiKeyInp" class="v2-inp" type="password" value=', markup)
         self.assertTrue(callable(render_v2_plan_section))
         mins, lbl = estimate_category_stay_minutes("博物館", "恐竜博物館", "visit")
         self.assertEqual(mins, 90)

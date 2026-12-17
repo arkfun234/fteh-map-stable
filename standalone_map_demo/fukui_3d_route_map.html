@@ -2392,18 +2392,82 @@
         <div class="v2-row-2">
           <div class="v2-row">
             <label class="v2-lbl" for="v2EndpointInp">API ベースURL</label>
-            <input id="v2EndpointInp" class="v2-inp" type="text" value="http://localhost:8000" placeholder="https://api.example.com" />
+            <input id="v2EndpointInp" class="v2-inp" type="text" value="https://fteh-api-v2-test-rtmqkwfoha-an.a.run.app" placeholder="https://fteh-api-v2-test-rtmqkwfoha-an.a.run.app" />
           </div>
           <div class="v2-row">
-            <label class="v2-lbl" for="v2ApiKeyInp">X-API-Key（合言葉）</label>
-            <input id="v2ApiKeyInp" class="v2-inp" type="password" placeholder="任意の X-API-Key" />
+            <label class="v2-lbl" for="v2ApiKeyInp">X-API-Key（map専用・保存されません）</label>
+            <input id="v2ApiKeyInp" class="v2-inp" type="password" autocomplete="off" placeholder="担当教員から受領した合言葉を貼付" />
+          </div>
+        </div>
+        <div class="v2-row-2" style="grid-template-columns:repeat(5, minmax(0, 1fr));gap:6px;">
+          <div class="v2-row">
+            <label class="v2-lbl" for="v2GenderSel">性別</label>
+            <select id="v2GenderSel" class="v2-inp">
+              <option value="女" selected>女</option>
+              <option value="男">男</option>
+              <option value="その他">その他</option>
+              <option value="無回答">無回答</option>
+            </select>
+          </div>
+          <div class="v2-row">
+            <label class="v2-lbl" for="v2AgeSel">年代</label>
+            <select id="v2AgeSel" class="v2-inp">
+              <option value="10歳未満">10歳未満</option>
+              <option value="10代">10代</option>
+              <option value="20代" selected>20代</option>
+              <option value="30代">30代</option>
+              <option value="40代">40代</option>
+              <option value="50代">50代</option>
+              <option value="60代">60代</option>
+              <option value="70代">70代</option>
+              <option value="80歳以上">80歳以上</option>
+            </select>
+          </div>
+          <div class="v2-row">
+            <label class="v2-lbl" for="v2PrefSel">居住地</label>
+            <select id="v2PrefSel" class="v2-inp">
+              <option value="関東" selected>関東</option>
+              <option value="関西">関西</option>
+              <option value="中部">中部</option>
+              <option value="福井県">福井県</option>
+              <option value="石川県">石川県</option>
+              <option value="富山県">富山県</option>
+              <option value="その他北陸">その他北陸</option>
+              <option value="その他">その他</option>
+            </select>
+          </div>
+          <div class="v2-row">
+            <label class="v2-lbl" for="v2CompSel">同行者</label>
+            <select id="v2CompSel" class="v2-inp">
+              <option value="友人" selected>友人</option>
+              <option value="自分ひとり">自分ひとり</option>
+              <option value="恋人">恋人</option>
+              <option value="夫婦2人">夫婦2人</option>
+              <option value="小学生以下連れの家族">小学生以下家族</option>
+              <option value="中学生以上連れの家族">中学生以上家族</option>
+              <option value="親">親</option>
+              <option value="その他家族">その他家族</option>
+              <option value="学校関係（修学旅行・社会科見学等）">学校関係</option>
+              <option value="職場の同僚">職場の同僚</option>
+            </select>
+          </div>
+          <div class="v2-row">
+            <label class="v2-lbl" for="v2MonthSel">旅行月</label>
+            <select id="v2MonthSel" class="v2-inp">
+              <option value="未定" selected>未定</option>
+              <option value="1月">1月</option><option value="2月">2月</option><option value="3月">3月</option>
+              <option value="4月">4月</option><option value="5月">5月</option><option value="6月">6月</option>
+              <option value="7月">7月</option><option value="8月">8月</option><option value="9月">9月</option>
+              <option value="10月">10月</option><option value="11月">11月</option><option value="12月">12月</option>
+            </select>
           </div>
         </div>
         <div class="v2-row">
-          <label class="v2-lbl" for="v2PromptInp">旅行要望（travel_request）</label>
-          <textarea id="v2PromptInp" class="v2-ta" placeholder="例: 福井駅発で1泊2日、恐竜博物館と東尋坊を公共交通で巡りたい">福井駅発で1泊2日、恐竜博物館と東尋坊・あわら温泉を巡りたい</textarea>
+          <label class="v2-lbl" for="v2PromptInp">旅行要望（travel_request · 1〜200字 · 開発中は persist=false で送信）</label>
+          <textarea id="v2PromptInp" class="v2-ta" maxlength="200" placeholder="例: 福井駅発で1泊2日、恐竜博物館と東尋坊を公共交通で巡りたい">福井駅発で1泊2日、恐竜博物館と東尋坊・あわら温泉を公共交通で巡りたい</textarea>
         </div>
         <div class="v2-actions">
+          <button type="button" class="v2-btn" id="v2HealthBtn" title="無料でサーバ疎通確認・起動ウォームアップ">🩺 疎通確認 (/v2/health)</button>
           <button type="button" class="v2-btn primary" id="v2SubmitBtn">⚡ v2 APIで生成して地図に表示</button>
           <button type="button" class="v2-btn" id="v2RetryBtn" style="display:none;">↻ 同じ request_id で再試行</button>
           <button type="button" class="v2-btn" id="v2ToggleJsonBtn">📄 JSON直接読込</button>
@@ -3970,13 +4034,17 @@
         const category = spMeta.category || d.category || (dKindRaw === 'area' ? 'エリア' : '');
         const stayMin = estimateCategoryStayMin(category, dName, stopKind);
 
+        const slotLabels = { morning: '午前', noon: '昼', afternoon: '午後', evening: '夕方' };
+        const rawSlot = d.time_slot || spMeta.time_slot || d.period || d.time_hint || d.time_period || spMeta.period || spMeta.time_hint;
+        const resolvedSlotText = slotLabels[String(rawSlot || '').toLowerCase()] || rawSlot || '';
+
         const prevEnd = cursorEndByDay.has(dayNum) ? cursorEndByDay.get(dayNum) : null;
-        const arrMin = _v2TimeHintToMin(d.period || d.time_hint || d.time_period || spMeta.period || spMeta.time_hint, prevEnd != null ? prevEnd + 20 : null, dayNum);
+        const arrMin = _v2TimeHintToMin(resolvedSlotText, prevEnd != null ? prevEnd + 20 : null, dayNum);
         const depMin = stopKind === 'transport' ? arrMin : (arrMin + stayMin);
         cursorEndByDay.set(dayNum, depMin);
 
         const openHrs = spMeta.opening_hours || d.opening_hours || '';
-        const closedStr = spMeta.closed || spMeta.regular_holiday || d.closed || '';
+        const closedStr = spMeta.closed_days || spMeta.closed || spMeta.regular_holiday || d.closed_days || d.closed || '';
         const sidRaw = sidLookup || (spMeta.id != null ? String(spMeta.id) : (spMeta.spot_id != null ? String(spMeta.spot_id) : ''));
         const sidFmt = sidRaw ? (sidRaw.startsWith('detail_') ? sidRaw : `detail_${sidRaw}`) : null;
         const spImgs = Array.isArray(spMeta.images) ? spMeta.images.map(im => im && im.url).filter(Boolean) : [];
@@ -4012,7 +4080,7 @@
         day: dNum,
         stops: dayBuckets.get(dNum),
       }));
-      const explicitV2Mode = String(v2.transport_mode || (v2.meta && v2.meta.transport_mode) || '').toLowerCase();
+      const explicitV2Mode = String(v2.transport_hint || v2.transport_mode || (v2.meta && v2.meta.transport_mode) || '').toLowerCase();
       let defProf = 'transit';
       if (['car', 'driving', 'drive', '自家用車', 'レンタカー'].includes(explicitV2Mode)) {
         defProf = 'car';
@@ -7842,17 +7910,21 @@
           setWaitState('⚠️ API URL と旅行要望を入力してください', '', '', true);
           return;
         }
+        if (!apiKey && base.includes('.run.app')) {
+          setWaitState('⚠️ X-API-Key（合言葉）が未入力です', '公開環境（Cloud Run）の呼び出しには map 専用の合言葉が必要です。ソースコードには保存されず、送信ヘッダのみに使用されます。', '', true);
+          return;
+        }
         v2Busy = true;
         btnSubmit.disabled = true;
         btnRetry.style.display = 'none';
-        const reqId = reuseRequestId || makeUuid();
+        const reqId = reuseRequestId || ('map-' + makeUuid());
         activeReqId = reqId;
         const startedAt = Date.now();
         stopV2Timer();
         const updateTimerMsg = (prefix = '⏳ 共通API v2 でプランを生成中です…') => {
           const sec = Math.floor((Date.now() - startedAt) / 1000);
-          let sub = '通常の生成時間は30秒前後です（二重送信防止のためボタンをロック中）。';
-          if (sec >= 45) sub = '混雑中または詳細検索のため時間がかかっています。150秒までこのまま待機します…';
+          let sub = '通常の生成時間は30〜40秒前後です（二重送信防止のためボタンをロック中 / persist=false）。';
+          if (sec >= 45) sub = '混雑中またはコールドスタートのため時間がかかっています。150秒までこのまま待機します…';
           else if (sec >= 20) sub = '引き続き福井県内の候補スポットと宿泊施設を選定しています…（もう少々お待ちください）';
           setWaitState(`${prefix}（経過 ${sec}秒）`, sub, reqId, false);
         };
@@ -7862,37 +7934,46 @@
         const headers = { 'Content-Type': 'application/json' };
         if (apiKey) headers['X-API-Key'] = apiKey;
 
+        const reqPayload = {
+          client: 'map',
+          gender: document.getElementById('v2GenderSel') ? document.getElementById('v2GenderSel').value : '女',
+          age_group: document.getElementById('v2AgeSel') ? document.getElementById('v2AgeSel').value : '20代',
+          prefecture: document.getElementById('v2PrefSel') ? document.getElementById('v2PrefSel').value : '関東',
+          companions: document.getElementById('v2CompSel') ? document.getElementById('v2CompSel').value : '友人',
+          travel_month: document.getElementById('v2MonthSel') ? document.getElementById('v2MonthSel').value : '未定',
+          travel_request: travelReq,
+          persist: false,
+          request_id: reqId,
+        };
+
         try {
           let attempts = 0;
-          while (attempts < 5) {
+          while (attempts < 6) {
             attempts += 1;
             const ctrl = new AbortController();
-            const toId = setTimeout(() => ctrl.abort(), 150000); // >= 120s spec (§10.3)
+            const toId = setTimeout(() => ctrl.abort(), 150000); // >= 120s spec (§10.3 / Quickstart §6)
             let resp;
             try {
               resp = await fetch(`${base}/v2/plan`, {
                 method: 'POST',
                 headers,
-                body: JSON.stringify({
-                  request_id: reqId,
-                  client: 'map',
-                  travel_request: travelReq,
-                  persist: false,
-                }),
+                body: JSON.stringify(reqPayload),
                 signal: ctrl.signal,
               });
             } finally {
               clearTimeout(toId);
             }
 
-            if (resp.status === 409) {
+            if (resp.status === 409 || resp.status === 429 || resp.status === 502) {
               let errBody = {};
               try { errBody = await resp.json(); } catch (_) {}
-              const waitSec = Math.max(1, Math.min(20, Number(errBody.retry_after_sec || 3)));
+              const detailObj = (errBody && typeof errBody.detail === 'object') ? errBody.detail : {};
+              const retryHint = Number(detailObj.retry_after_sec != null ? detailObj.retry_after_sec : errBody.retry_after_sec);
+              const waitSec = Math.max(1, Math.min(20, Number.isFinite(retryHint) && retryHint > 0 ? retryHint : 10));
               stopV2Timer();
               setWaitState(
-                `⏳ 409 生成処理中：同一 request_id のまま ${waitSec}秒後に自動再試行します（試行 ${attempts}/5）`,
-                errBody.detail || 'サーバー側で同じリクエストを処理中です。新しい request_id は発行しません。',
+                `⏳ HTTP ${resp.status}：同一 request_id のまま ${waitSec}秒後に自動再試行します（試行 ${attempts}/6）`,
+                detailObj.message || (typeof errBody.detail === 'string' ? errBody.detail : '') || '混雑または生成処理中のため、新しい request_id を発行せずに待機・再取得します。',
                 reqId,
                 false
               );
@@ -7903,7 +7984,7 @@
 
             if (!resp.ok) {
               const errTxt = await resp.text().catch(() => '');
-              throw new Error(`HTTP ${resp.status} ${errTxt.slice(0, 140)}`);
+              throw new Error(`HTTP ${resp.status} ${errTxt.slice(0, 180)}`);
             }
 
             const payload = await resp.json();
@@ -7912,7 +7993,7 @@
             bd.classList.remove('open');
             return;
           }
-          throw new Error('409 再試行の上限に達しました。同じ request_id で手動再試行できます。');
+          throw new Error('再試行の上限に達しました。同じ request_id で手動再試行できます。');
         } catch (err) {
           stopV2Timer();
           setWaitState(
@@ -7927,6 +8008,43 @@
           v2Busy = false;
           btnSubmit.disabled = false;
         }
+      }
+
+      const btnHealth = document.getElementById('v2HealthBtn');
+      if (btnHealth) {
+        btnHealth.onclick = async () => {
+          const base = String(document.getElementById('v2EndpointInp').value || '').trim().replace(/\/+$/, '');
+          if (!base) {
+            setWaitState('⚠️ API URL を入力してください', '', '', true);
+            return;
+          }
+          btnHealth.disabled = true;
+          setWaitState('🩺 /v2/health 疎通確認中…（無料・費用はかかりません）', 'コールドスタート時は数秒かかる場合があります。', '', false);
+          try {
+            const ctrl = new AbortController();
+            const tid = setTimeout(() => ctrl.abort(), 20000);
+            let res;
+            try {
+              res = await fetch(`${base}/v2/health`, { method: 'GET', signal: ctrl.signal });
+            } finally {
+              clearTimeout(tid);
+            }
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const h = await res.json();
+            const spotsCnt = h.data && h.data.spots != null ? h.data.spots : '?';
+            const geoCnt = h.data && h.data.spots_with_geo != null ? h.data.spots_with_geo : '?';
+            setWaitState(
+              `✅ 接続OK（v${h.api_version || '2.0'} · status: ${h.status || 'ok'}）`,
+              `収録データ: スポット ${spotsCnt}件（座標あり ${geoCnt}件） ／ v1 /recommend: ${h.v1_recommend_enabled ? '有効' : '無効'}`,
+              '',
+              false
+            );
+          } catch (err) {
+            setWaitState(`⚠️ /v2/health 接続エラー: ${err && err.message ? err.message : String(err)}`, 'URLやネットワーク接続を確認してください。', '', true);
+          } finally {
+            btnHealth.disabled = false;
+          }
+        };
       }
 
       btnOpen.onclick = () => bd.classList.add('open');
