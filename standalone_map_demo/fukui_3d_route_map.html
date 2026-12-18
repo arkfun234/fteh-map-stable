@@ -2711,7 +2711,6 @@
           <button type="button" class="act-pill add" id="actAddBtn">＋ 追加</button>
           <button type="button" class="act-pill opt" id="actOptBtn" title="移動距離が最短になるよう自動並べ替え">🧭 最適化</button>
           <button type="button" class="act-pill maps" id="actMapsBtn" title="現在の全ルートをGoogleマップで開く">🗺️ ナビ</button>
-          <button type="button" class="act-pill v2" id="actV2Btn" title="FTEH 共通API v2 (/v2/plan) を呼び出して地図表示">⚡ v2生成</button>
           <button type="button" class="act-pill reset" id="actResetBtn" style="display:none;" title="元の行程に戻す">↺ 戻す</button>
         </div>
         <div class="guide-strip">
@@ -2730,6 +2729,10 @@
             </div>
           </div>
           <div class="voice-sub-txt" id="voiceSubText"></div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <select id="voicePickerSel" aria-label="音声話者" style="flex:1;min-width:140px;max-width:100%;font-size:9.5px;padding:3px 6px;border-radius:6px;border:1px solid rgba(109,40,217,0.22);background:#fff;color:var(--text-1);outline:none;"></select>
+          </div>
+          <div id="voiceQualityTip" style="display:none;font-size:9.5px;line-height:1.4;color:#6d28d9;background:rgba(255,255,255,0.85);padding:4px 6px;border-radius:6px;border:1px dashed rgba(109,40,217,0.28);"></div>
           <label style="display:inline-flex;align-items:center;gap:4px;font-size:9.5px;color:var(--text-3);cursor:pointer;">
             <input type="checkbox" id="voiceIncLodgingChk" /> <span id="voiceIncLodgingLbl">宿泊施設の案内も読み上げる</span>
           </label>
@@ -3935,7 +3938,13 @@
             ? `${s.arrival}〜${s.departure}`
             : (s.arrival ? `${s.arrival}` : '時刻目安');
 
-          const { openRule, winterClose } = parseHoursRuleFromCache(s);
+          const parsedHours = parseHoursRuleFromCache(s);
+          const openRule = (parsedHours.openRule && parsedHours.openRule.type === 'unverified' && richMeta && richMeta.openRule)
+            ? richMeta.openRule
+            : parsedHours.openRule;
+          const winterClose = parsedHours.winterClose != null
+            ? parsedHours.winterClose
+            : (richMeta && richMeta.winterClose != null ? richMeta.winterClose : null);
           const indoor = inferSpotIndoor(s.name, s.category, s.kind);
           const shortNm = (s.name || '').replace(/^(?:大本山|福井県立|えちぜん鉄道|宿泊施設周辺（|）)/g, '').slice(0, 10) || s.name;
           const hoursDisplay = s.hours_text || (richMeta && richMeta.hours && richMeta.hours.ja) || (s.kind === 'transport' ? '始発〜終電（ダイヤ要確認）' : '営業時間・詳細は公式サイト要確認');
@@ -3948,9 +3957,18 @@
           const areaDesc = resolvedGeo.anchorDesc || '';
           const richDescJa = richMeta && richMeta.desc && richMeta.desc.ja ? richMeta.desc.ja : '';
           const richDescZh = richMeta && richMeta.desc && richMeta.desc.zh ? richMeta.desc.zh : '';
-          const offDescJa = s.official_description || richDescJa || areaDesc || idxDesc;
+          const rawOffJa = String(s.official_description || '').trim();
+          // Prefer rich curated / full official descriptions over short 1-phrase API stubs (e.g. "福井県の代表的な温泉街。")
+          let offDescJa = rawOffJa;
+          if (richDescJa && (!rawOffJa || (rawOffJa.length < 36 && richDescJa.length > rawOffJa.length))) {
+            offDescJa = richDescJa;
+          } else if (!rawOffJa || (rawOffJa.length < 28 && idxDesc && idxDesc.length > rawOffJa.length + 12)) {
+            offDescJa = idxDesc || richDescJa || areaDesc || rawOffJa;
+          } else if (!offDescJa) {
+            offDescJa = richDescJa || areaDesc || idxDesc;
+          }
           const descPartsJa = [];
-          if (s.reason && s.reason !== offDescJa) descPartsJa.push(s.reason);
+          if (s.reason && s.reason !== offDescJa && !offDescJa.includes(s.reason)) descPartsJa.push(s.reason);
           if (offDescJa) descPartsJa.push(offDescJa);
           const descJa = descPartsJa.join(' ') || `${s.area || '福井'}エリアの立ち寄り地点です。`;
           const descZh = (richDescZh && s.reason && s.reason !== richDescZh)
@@ -4319,8 +4337,19 @@
       builtRoute.v2PlanPlain = v2.plan && v2.plan.plain_text ? String(v2.plan.plain_text) : '';
       builtRoute.v2PlanTitle = v2.plan && v2.plan.title ? String(v2.plan.title) : '';
       builtRoute.v2Segments = Array.isArray(v2.segments) ? v2.segments : [];
-      if (builtRoute.v2PlanTitle) {
-        builtRoute.title = { ja: builtRoute.v2PlanTitle, zh: builtRoute.v2PlanTitle };
+      let derivedTitle = builtRoute.v2PlanTitle;
+      if (!derivedTitle && builtRoute.v2PlanMarkdown) {
+        const hm = builtRoute.v2PlanMarkdown.match(/^\s*#{1,3}\s+(.+)$/m);
+        if (hm && hm[1]) {
+          const cand = hm[1].replace(/[*_`【】]/g, '').trim();
+          if (cand && !/^1日目/.test(cand) && cand.length <= 42) derivedTitle = cand;
+        }
+      }
+      if (!derivedTitle && reqText) {
+        derivedTitle = reqText.length > 26 ? reqText.slice(0, 25) + '…' : reqText;
+      }
+      if (derivedTitle) {
+        builtRoute.title = { ja: derivedTitle, zh: derivedTitle };
       }
       const introSeg = builtRoute.v2Segments.find(sg => sg && ((sg.kind || sg.section) === 'intro') && sg.text);
       if (introSeg) {
@@ -8118,6 +8147,7 @@
     (function initV2ApiClient() {
       const bd = document.getElementById('v2ApiBackdrop');
       const btnOpen = document.getElementById('actV2Btn');
+      const heroV2Cta = document.getElementById('heroV2CtaBtn');
       const btnClose = document.getElementById('v2CloseBtn');
       const btnSubmit = document.getElementById('v2SubmitBtn');
       const btnRetry = document.getElementById('v2RetryBtn');
@@ -8128,7 +8158,7 @@
       const waitMain = document.getElementById('v2WaitMain');
       const waitSub = document.getElementById('v2WaitSub');
       const reqMeta = document.getElementById('v2ReqMeta');
-      if (!bd || !btnOpen) return;
+      if (!bd || (!btnOpen && !heroV2Cta)) return;
 
       let v2Busy = false;
       let activeReqId = null;
@@ -8299,8 +8329,7 @@
         };
       }
 
-      btnOpen.onclick = () => bd.classList.add('open');
-      const heroV2Cta = document.getElementById('heroV2CtaBtn');
+      if (btnOpen) btnOpen.onclick = () => bd.classList.add('open');
       if (heroV2Cta) heroV2Cta.onclick = () => bd.classList.add('open');
       btnClose.onclick = () => { if (!v2Busy) bd.classList.remove('open'); };
       bd.onclick = (e) => { if (e.target === bd && !v2Busy) bd.classList.remove('open'); };
@@ -8341,6 +8370,8 @@
       const btnStop = document.getElementById('voiceStopBtn');
       const chkLodging = document.getElementById('voiceIncLodgingChk');
       const lblLodging = document.getElementById('voiceIncLodgingLbl');
+      const voiceSel = document.getElementById('voicePickerSel');
+      const voiceTip = document.getElementById('voiceQualityTip');
       if (!btnGuide || !drawer || !btnVoice) return;
 
       let guideTab = 'seg';
@@ -8352,6 +8383,7 @@
       let currentVoiceQueue = [];
       let voiceRunId = 0;
       let captionOnlyMode = false;
+      let userSelectedVoiceURI = '';
 
       const slotBadgeMap = {
         morning: { ja: '午前', zh: '上午' },
@@ -8411,7 +8443,7 @@
       }
 
       function findStopForSegment(r, seg) {
-        if (!r || !seg) return null;
+        if (!r || !seg || seg.kind === 'intro') return null;
         if (seg.stopOrder != null) {
           const hit = (r.stops || []).find(st => st.order === seg.stopOrder);
           if (hit) return hit;
@@ -8443,14 +8475,81 @@
         } catch (_) {}
       }
 
-      function pickPreferredVoice() {
-        if (!('speechSynthesis' in window)) return null;
+      function scoreVoice(v) {
+        const nm = String(v && v.name || '');
+        if (/natural/i.test(nm) && /nanami|keita|shiori|mayu|xiaoxiao|yunxi/i.test(nm)) return 100;
+        if (/online.*natural|natural/i.test(nm)) return 95;
+        if (/enhanced|premium|siri/i.test(nm)) return 82;
+        if (/nanami|keita|shiori|mayu|naoki|kyoko|otoya|o-ren|tingting|xiaoxiao/i.test(nm)) return 72;
+        if (/google/i.test(nm)) return 55;
+        if (/haruka|ayumi|ichiro|sayaka|huihui|yaoyao/i.test(nm)) return 20;
+        return 35;
+      }
+
+      function getRankedVoices() {
+        if (!('speechSynthesis' in window)) return [];
         const voices = window.speechSynthesis.getVoices() || [];
         const wantLang = lang === 'zh' ? 'zh' : 'ja';
-        const filtered = voices.filter(v => (v.lang || '').toLowerCase().startsWith(wantLang));
-        if (!filtered.length) return null;
-        const preferred = filtered.find(v => /nanami|google|natural|haruka|kyoko|xiaoxiao/i.test(v.name));
-        return preferred || filtered[0];
+        return voices
+          .filter(v => (v.lang || '').toLowerCase().startsWith(wantLang))
+          .slice()
+          .sort((a, b) => scoreVoice(b) - scoreVoice(a));
+      }
+
+      function populateVoicePicker() {
+        if (!voiceSel) return;
+        const ranked = getRankedVoices();
+        voiceSel.innerHTML = '';
+        if (!ranked.length) {
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = lang === 'zh' ? '字幕导览模式（未检测到语音包）' : '字幕ガイド（音声エンジン未検出）';
+          voiceSel.appendChild(opt);
+          if (voiceTip) voiceTip.style.display = 'none';
+          return;
+        }
+        ranked.forEach((v, i) => {
+          const opt = document.createElement('option');
+          opt.value = v.voiceURI || v.name;
+          const sc = scoreVoice(v);
+          const tag = sc >= 90 ? '★ 自然AI' : (sc >= 70 ? '推奨' : (sc <= 25 ? '標準/機械音' : ''));
+          opt.textContent = `${tag ? '[' + tag + '] ' : ''}${v.name}`;
+          voiceSel.appendChild(opt);
+          if (i === 0 && !userSelectedVoiceURI) opt.selected = true;
+        });
+        if (userSelectedVoiceURI && ranked.some(v => (v.voiceURI || v.name) === userSelectedVoiceURI)) {
+          voiceSel.value = userSelectedVoiceURI;
+        }
+        const bestScore = scoreVoice(ranked[0]);
+        if (voiceTip) {
+          if (bestScore < 90) {
+            voiceTip.style.display = 'block';
+            voiceTip.textContent = lang === 'zh'
+              ? '💡 提示：用 Microsoft Edge 打开本页面可免费使用更自然的神经 AI 日语人声（Nanami Natural）。'
+              : '💡 ヒント：Microsoft Edge で開くと、より自然な無料AI音声（Nanami Natural）で聴けます。';
+          } else {
+            voiceTip.style.display = 'none';
+          }
+        }
+      }
+
+      function pickPreferredVoice() {
+        const ranked = getRankedVoices();
+        if (!ranked.length) return null;
+        if (userSelectedVoiceURI) {
+          const picked = ranked.find(v => (v.voiceURI || v.name) === userSelectedVoiceURI);
+          if (picked) return picked;
+        }
+        return ranked[0];
+      }
+
+      function cleanTextForSpeech(txt) {
+        return String(txt || '')
+          .replace(/https?:\/\/\S+/g, '')
+          .replace(/[\uD800-\uDFFF]/g, '')
+          .replace(/[【】「」『』※★☆⚡✨]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
       }
 
       function clearFallbackTimer() {
@@ -8533,9 +8632,11 @@
         const hasSynth = ('speechSynthesis' in window) && (typeof SpeechSynthesisUtterance === 'function');
         if (hasSynth && !captionOnlyMode) {
           try {
-            const utt = new SpeechSynthesisUtterance(seg.text);
+            populateVoicePicker();
+            const utt = new SpeechSynthesisUtterance(cleanTextForSpeech(seg.text));
             utt.lang = lang === 'zh' ? 'zh-CN' : 'ja-JP';
             utt.rate = voiceRate;
+            utt.pitch = 1.0;
             const v = pickPreferredVoice();
             if (v) utt.voice = v;
             const startedAt = Date.now();
@@ -8645,9 +8746,17 @@
           if (isVoicePlaying) speakSegmentAt(0);
         };
       }
-      if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
-        window.speechSynthesis.onvoiceschanged = () => {};
+      if (voiceSel) {
+        voiceSel.onchange = () => {
+          userSelectedVoiceURI = voiceSel.value || '';
+          captionOnlyMode = false;
+          if (isVoicePlaying && !isVoicePaused) speakSegmentAt(voiceIdx);
+        };
       }
+      if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = () => { populateVoicePicker(); };
+      }
+      populateVoicePicker();
       renderGuideDrawer();
     })();
 

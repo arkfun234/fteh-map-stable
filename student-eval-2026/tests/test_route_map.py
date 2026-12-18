@@ -426,7 +426,7 @@ class TestItineraryMapAdapter(unittest.TestCase):
         # Rendered HTML contains v2 client hooks, quickstart profile fields, zero non-BMP chars, and zero hardcoded secrets
         markup = render_route_map_html(plan)
         self.assertEqual([ch for ch in markup if ord(ch) > 0xFFFF], [])
-        self.assertIn("actV2Btn", markup)
+        self.assertNotIn('id="actV2Btn"', markup)
         self.assertIn("v2ApiBackdrop", markup)
         self.assertIn("v2GenderSel", markup)
         self.assertIn("v2HealthBtn", markup)
