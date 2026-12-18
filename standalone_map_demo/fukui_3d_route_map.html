@@ -1940,6 +1940,162 @@
     }
     .v2-req-meta { font-family: ui-monospace, monospace; font-size: 10px; color: var(--text-3); margin-top: 3px; word-break: break-all; }
 
+    /* Map-First Entry CTA & AI Plan Narrative + Free Web Speech Voice Guide */
+    .v2-hero-cta {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin-bottom: 6px;
+      background: linear-gradient(135deg, #6d28d9, #2563eb);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .v2-hero-cta:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .guide-strip {
+      display: flex;
+      gap: 6px;
+      margin-top: 5px;
+    }
+    .guide-pill {
+      flex: 1;
+      height: 27px;
+      border-radius: 9px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface-2);
+      color: var(--text-1);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .guide-pill.active, .guide-pill:hover {
+      border-color: rgba(37, 99, 235, 0.5);
+      background: rgba(37, 99, 235, 0.10);
+      color: #1d4ed8;
+    }
+    body:not(.theme-light) .guide-pill.active, body:not(.theme-light) .guide-pill:hover { color: #93c5fd; }
+    .guide-pill.speaking {
+      border-color: #db2777;
+      background: linear-gradient(135deg, #ec4899, #7c3aed);
+      color: #ffffff !important;
+    }
+    #voiceLiveBar {
+      display: none;
+      margin-top: 6px;
+      padding: 8px 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(124, 58, 237, 0.36);
+      background: rgba(124, 58, 237, 0.08);
+      font-size: 10.5px;
+      flex-direction: column;
+      gap: 5px;
+    }
+    #voiceLiveBar.open { display: flex; }
+    .voice-ctrl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .voice-ctrl-btns { display: inline-flex; align-items: center; gap: 3px; }
+    .v-mini-btn {
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface-solid);
+      color: var(--text-1);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .voice-sub-txt {
+      color: var(--text-1);
+      line-height: 1.45;
+      font-weight: 600;
+      max-height: 62px;
+      overflow-y: auto;
+    }
+    #guideDrawer {
+      display: none;
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface-2);
+      padding: 8px;
+      max-height: 230px;
+      overflow-y: auto;
+      font-size: 11px;
+    }
+    #guideDrawer.open { display: block; }
+    .guide-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+    .guide-tab {
+      flex: 1;
+      border: 1px solid var(--hairline);
+      background: var(--surface-solid);
+      color: var(--text-2);
+      border-radius: 7px;
+      padding: 3px 6px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .guide-tab.active {
+      background: #2563eb;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+    .g-seg-item {
+      padding: 6px 7px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      background: var(--surface-solid);
+      margin-bottom: 5px;
+      cursor: pointer;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .g-seg-item:hover { border-color: rgba(37, 99, 235, 0.45); }
+    .g-seg-item.speaking {
+      border-color: #7c3aed;
+      background: rgba(124, 58, 237, 0.10);
+    }
+    .g-seg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--text-3);
+      margin-bottom: 2px;
+    }
+    .g-seg-txt { color: var(--text-1); line-height: 1.45; }
+    .g-full-md {
+      white-space: pre-wrap;
+      line-height: 1.55;
+      color: var(--text-1);
+      font-size: 10.5px;
+      word-break: break-word;
+    }
+
     /* Printable Editorial Guidebook Modal (#shioriBackdrop) */
     #shioriBackdrop {
       position: fixed;
@@ -2537,6 +2693,7 @@
       </div>
 
       <div class="card-toolbar">
+        <button type="button" class="v2-hero-cta" id="heroV2CtaBtn" title="条件を入力して FTEH 共通API v2 で自分専用ルートを地図に表示">✨ <span id="heroV2CtaTxt">条件を入力してAI地図プランを作成（v2）</span></button>
         <div class="route-seg" id="routeSeg"></div>
         <div class="day-pills" id="dayPills"></div>
         <div class="mode-weather-row">
@@ -2556,6 +2713,34 @@
           <button type="button" class="act-pill maps" id="actMapsBtn" title="現在の全ルートをGoogleマップで開く">🗺️ ナビ</button>
           <button type="button" class="act-pill v2" id="actV2Btn" title="FTEH 共通API v2 (/v2/plan) を呼び出して地図表示">⚡ v2生成</button>
           <button type="button" class="act-pill reset" id="actResetBtn" style="display:none;" title="元の行程に戻す">↺ 戻す</button>
+        </div>
+        <div class="guide-strip">
+          <button type="button" class="guide-pill" id="guideToggleBtn" title="AIが生成したプラン全体の解説文（セグメント・全文）を表示">📖 <span id="guideToggleTxt">AIプラン解説</span></button>
+          <button type="button" class="guide-pill" id="voicePlayBtn" title="ブラウザ標準の無料音声合成（Web Speech API）で地図連動ガイド再生">🔊 <span id="voicePlayTxt">音声ガイド</span></button>
+        </div>
+        <div id="voiceLiveBar" aria-live="polite">
+          <div class="voice-ctrl-row">
+            <span id="voiceProgressLbl" style="font-weight:800;color:#6d28d9;">🔊 1 / 1</span>
+            <div class="voice-ctrl-btns">
+              <button type="button" class="v-mini-btn" id="voicePrevBtn" title="前の段落">⏮</button>
+              <button type="button" class="v-mini-btn" id="voicePauseBtn" title="一時停止 / 再開">⏸</button>
+              <button type="button" class="v-mini-btn" id="voiceNextBtn" title="次の段落">⏭</button>
+              <button type="button" class="v-mini-btn" id="voiceRateBtn" title="読み上げ速度">1.0x</button>
+              <button type="button" class="v-mini-btn" id="voiceStopBtn" title="停止">⏹</button>
+            </div>
+          </div>
+          <div class="voice-sub-txt" id="voiceSubText"></div>
+          <label style="display:inline-flex;align-items:center;gap:4px;font-size:9.5px;color:var(--text-3);cursor:pointer;">
+            <input type="checkbox" id="voiceIncLodgingChk" /> <span id="voiceIncLodgingLbl">宿泊施設の案内も読み上げる</span>
+          </label>
+        </div>
+        <div id="guideDrawer">
+          <div class="guide-tabs">
+            <button type="button" class="guide-tab active" id="guideTabSeg">🗺️ 行程セグメント</button>
+            <button type="button" class="guide-tab" id="guideTabFull">📄 AI全文</button>
+          </div>
+          <div id="guideSegList"></div>
+          <div id="guideFullText" class="g-full-md" style="display:none;"></div>
         </div>
         <div id="feasSummary" class="feas-summary ok" title="クリックで出発時刻・曜日シミュレーションを開閉"></div>
         <div id="simDrawer">
@@ -4130,12 +4315,27 @@
         lodging_options: hotelCandidates,
       };
       const builtRoute = buildRouteFromFtehPlan(adapted);
+      builtRoute.v2PlanMarkdown = v2.plan && v2.plan.markdown ? String(v2.plan.markdown) : '';
+      builtRoute.v2PlanPlain = v2.plan && v2.plan.plain_text ? String(v2.plan.plain_text) : '';
+      builtRoute.v2PlanTitle = v2.plan && v2.plan.title ? String(v2.plan.title) : '';
+      builtRoute.v2Segments = Array.isArray(v2.segments) ? v2.segments : [];
+      if (builtRoute.v2PlanTitle) {
+        builtRoute.title = { ja: builtRoute.v2PlanTitle, zh: builtRoute.v2PlanTitle };
+      }
+      const introSeg = builtRoute.v2Segments.find(sg => sg && ((sg.kind || sg.section) === 'intro') && sg.text);
+      if (introSeg) {
+        const cleanIntro = String(introSeg.text).trim();
+        const shortIntro = cleanIntro.length > 64 ? cleanIntro.slice(0, 63) + '…' : cleanIntro;
+        builtRoute.subtitle = { ja: shortIntro, zh: shortIntro };
+      }
       ROUTES.ft_plan = builtRoute;
       currentRouteId = 'ft_plan';
       activeDay = 'all';
       _startedOsrm = false;
       stopPlayback();
+      if (typeof window.__ftehStopVoiceGuide === 'function') window.__ftehStopVoiceGuide();
       refreshAll(true);
+      if (typeof window.__ftehRenderGuideDrawer === 'function') window.__ftehRenderGuideDrawer();
       hydrateExternalLegsOsrm();
       showCopyToast(t('v2LoadedToast', builtRoute.stops.length));
       return builtRoute;
@@ -5901,6 +6101,14 @@
       document.getElementById('actMapsBtn').textContent = t('actMaps');
       const actV2El = document.getElementById('actV2Btn');
       if (actV2El) actV2El.textContent = t('actV2');
+      const ctaTxtEl = document.getElementById('heroV2CtaTxt');
+      if (ctaTxtEl) {
+        const isV2Active = currentRouteId === 'ft_plan' && Boolean(r.v2Segments || r.v2PlanMarkdown);
+        ctaTxtEl.textContent = lang === 'zh'
+          ? (isV2Active ? '换个条件重新生成 AI 旅游地图（v2）' : '输入条件生成专属 AI 旅游地图（v2）')
+          : (isV2Active ? '別の条件でAI地図プランを再生成（v2）' : '条件を入力してAI地図プランを作成（v2）');
+      }
+      if (typeof window.__ftehRenderGuideDrawer === 'function') window.__ftehRenderGuideDrawer();
       const actRst = document.getElementById('actResetBtn');
       actRst.textContent = t('actReset');
       actRst.style.display = hasCustomizations() ? 'inline-flex' : 'none';
@@ -8092,6 +8300,8 @@
       }
 
       btnOpen.onclick = () => bd.classList.add('open');
+      const heroV2Cta = document.getElementById('heroV2CtaBtn');
+      if (heroV2Cta) heroV2Cta.onclick = () => bd.classList.add('open');
       btnClose.onclick = () => { if (!v2Busy) bd.classList.remove('open'); };
       bd.onclick = (e) => { if (e.target === bd && !v2Busy) bd.classList.remove('open'); };
       btnSubmit.onclick = () => executeV2PlanRequest(null);
@@ -8108,6 +8318,337 @@
           setWaitState(`⚠️ JSON 解析エラー: ${err.message}`, '', '', true);
         }
       };
+    })();
+
+    // AI Plan Narrative Drawer + Free Browser Web Speech API Voice Guide (synced with 3D map camera!)
+    (function initPlanGuideAndVoice() {
+      const btnGuide = document.getElementById('guideToggleBtn');
+      const btnGuideTxt = document.getElementById('guideToggleTxt');
+      const drawer = document.getElementById('guideDrawer');
+      const tabSeg = document.getElementById('guideTabSeg');
+      const tabFull = document.getElementById('guideTabFull');
+      const segListEl = document.getElementById('guideSegList');
+      const fullTextEl = document.getElementById('guideFullText');
+      const btnVoice = document.getElementById('voicePlayBtn');
+      const btnVoiceTxt = document.getElementById('voicePlayTxt');
+      const liveBar = document.getElementById('voiceLiveBar');
+      const progLbl = document.getElementById('voiceProgressLbl');
+      const subTxt = document.getElementById('voiceSubText');
+      const btnPrev = document.getElementById('voicePrevBtn');
+      const btnPause = document.getElementById('voicePauseBtn');
+      const btnNext = document.getElementById('voiceNextBtn');
+      const btnRate = document.getElementById('voiceRateBtn');
+      const btnStop = document.getElementById('voiceStopBtn');
+      const chkLodging = document.getElementById('voiceIncLodgingChk');
+      const lblLodging = document.getElementById('voiceIncLodgingLbl');
+      if (!btnGuide || !drawer || !btnVoice) return;
+
+      let guideTab = 'seg';
+      let isVoicePlaying = false;
+      let isVoicePaused = false;
+      let voiceIdx = 0;
+      let voiceRate = 1.0;
+      let fallbackTimer = null;
+      let currentVoiceQueue = [];
+      let voiceRunId = 0;
+      let captionOnlyMode = false;
+
+      const slotBadgeMap = {
+        morning: { ja: '午前', zh: '上午' },
+        noon: { ja: '昼', zh: '中午' },
+        afternoon: { ja: '午後', zh: '下午' },
+        evening: { ja: '夕方', zh: '傍晚' },
+      };
+
+      function getNarrativeSegments(r) {
+        const incLodging = Boolean(chkLodging && chkLodging.checked);
+        if (r && Array.isArray(r.v2Segments) && r.v2Segments.length > 0) {
+          return r.v2Segments
+            .filter(sg => {
+              if (!sg || !sg.text) return false;
+              const k = sg.kind || sg.section || 'itinerary';
+              return incLodging || (k !== 'lodging' && k !== 'lodging_heading');
+            })
+            .map((sg, i) => ({
+              idx: i,
+              kind: sg.kind || sg.section || 'itinerary',
+              day: sg.day || null,
+              timeSlot: sg.time_slot || null,
+              text: String(sg.text).trim(),
+              spotIds: Array.isArray(sg.spot_ids) ? sg.spot_ids : [],
+              hotelId: sg.hotel_id || null,
+            }));
+        }
+        // Synthesize clean narrative segments for built-in routes so voice & narrative work immediately offline
+        const out = [];
+        if (r) {
+          out.push({
+            idx: 0,
+            kind: 'intro',
+            day: null,
+            timeSlot: null,
+            text: `${loc(r.title)}。${loc(r.subtitle)}`,
+            spotIds: [],
+          });
+          (r.stops || []).forEach(st => {
+            const parts = [
+              `${st.day ? st.day + '日目、' : ''}${loc(st.name)}。`,
+              loc(st.desc),
+              loc(st.tip),
+            ].filter(Boolean);
+            out.push({
+              idx: out.length,
+              kind: 'itinerary',
+              day: st.day || 1,
+              timeSlot: null,
+              text: parts.join(' '),
+              spotIds: st.spot_id ? [st.spot_id] : [],
+              stopOrder: st.order,
+            });
+          });
+        }
+        return out;
+      }
+
+      function findStopForSegment(r, seg) {
+        if (!r || !seg) return null;
+        if (seg.stopOrder != null) {
+          const hit = (r.stops || []).find(st => st.order === seg.stopOrder);
+          if (hit) return hit;
+        }
+        if (seg.spotIds && seg.spotIds.length > 0) {
+          for (const sid of seg.spotIds) {
+            const hit = (r.stops || []).find(st => st.spot_id === sid);
+            if (hit) return hit;
+          }
+        }
+        for (const st of (r.stops || [])) {
+          const nm = loc(st.name);
+          const snm = loc(st.short);
+          if ((nm && nm.length >= 2 && seg.text.includes(nm)) || (snm && snm.length >= 2 && seg.text.includes(snm))) {
+            return st;
+          }
+        }
+        return null;
+      }
+
+      function focusStopOnMap(st) {
+        if (!st || st.lat == null || st.lng == null) return;
+        try {
+          highlightCardRow(st.order);
+          showHoverCard(st, false, [st.lng, st.lat]);
+          if (mapReady) {
+            map.flyTo({ center: [st.lng, st.lat], zoom: Math.max(map.getZoom(), 11.8), duration: 750 });
+          }
+        } catch (_) {}
+      }
+
+      function pickPreferredVoice() {
+        if (!('speechSynthesis' in window)) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const wantLang = lang === 'zh' ? 'zh' : 'ja';
+        const filtered = voices.filter(v => (v.lang || '').toLowerCase().startsWith(wantLang));
+        if (!filtered.length) return null;
+        const preferred = filtered.find(v => /nanami|google|natural|haruka|kyoko|xiaoxiao/i.test(v.name));
+        return preferred || filtered[0];
+      }
+
+      function clearFallbackTimer() {
+        if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+      }
+
+      function stopVoiceGuide() {
+        voiceRunId++;
+        isVoicePlaying = false;
+        isVoicePaused = false;
+        clearFallbackTimer();
+        try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (_) {}
+        btnVoice.classList.remove('speaking');
+        liveBar.classList.remove('open');
+        updateVoiceLabels();
+        renderGuideDrawer();
+      }
+      window.__ftehStopVoiceGuide = stopVoiceGuide;
+
+      function formatProgressLabel(seg, isCaption) {
+        const icon = isCaption ? '📝' : '🔊';
+        const suffix = isCaption ? (lang === 'zh' ? ' · 字幕模式' : ' · 字幕ガイド') : '';
+        return `${icon} ${voiceIdx + 1} / ${currentVoiceQueue.length}${seg.day ? ` · DAY ${seg.day}` : ''}${suffix}`;
+      }
+
+      function scheduleCaptionStep(runId, idx, seg) {
+        clearFallbackTimer();
+        const ms = Math.max(4500, Math.min(9500, Math.round((String(seg.text || '').length * 140) / voiceRate)));
+        fallbackTimer = setTimeout(() => {
+          if (runId !== voiceRunId || !isVoicePlaying || isVoicePaused || voiceIdx !== idx) return;
+          speakSegmentAt(idx + 1);
+        }, ms);
+      }
+
+      function updateVoiceLabels() {
+        if (btnGuideTxt) btnGuideTxt.textContent = lang === 'zh' ? 'AI 行程解说' : 'AIプラン解説';
+        if (btnVoiceTxt) {
+          btnVoiceTxt.textContent = isVoicePlaying
+            ? (lang === 'zh' ? '停止播报' : '音声停止')
+            : (lang === 'zh' ? '语音导览' : '音声ガイド');
+        }
+        if (tabSeg) tabSeg.textContent = lang === 'zh' ? '🗺️ 分段解说' : '🗺️ 行程セグメント';
+        if (tabFull) tabFull.textContent = lang === 'zh' ? '📄 AI 全文' : '📄 AI全文';
+        if (lblLodging) lblLodging.textContent = lang === 'zh' ? '同时朗读住宿候选介绍' : '宿泊施設の案内も読み上げる';
+        if (btnPause) btnPause.textContent = isVoicePaused ? '▶' : '⏸';
+        if (btnRate) btnRate.textContent = `${voiceRate.toFixed(1)}x`;
+      }
+
+      function speakSegmentAt(idx) {
+        const r = getRoute();
+        currentVoiceQueue = getNarrativeSegments(r);
+        if (!currentVoiceQueue.length) {
+          stopVoiceGuide();
+          return;
+        }
+        if (idx < 0) idx = 0;
+        if (idx >= currentVoiceQueue.length) {
+          stopVoiceGuide();
+          showCopyToast(lang === 'zh' ? '🔊 行程语音导览已播报完毕' : '🔊 プランの音声ガイドが完了しました');
+          return;
+        }
+        const runId = ++voiceRunId;
+        voiceIdx = idx;
+        isVoicePlaying = true;
+        isVoicePaused = false;
+        clearFallbackTimer();
+        try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (_) {}
+
+        const seg = currentVoiceQueue[voiceIdx];
+        btnVoice.classList.add('speaking');
+        liveBar.classList.add('open');
+        progLbl.textContent = formatProgressLabel(seg, captionOnlyMode);
+        subTxt.textContent = seg.text;
+        updateVoiceLabels();
+        renderGuideDrawer();
+
+        const targetStop = findStopForSegment(r, seg);
+        if (targetStop) focusStopOnMap(targetStop);
+
+        const hasSynth = ('speechSynthesis' in window) && (typeof SpeechSynthesisUtterance === 'function');
+        if (hasSynth && !captionOnlyMode) {
+          try {
+            const utt = new SpeechSynthesisUtterance(seg.text);
+            utt.lang = lang === 'zh' ? 'zh-CN' : 'ja-JP';
+            utt.rate = voiceRate;
+            const v = pickPreferredVoice();
+            if (v) utt.voice = v;
+            const startedAt = Date.now();
+            utt.onend = () => {
+              if (runId !== voiceRunId || !isVoicePlaying || isVoicePaused || voiceIdx !== idx) return;
+              // Guard against headless/no-TTS browsers that fire onend synchronously without speaking
+              if (Date.now() - startedAt < 350 && seg.text.length >= 6) {
+                captionOnlyMode = true;
+                progLbl.textContent = formatProgressLabel(seg, true);
+                scheduleCaptionStep(runId, idx, seg);
+                return;
+              }
+              speakSegmentAt(idx + 1);
+            };
+            utt.onerror = (ev) => {
+              if (runId !== voiceRunId || !isVoicePlaying || isVoicePaused || voiceIdx !== idx) return;
+              if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
+              // Seamless visual caption fallback when OS/browser TTS engine is unavailable
+              captionOnlyMode = true;
+              progLbl.textContent = formatProgressLabel(seg, true);
+              scheduleCaptionStep(runId, idx, seg);
+            };
+            window.speechSynthesis.speak(utt);
+            return;
+          } catch (_) {
+            captionOnlyMode = true;
+          }
+        }
+        progLbl.textContent = formatProgressLabel(seg, true);
+        scheduleCaptionStep(runId, idx, seg);
+      }
+
+      function renderGuideDrawer() {
+        const r = getRoute();
+        updateVoiceLabels();
+        const segs = getNarrativeSegments(r);
+        tabSeg.classList.toggle('active', guideTab === 'seg');
+        tabFull.classList.toggle('active', guideTab === 'full');
+        segListEl.style.display = guideTab === 'seg' ? 'block' : 'none';
+        fullTextEl.style.display = guideTab === 'full' ? 'block' : 'none';
+
+        segListEl.innerHTML = '';
+        segs.forEach((sg, i) => {
+          const item = document.createElement('div');
+          item.className = `g-seg-item ${isVoicePlaying && voiceIdx === i ? 'speaking' : ''}`;
+          const stMatch = findStopForSegment(r, sg);
+          const slotLbl = sg.timeSlot && slotBadgeMap[sg.timeSlot] ? slotBadgeMap[sg.timeSlot][lang === 'zh' ? 'zh' : 'ja'] : '';
+          const metaLeft = [
+            sg.kind === 'intro' ? (lang === 'zh' ? '总览' : '概要') : (sg.day ? `DAY ${sg.day}` : ''),
+            slotLbl,
+            stMatch ? `📍 ${loc(stMatch.short || stMatch.name)}` : '',
+          ].filter(Boolean).join(' · ') || `#${i + 1}`;
+          item.innerHTML = `<div class="g-seg-meta"><span>${metaLeft}</span><span>🔊 ${lang === 'zh' ? '从这里听' : 'ここから再生'}</span></div><div class="g-seg-txt"></div>`;
+          item.querySelector('.g-seg-txt').textContent = sg.text;
+          item.onclick = () => {
+            if (stMatch) focusStopOnMap(stMatch);
+            speakSegmentAt(i);
+          };
+          segListEl.appendChild(item);
+        });
+
+        if (r && r.v2PlanMarkdown) {
+          fullTextEl.textContent = r.v2PlanMarkdown;
+        } else {
+          fullTextEl.textContent = segs.map(s => s.text).join('\n\n');
+        }
+      }
+      window.__ftehRenderGuideDrawer = renderGuideDrawer;
+
+      btnGuide.onclick = () => {
+        const open = drawer.classList.toggle('open');
+        btnGuide.classList.toggle('active', open);
+        if (open) renderGuideDrawer();
+      };
+      tabSeg.onclick = () => { guideTab = 'seg'; renderGuideDrawer(); };
+      tabFull.onclick = () => { guideTab = 'full'; renderGuideDrawer(); };
+      btnVoice.onclick = () => {
+        if (isVoicePlaying) stopVoiceGuide();
+        else speakSegmentAt(0);
+      };
+      btnPrev.onclick = () => speakSegmentAt(Math.max(0, voiceIdx - 1));
+      btnNext.onclick = () => speakSegmentAt(voiceIdx + 1);
+      btnStop.onclick = stopVoiceGuide;
+      btnPause.onclick = () => {
+        if (!isVoicePlaying) return;
+        isVoicePaused = !isVoicePaused;
+        if (isVoicePaused) {
+          clearFallbackTimer();
+          try { if ('speechSynthesis' in window) window.speechSynthesis.pause(); } catch (_) {}
+        } else {
+          if (captionOnlyMode && currentVoiceQueue[voiceIdx]) {
+            scheduleCaptionStep(voiceRunId, voiceIdx, currentVoiceQueue[voiceIdx]);
+          } else {
+            try { if ('speechSynthesis' in window) window.speechSynthesis.resume(); } catch (_) {}
+          }
+        }
+        updateVoiceLabels();
+      };
+      btnRate.onclick = () => {
+        voiceRate = voiceRate === 1.0 ? 1.2 : (voiceRate === 1.2 ? 0.9 : 1.0);
+        updateVoiceLabels();
+        if (isVoicePlaying && !isVoicePaused) speakSegmentAt(voiceIdx);
+      };
+      if (chkLodging) {
+        chkLodging.onchange = () => {
+          renderGuideDrawer();
+          if (isVoicePlaying) speakSegmentAt(0);
+        };
+      }
+      if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = () => {};
+      }
+      renderGuideDrawer();
     })();
 
     // Weather & Season Preview Switcher (Sunny / Rain / Winter)

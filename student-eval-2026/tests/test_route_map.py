@@ -449,6 +449,10 @@ class TestItineraryMapAdapter(unittest.TestCase):
         self.assertIn("見学自由", markup)
         self.assertIn("isMidTransit", markup)
         self.assertIn("unmappedHotels", markup)
+        self.assertIn("heroV2CtaBtn", markup)
+        self.assertIn("guideToggleBtn", markup)
+        self.assertIn("voicePlayBtn", markup)
+        self.assertIn("initPlanGuideAndVoice", markup)
 
 
 if __name__ == "__main__":
